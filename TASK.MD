@@ -1,10 +1,10 @@
 # Colón Joyas · Guía de implementación y verificación
 
-**Primera entrega** — Una tienda funcional para presentar a los padres de Gabi en un entorno privado. Deben poder publicar una joya, comprarla desde otra sesión, ver el pedido en administración y comprobar el stock después de reiniciar. El pago se ensaya sin dinero real. WhatsApp será un canal de contacto complementario.
+**Primera entrega** — Una tienda funcional para presentar a los padres de Gabi en un entorno privado. Deben poder publicar una joya, consultarla desde otra sesión y confirmar la reserva desde el local, ver el pedido en administración y comprobar el stock después de reiniciar. El pago se ensaya sin dinero real. WhatsApp será el canal principal de venta. Simular la consulta sin envío.
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-049. Especificar el primer pedido de principio a fin y sus reglas de inventario. Seguir con CJ-050, CJ-051 y CJ-052 para poner en marcha la tienda con Docker Desktop. Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-050. Diseñar la arquitectura de la tienda. Seguir con CJ-051 y CJ-052 para poner en marcha la tienda con Docker Desktop. Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -197,7 +197,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 |---|---|---|---|---|
 | [ ] CJ-047 P0 | 100, 101 | Presentar la tienda privada siguiendo PLAN.md con un comprador y un administrador. | Observar alta, compra, pago de ensayo, pedido, cancelación y persistencia. Registrar dudas anónimas. | Registrar la prueba familiar de la tienda |
 | [ ] CJ-048 P0 | 047 | Priorizar con la familia tres problemas por frecuencia e impacto. Crear una fila nueva por ajuste con su prueba y dependencia. | Dejar tres filas con un caso reproducible cada una. En la sesión de cada ajuste repetir el caso tras implementarlo y comparar con el primer intento. | Priorizar los cambios acordados en el local |
-| [ ] CJ-049 P0 | 096 | Especificar una venta de ensayo desde el alta hasta la entrega. Definir roles, variantes, moneda de prueba, estados, reserva, vencimiento y cancelación. | Escribir ejemplos con una última unidad y dos compradores. Diferenciar las decisiones de prueba de las políticas comerciales pendientes. | Definir la primera venta y sus reglas |
+| [x] CJ-049 P0 | 096 | Especificar una venta de ensayo desde el alta hasta la entrega. Definir roles, variantes, moneda de prueba, estados, reserva, vencimiento y cancelación. | Escribir ejemplos con una última unidad y dos compradores. Diferenciar las decisiones de prueba de las políticas comerciales pendientes. | Definir la primera venta y sus reglas |
 
 ## 13–17 · Implementación de la tienda
 
@@ -256,7 +256,7 @@ El carrito y los pedidos persistentes forman parte de la primera entrega. Una co
 |---|---|---|---|---|
 | [ ] CJ-068 P0 | 049, 061 | Especificar un carrito persistente con cantidades, dos talles del mismo modelo y precios de servidor. | Definir qué ocurre al recargar, cambiar precios o agotar un talle antes de confirmar. | Especificar carrito y confirmación |
 | [ ] CJ-069 P0 | 053, 062, 068 | Permitir agregar, modificar y quitar líneas. Revalidar el precio antes de confirmar. | Dos variantes se mantienen separadas. Al cambiar el precio, solicitar revisión antes de continuar. | Gestionar líneas y totales del carrito |
-| [ ] CJ-070 P0 | 063, 067, 069 | Definir estados de pedido, reserva temporal, vencimiento y cancelación. Registrar operaciones repetibles sin duplicar. | Simular dos confirmaciones, último artículo y expiración. Restituir disponibilidad exactamente una vez. | Controlar reservas y pedidos concurrentes |
+| [ ] CJ-070 P0 | 063, 067, 069 | Aplicar CJ-049. Reservar por 24 horas desde la confirmación del local tras cotejar stock manual. Separar encargos, cancelaciones, vencimientos y pagos tardíos. Registrar operaciones repetibles sin duplicar. | Simular dos confirmaciones, último artículo y expiración. Restituir disponibilidad exactamente una vez. | Controlar reservas y pedidos concurrentes |
 
 ## 19 · Cobros y entregas
 
@@ -350,23 +350,33 @@ Estado inicial de esta lista para producción — **pendiente**. En CJ-087 regis
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [x] CJ-096 P0 | Base | Separar tienda operativa y portfolio en la hoja de ruta, el guion familiar y README. | Verificar dependencias sin ciclos, rutas y los veinte controles de publicación. | Separar tienda y portfolio en la planificación |
-| [ ] CJ-097 P0 | 070, 072 | Conectar la confirmación del carrito con un pedido persistente. Validar importes y stock en servidor dentro de una operación atómica. | Reintentar tras un corte de red con el mismo identificador. Solo existe un pedido y una reserva. Confirmar que la referencia permite consultar únicamente el pedido autorizado. | Crear pedidos sin duplicar reservas |
+| [ ] CJ-097 P0 | 070, 072 | Preparar la consulta de WhatsApp desde el carrito sin enviar. Solo la confirmación del local crea el pedido persistente. Validar importes y stock en servidor dentro de una operación atómica. | Reintentar tras un corte de red con el mismo identificador. Solo existe un pedido y una reserva. Confirmar que la referencia permite consultar únicamente el pedido autorizado. | Crear pedidos sin duplicar reservas |
 | [ ] CJ-098 P0 | 060, 073, 097 | Añadir gestión privada de pedidos con búsqueda, detalle, estado de pago, preparación, entrega y cancelación autorizada. | Una segunda sesión ve el pedido y los cambios tras recargar. Impedir saltos de estado inválidos, acceso de terceros y liberaciones duplicadas. | Gestionar pedidos desde el panel |
 | [ ] CJ-099 P1 | 053, 069 | Mantener carrito y favoritos entre visitas en el mismo dispositivo. Revalidar precio, disponibilidad y código al restaurar. | Cerrar y reabrir. Probar sesión distinta, producto retirado y almacenamiento bloqueado. No mezclar compradores. | Conservar la selección del comprador |
-| [ ] CJ-100 P0 | 059, 067, 098, 099 | Automatizar con Playwright el guion de PLAN.md en servicios aislados y datos reproducibles. Incluir rechazo de pago, concurrencia y reintentos. | Verificar con dos sesiones que catálogo, pedido y stock persisten después de reiniciar. Comprobar que el ensayo falla ante un error deliberado en una copia desechable. | Verificar la compra de principio a fin |
+| [ ] CJ-100 P0 | 059, 067, 098, 099 | Automatizar con Playwright el guion de PLAN.md en servicios aislados y datos reproducibles. Simular WhatsApp, control manual, encargo, rechazo, concurrencia, reintentos y vencimiento con reloj de prueba. | Verificar con tres sesiones que catálogo, pedido y stock persisten después de reiniciar. Comprobar que el ensayo falla ante un error deliberado en una copia desechable. | Verificar la compra de principio a fin |
 | [ ] CJ-101 P0 | 034, 043, 045, 098, 099 | Aplicar las cuatro guías Gavi al recorrido de tienda y panel. Comparar antes y después de filtros, ficha, favoritos y confirmación. | Cuatro anchos, zoom, teclado, movimiento normal y reducido, interrupciones y traza de rendimiento. Probar singular y plural de cadena de plata. Sin fallos de foco ni activación doble. | Revisar fluidez y accesibilidad de la tienda |
 | [ ] CJ-102 P0 | 085 | Configurar HTTPS en el alojamiento de ensayo autorizado. Redirigir HTTP a HTTPS manteniendo ruta y parámetros. Revisar recursos, enlaces y cookies. | Probar certificado, redirección sin bucles, ausencia de contenido mixto y renovación prevista. Repetir en producción al publicar. | Forzar conexiones HTTPS en la tienda |
 | [ ] CJ-103 P0 | 077, 086 | Probar robots.txt y sitemap.xml de la versión candidata y verificar URLs canónicas y metadatos de productos. | Solo productos reales publicados en el mapa. Excluir pruebas, portfolio, panel y pedidos. Comprobar que las rutas privadas exigen permisos aunque se conozca su dirección. | Verificar indexación y privacidad de rutas |
 | [ ] CJ-104 P2 | 098, 048 | Diseñar estadísticas del panel por período con pedidos y cancelaciones de prueba. | Comparar totales contra un conjunto conocido sin duplicar pagos ni exponer datos de clientes. | Mostrar estadísticas del negocio |
 | [ ] CJ-105 P2 | 069, 048 | Si el local lo necesita, aplicar promociones por vigencia y variante desde el servidor. | Ensayar vencimiento y devolución con importes ficticios y mostrar el descuento antes de confirmar. | Gestionar promociones por variante |
 
+## 26 · Guía de medidas de la tienda
+
+| Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
+|---|---|---|---|---|
+| [ ] CJ-106 P1 | 025, 049 | Ilustrar los métodos de PLAN.md para dedos, anillos, alianzas, cadenas, pulseras y esclavas. Acceso desde menú y ficha. | Comprobar unidades, largos y texto alternativo en móvil y con teclado. Volver sin perder foco ni variante. | Incorporar la guía de medidas |
+| [ ] CJ-107 P1 | 106 | Calcular talles orientativos según la tabla validada por el taller. Distinguir diámetro y contorno en mm. | Ensayar coma y punto decimal, límites, valores inválidos e intermedios. Sin tabla confirmada, conservar la medida y ofrecer consulta. | Estimar talles con la tabla del taller |
+| [ ] CJ-108 P1 | 039, 107 | Incluir opcionalmente método, medida, unidad y talle sugerido en la vista previa editable de WhatsApp por pieza. | Probar dos alianzas con medidas distintas, cambio de pieza y consulta sin talle. No enviar ni crear reservas. | Incorporar medidas a la consulta |
+
 ## Bitácora y traspaso
+
+**17 de diciembre de 2026 · CJ-049** — PLAN.md, README.md y TASK.MD documentan venta por WhatsApp, control manual, reserva de 24 horas y alianzas por encargo. En macOS arm64, prueba de escritorio con los casos de AN-01-16 de PLAN.md. Una sola reserva, liberación única y pago tardío en revisión. Se aclaró el identificador previo al intento y se repitieron corte de red y doble confirmación. Verificador independiente y code-reviewer de ECC aprobaron. Comprobadas 108 tareas únicas sin ciclos, rutas locales y git diff --check. Sin cambios de interfaz, servicios ni datos sensibles. La guía, calculadora e integración quedan pendientes en CJ-106 a CJ-108. El taller debe validar la tabla de talles. Sigue CJ-050.
 
 **17 de diciembre de 2026 · CJ-096** — Separadas las entregas en TASK.MD, PLAN.md y README.md. Verificador independiente y code-reviewer de ECC aprobaron la planificación. Se independizaron las pruebas del portfolio y se explicitó el requisito de conciliación para activar cobros. Validadas 105 tareas, sus dependencias y 20 controles. Docker Desktop respondió en el Mac con cliente y motor 29.10.2, Compose 5.8.1 y contexto desktop-linux. Sin cambios en servicios ni aplicación. Sigue CJ-049.
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-049 → CJ-050 → CJ-051 → CJ-052 → CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con panel, catálogo, carrito, pedido, pago de ensayo, revisión de experiencia y CJ-047. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-050 → CJ-051 → CJ-052 → CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con panel, catálogo, carrito, pedido, pago de ensayo, revisión de experiencia y CJ-047. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 
