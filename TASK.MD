@@ -1,19 +1,21 @@
 # Colón Joyas · Guía de implementación y verificación
 
-**Objetivo inmediato** — Mostrar a la familia una joyería ficticia que puedan recorrer desde el teléfono. El recorrido principal termina cuando alguien encuentra una pieza, reconoce su material y código y puede revisar una consulta. El equipo del local confirma precio y disponibilidad.
+**Primera entrega** — Una tienda funcional para presentar a los padres de Gabi en un entorno privado. Deben poder publicar una joya, comprarla desde otra sesión, ver el pedido en administración y comprobar el stock después de reiniciar. El pago se ensaya sin dinero real. WhatsApp será un canal de contacto complementario.
 
-**Punto de partida** — Versión local 6ea4d4e. Próxima tarea recomendada **CJ-001**. Primero aprender a detectar regresiones de movimiento. Después implementar el corazón de favoritos como primera interacción completa. Las fases agrupan temas y no obligan a ejecutar tareas opcionales.
+**Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
+
+**Próxima tarea** — CJ-049. Especificar el primer pedido de principio a fin y sus reglas de inventario. Seguir con CJ-050, CJ-051 y CJ-052 para poner en marcha la tienda con Docker Desktop. Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
 - [x] indica evidencia registrada. Una casilla vacía significa pendiente. Escribir «en curso», «bloqueada por…» o «descartada por…» junto al identificador cuando corresponda. Conservar el motivo.
-- **P0** protege la demo o desbloquea una entrega. **P1** mejora una tarea frecuente. **P2** requiere validar su utilidad. **Condicional** requiere una decisión explícita de la familia antes de invertir en esa función. Un requisito de seguridad de una función opcional se vuelve obligatorio al elegirla.
-- Cada fila es una unidad de trabajo. La columna «Después de» identifica la dependencia mínima por número. «Base» remite a la demo existente. Las rutas y pruebas comunes se heredan de cada fase. El texto de la última columna es el asunto propuesto del commit, precedido por el identificador CJ correspondiente.
+- **P0** protege el recorrido de compra o desbloquea una entrega. **P1** mejora una tarea frecuente. **P2** requiere validar su utilidad. **Condicional** requiere una decisión explícita de la familia antes de invertir en esa función. Un requisito de seguridad de una función opcional se vuelve obligatorio al elegirla.
+- Cada fila es una unidad de trabajo. La columna «Después de» identifica la dependencia mínima por número. «Base» indica que no hay dependencia previa. Las rutas y pruebas comunes se heredan de cada fase. El texto de la última columna es el asunto propuesto del commit, precedido por el identificador CJ correspondiente.
 - Al empezar, leer [PLAN.md](PLAN.md), [README.md](README.md), el historial y el estado de Git. Revisar el código real aunque una tarea figure hecha. Acordar alcance, riesgos, archivos, controles y prueba de aceptación. Trabajar una tarea por sesión. Pedir aprobación del plan antes de implementar.
 - Al terminar, marcar la casilla solo después de verificar. Anotar fecha, entorno, resultados, pendientes y decisiones en la bitácora. Incluir cambios, pruebas, copia portátil si corresponde y registro en el mismo commit. Buscarlo luego con `git log --oneline --grep=CJ-002`. Esto evita editar el commit para insertar su propio hash.
 - Si aparece otro problema, registrar cómo reproducirlo y asignarle un identificador nuevo. Corregir de inmediato lo que rompa la tarea actual. Dejar el resto ordenado por impacto. Después del commit revisar `git status -sb` y recordar `/clear`.
 
-## Inventario de la demo
+## Estado de partida
 
 | Estado | Evidencia | Qué preservar |
 |---|---|---|
@@ -25,6 +27,13 @@
 
 **Mapa de archivos** — [index.html](index.html) contiene interfaz, estilos, catálogo y lógica. [empaquetar.mjs](empaquetar.mjs) incrusta imágenes en [Colon-Joyas.html](Colon-Joyas.html). Editar la fuente y regenerar la copia. [prueba.cjs](prueba.cjs) usa Playwright y Chrome. Las capturas de demo/ son locales. Mantener fuera del repositorio datos personales, credenciales, notas privadas, inventarios internos y registros de clientes.
 
+## Qué versión recibe cada cambio
+
+- **Portfolio** · CJ-001, CJ-003, CJ-004, CJ-036 y CJ-083 trabajan sobre los HTML y sus ensayos. Pueden mantenerse sin bloquear la tienda. El defecto de búsqueda de CJ-020 es también una prueba de regresión para la tienda.
+- **Diseño de la tienda** · Usar CJ-002, CJ-005 a CJ-035, CJ-037 a CJ-046 y CJ-078 a CJ-082 como requisitos de interfaz, adaptados a la aplicación desde CJ-051. Las menciones al HTML portátil en estas filas aplican solo si se modifica el portfolio. CJ-100 comprueba el recorrido comercial independientemente de prueba.cjs.
+- **Aplicación y operación** · CJ-047 a CJ-077 y CJ-084 en adelante corresponden a la tienda. La primera presentación requiere CJ-100 y CJ-101. La salida pública exige además aprobación, contenido verificado y controles de producción. Promociones y estadísticas avanzadas pueden esperar los comentarios del mostrador.
+- **En cada entrega web** · Aplicar gavi-web, gavi-ux, gavi-motion y gavi-publicacion desde el diseño de cada pantalla. Verificar cliente y administrador por separado. Registrar versión, capturas, pruebas y riesgos en esta bitácora. No registrar datos comerciales privados.
+
 ## Encargo para el agente verificador
 
 El responsable de cada sesión debe convocar a un agente independiente tras implementar y antes del commit. [AGENTS.md](AGENTS.md) conserva esta instrucción para las próximas sesiones. Es una revisión por tarea. No existe un proceso que siga ejecutándose con la sesión cerrada.
@@ -35,7 +44,11 @@ El responsable de cada sesión debe convocar a un agente independiente tras impl
 
 **Cuándo detener el cierre** — Datos expuestos, acción involuntaria, código de pieza incorrecto, navegación bloqueada, pérdida de selección inesperada, controles inaccesibles o prueba obligatoria fallida. Documentar el fallo, corregir y volver a probar. Si falta un equipo físico, distinguir simulación de dispositivo real. No atribuir una prueba a un dispositivo que no se usó.
 
-### Prueba común de la demo
+### Prueba común de la tienda
+
+Desde CJ-051 ejecutar los ensayos de la aplicación en entorno aislado y documentar los comandos reales en README. Con CJ-052 comprobar el estado de los servicios en Docker Desktop. Usar datos ficticios y probar el cambio y una función vecina en sesiones independientes. Desde CJ-100 recorrer [el guion de la tienda](PLAN.md) antes de presentar. Exigir código de salida fallido ante errores de página o datos incoherentes. Nunca probar un cobro real para validar una tarea.
+
+### Prueba común de la demo de portfolio
 
 1. Ejecutar `git status -sb` y guardar capturas iniciales cuando cambie la interfaz. Identificar la versión de Chrome y anotar cómo se resuelve Playwright. Comprobar con `node -p "require.resolve('playwright')"`.
 2. Si cambió la fuente o un recurso, ejecutar `node empaquetar.mjs`. Abrir ambos HTML. Copiar solo el portátil a una carpeta vacía y desactivar la red. Confirmar logo, portada, categorías, fotos y consulta. Una ruta relativa puede funcionar por accidente junto al original.
@@ -77,7 +90,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [ ] CJ-001 P0 | Base | Añadir al ensayo los dos modos de movimiento. Hacer fallar la ejecución ante errores de página y capturar evidencia al fallar. | Ejecutar ambos HTML en ambos modos. Provocar un error en una copia desechable y confirmar salida no exitosa. | Ampliar las pruebas de movimiento y errores |
-| [ ] CJ-002 P1 | 001 | Primer efecto. En la ficha, llenar el corazón SVG y estabilizarlo al guardar. Reel 3, 40,5–45 s. Cambiar aria-pressed y texto en el acto. | Alternar cinco veces y luego una sexta. Verificar una sola pieza y después ninguna. Con reduce cambiar directamente el estado. | Animar favoritos sin perder el foco |
+| [ ] CJ-002 P1 | 053 | Primer efecto. En la ficha, llenar el corazón SVG y estabilizarlo al guardar. Reel 3, 40,5–45 s. Cambiar aria-pressed y texto en el acto. | Alternar cinco veces y luego una sexta. Verificar una sola pieza y después ninguna. Con reduce cambiar directamente el estado. | Animar favoritos sin perder el foco |
 | [ ] CJ-003 P0 | 001 | Hacer reproducible la ejecución en una instalación limpia. Documentar Node, Chrome y Playwright y fijar dependencias de desarrollo si se aprueba. | Ejecutar desde una copia limpia. Abrir además la demo sin instalar herramientas. | Documentar un entorno de pruebas repetible |
 | [ ] CJ-004 P1 | 003 | Probar el HTML portátil en aislamiento y verificar el contenido generado antes de cada entrega. | Una imagen local omitida debe detectarse aunque siga presente junto a index.html. | Detectar dependencias externas de la demo |
 
@@ -85,7 +98,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-005 P1 | 001 | Extraer del CSS actual colores por función, escala tipográfica, márgenes y foco. Mantener marfil, marrón y fotografía cálida. | Comparar cabecera, portada, ficha y pie en cuatro anchos. Revisar contraste y fuentes sin conexión. | Unificar estilos de la joyería |
+| [ ] CJ-005 P1 | 051 | Extraer del CSS actual colores por función, escala tipográfica, márgenes y foco. Mantener marfil, marrón y fotografía cálida. | Comparar cabecera, portada, ficha y pie en cuatro anchos. Revisar contraste y fuentes sin conexión. | Unificar estilos de la joyería |
 | [ ] CJ-006 P1 | 005 | Ordenar títulos, bajadas, nombres y códigos. Ensayar una pieza con nombre de dos líneas y una palabra larga. | A 320 px y 200 % se leen nombre y acción sin recortes ni solapamientos. | Ajustar jerarquía tipográfica |
 | [ ] CJ-007 P2 | 005 | Preparar variantes del logo para fondo claro, oscuro e icono con recursos autorizados de marca/. | Verificar legibilidad a 16 y 32 px y que el logo principal lleve al inicio. | Adaptar la marca a cada tamaño |
 
@@ -110,7 +123,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-015 P0 | 001 | Sustituir códigos derivados de posición por identificadores explícitos. Separar datos y presentación manteniendo el empaquetado. | Comparar las 33 correspondencias antes y después. Reordenar en una prueba y verificar que CJ-001 a CJ-004 y los demás códigos no cambien. | Estabilizar códigos de pieza |
+| [ ] CJ-015 P0 | 054 | Sustituir códigos derivados de posición por identificadores explícitos. Separar datos y presentación manteniendo el empaquetado. | Comparar las 33 correspondencias antes y después. Reordenar en una prueba y verificar que CJ-001 a CJ-004 y los demás códigos no cambien. | Estabilizar códigos de pieza |
 | [ ] CJ-016 P1 | 015 | Validar que cada pieza tenga código único, categoría, material, nombre, descripción y foto válida. | Probar duplicado, material desconocido y foto ausente con datos ficticios. Informar campo y pieza afectados. | Validar el catálogo de muestra |
 | [ ] CJ-017 P1 | 005 | Reel 3, 13,5–18 s. Probar selector de material con radios y marca deslizante en escritorio. Conservar alternativa compacta si el ancho es insuficiente. | Usar flechas, tacto y cambios rápidos. Sincronizar todos los controles. Con reduce la marca aparece en destino. | Mostrar el material con un selector accesible |
 | [ ] CJ-018 P1 | 015, 017 | Reel 2, 23,5–28,5 s. Mantener nodos por código y mover solo las tarjetas que cambian de lugar. | Alternar tres filtros antes de terminar la animación. Sin duplicados, clics en piezas equivocadas ni pérdida de foco. Con reduce ordenar al instante. | Dar continuidad al filtrado de piezas |
@@ -120,7 +133,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-020 P0 | 001 | Corregir el fallo reproducido en la versión base. Reconocer nombres de categoría completos, singular y plural. Separar la búsqueda por tipo del texto descriptivo y respetar el material solicitado. | «Cadena de plata» y «cadenas de plata» deben devolver solo la misma Grumet. Excluir el falso positivo «pasacadena». Conservar «cruces», «medallas», «plata y oro», tildes y códigos. | Corregir coincidencias parciales de joyas |
+| [ ] CJ-020 P0 | 053 | Corregir el fallo reproducido en la versión base. Reconocer nombres de categoría completos, singular y plural. Separar la búsqueda por tipo del texto descriptivo y respetar el material solicitado. | «Cadena de plata» y «cadenas de plata» deben devolver solo la misma Grumet. Excluir el falso positivo «pasacadena». Conservar «cruces», «medallas», «plata y oro», tildes y códigos. | Corregir coincidencias parciales de joyas |
 | [ ] CJ-021 P1 | 020 | Reel 3, 31–36 s. Desplegar el buscador desde la lupa, enfocar el campo y permitir retomar la consulta. | Abrir con teclado, escribir, cerrar, reabrir y borrar. Preservar filtros. A 320 px el teclado no oculta la salida. Con reduce mostrar campo directamente. | Abrir la búsqueda sin perder contexto |
 | [ ] CJ-022 P1 | 020 | Reel 1, 18–23 s. Sugerir correcciones para errores frecuentes sin cambiar lo escrito a espaldas de la persona. | «Anilos» ofrece «anillos». Aceptar y deshacer. Una consulta sin relación ofrece una salida clara. | Sugerir correcciones reversibles |
 | [ ] CJ-023 P1 | 020 | Diferenciar colección vacía, favoritos vacíos, filtros incompatibles y búsqueda sin coincidencias. Ofrecer limpiar solo lo que bloquea. | Usar Oro con un código de Plata. Quitar el material y recuperar la pieza sin reescribir el código. | Recuperar resultados sin reiniciar todo |
@@ -157,9 +170,9 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [ ] CJ-036 P0 | 015 | Mejorar la vista previa ficticia con código, pieza y material. Incluir variante solo si fue elegida. Explicar la simulación antes de tocar. | Abrir dos productos seguidos y comparar sus mensajes. Ningún clic hace una solicitud externa ni envía datos. | Aclarar la consulta de demostración |
-| [ ] CJ-037 P1 | 024, 036 | Reel 1, 0–9 s. Si la acción se pierde en una ficha larga, mantener un único botón de consulta visible y reservar el espacio inferior. | Probar pantalla horizontal, teclado virtual, zoom y última línea de la ficha. Sin tapar contenido ni duplicar acciones. | Mantener accesible la consulta móvil |
-| [ ] CJ-038 P1 | 036 | Reel 2, 9–14 s. Ofrecer copiar el texto. Confirmar con tilde y mensaje solo al resolver el portapapeles. | Denegar permiso o abrir como archivo local. Permitir seleccionar manualmente el mensaje. Con reduce cambiar icono sin transición. | Copiar consultas con alternativa manual |
-| [ ] CJ-039 Condicional | 036, 049 | Confirmar número comercial, responsable, texto y permiso para habilitar el enlace. Separar explícitamente demo y tienda. | En entorno de prueba revisar codificación, tildes, código y variante en móvil y escritorio. Detenerse antes de enviar. La copia familiar continúa simulada. | Preparar apertura autorizada de WhatsApp |
+| [ ] CJ-037 P1 | 024, 039 | Reel 1, 0–9 s. Si la acción se pierde en una ficha larga, mantener un único botón de consulta visible y reservar el espacio inferior. | Probar pantalla horizontal, teclado virtual, zoom y última línea de la ficha. Sin tapar contenido ni duplicar acciones. | Mantener accesible la consulta móvil |
+| [ ] CJ-038 P1 | 039 | Reel 2, 9–14 s. Ofrecer copiar el texto. Confirmar con tilde y mensaje solo al resolver el portapapeles. | Denegar permiso o abrir como archivo local. Permitir seleccionar manualmente el mensaje. Con reduce cambiar icono sin transición. | Copiar consultas con alternativa manual |
+| [ ] CJ-039 Condicional | 049, 053 | Confirmar número comercial, responsable, texto y permiso para habilitar el enlace. Separar explícitamente demo y tienda. | En entorno de prueba revisar codificación, tildes, código y variante en móvil y escritorio. Detenerse antes de enviar. La copia de portfolio continúa simulada. | Preparar apertura autorizada de WhatsApp |
 
 ## 10 · Grabados y encargos
 
@@ -167,13 +180,13 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 |---|---|---|---|---|
 | [ ] CJ-040 P2 | 025 | Identificar diseños aptos para grabado con el taller. Definir caras, caracteres permitidos y límites por pieza. | Ver una alianza compatible y otra pieza sin servicio. No prometer plazos o resultados sin confirmar. | Especificar opciones de grabado |
 | [ ] CJ-041 P2 | 040 | Reel 1, 13–18 s. Previsualizar el grabado como texto plano y aclarar que es orientativo. | Probar Ñ, tildes, texto largo y símbolos. Nunca interpretar HTML. Vaciar al cerrar si no se acordó conservarlo. | Previsualizar el grabado localmente |
-| [ ] CJ-042 P2 | 010, 036 | Diferenciar encargo a medida, reparación y consulta de catálogo. Preparar preguntas mínimas para cada recorrido. | Cambiar de servicio sin mezclar códigos o datos de otra solicitud. Mantener la vista previa sin envíos. | Guiar consultas de taller y encargos |
+| [ ] CJ-042 P2 | 010, 039 | Diferenciar encargo a medida, reparación y consulta de catálogo. Preparar preguntas mínimas para cada recorrido. | Cambiar de servicio sin mezclar códigos o datos de otra solicitud. Mantener la vista previa sin envíos. | Guiar consultas de taller y encargos |
 
 ## 11 · Accesibilidad y móvil
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-043 P0 | 001 | Auditar orden de encabezados, nombres de controles y navegación con teclado. Añadir acceso directo al catálogo si evita recorridos largos. | Completar el recorrido sin ratón en ambas versiones. No quedar atrapado al cerrar un diálogo. | Asegurar navegación completa por teclado |
+| [ ] CJ-043 P0 | 051 | Auditar orden de encabezados, nombres de controles y navegación con teclado. Añadir acceso directo al catálogo si evita recorridos largos. | Completar el recorrido sin ratón en ambas versiones. No quedar atrapado al cerrar un diálogo. | Asegurar navegación completa por teclado |
 | [ ] CJ-044 P1 | 043 | Revisar con VoiceOver u otro lector disponible etiquetas, estados de favoritos, resultados, ficha y errores. | Escuchar una sola confirmación por acción. El nombre del producto no se lee dos veces por su imagen. | Mejorar anuncios y nombres accesibles |
 | [ ] CJ-045 P0 | 005 | Medir contraste, foco y áreas táctiles en fotos claras y oscuras. Comprobar colores forzados y zoom. | Documentar valores y capturas. Probar los límites de ancho y orientación horizontal sin desplazamiento lateral. | Corregir contraste y superficies táctiles |
 | [ ] CJ-046 P1 | 021, 024 | Revisar Safari móvil y Chrome Android reales cuando estén disponibles. Comparar teclado virtual, barra del navegador, cierres y scroll. | Anotar dispositivo y versión. Distinguir abrir un HTML descargado de navegar por un sitio servido. | Documentar compatibilidad móvil |
@@ -182,47 +195,47 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-047 P0 | 004, 020, 036 | Preparar una copia identificada por versión y ejecutar el guion de PLAN.md sin explicar dónde tocar. | Registrar de forma anónima qué buscó cada persona, dónde dudó y si logró consultar. No guardar fotos ni contactos privados en Git. | Registrar la prueba de la demo familiar |
+| [ ] CJ-047 P0 | 100, 101 | Presentar la tienda privada siguiendo PLAN.md con un comprador y un administrador. | Observar alta, compra, pago de ensayo, pedido, cancelación y persistencia. Registrar dudas anónimas. | Registrar la prueba familiar de la tienda |
 | [ ] CJ-048 P0 | 047 | Priorizar con la familia tres problemas por frecuencia e impacto. Crear una fila nueva por ajuste con su prueba y dependencia. | Dejar tres filas con un caso reproducible cada una. En la sesión de cada ajuste repetir el caso tras implementarlo y comparar con el primer intento. | Priorizar los cambios acordados en el local |
-| [ ] CJ-049 P0 | 048 | Elegir si conviene un catálogo por consulta, pedidos o venta completa. Acordar quién mantiene datos, fotos y disponibilidad. | Documentar responsable por función y alcance elegido. Si basta la demo o un sitio estático, posponer infraestructura. | Registrar el alcance comercial acordado |
+| [ ] CJ-049 P0 | 096 | Especificar una venta de ensayo desde el alta hasta la entrega. Definir roles, variantes, moneda de prueba, estados, reserva, vencimiento y cancelación. | Escribir ejemplos con una última unidad y dos compradores. Diferenciar las decisiones de prueba de las políticas comerciales pendientes. | Definir la primera venta y sus reglas |
 
-## 13–17 · Evolución técnica condicional
+## 13–17 · Implementación de la tienda
 
-Las siguientes fases se activan solo si la familia las necesita. Hoy la demo funciona con HTML, CSS y JavaScript. Los nombres de carpetas futuras son propuestas. Mantener utilizable la copia familiar durante cualquier migración y preferir cambios pequeños que se puedan revertir.
+La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mantener la aplicación aislada del portfolio. El detalle del framework, el modelo de datos y el despliegue se documentarán en CJ-050. Usar datos ficticios en desarrollo.
 
 ### 13 · Arquitectura y Docker
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-050 Condicional | 049 | Comparar mantenimiento estático, gestor de contenidos y aplicación con Next.js, TypeScript y PostgreSQL. Evaluar costos, edición, soporte y exportación. | Registrar decisión, alternativa descartada, costos por confirmar y forma de volver a la demo. | Elegir arquitectura según el uso del local |
-| [ ] CJ-051 Condicional | 050 | Si se elige aplicación, crear entorno de desarrollo separado y migrar primero una ficha de muestra. | Misma pieza y consulta en las dos versiones. El HTML independiente continúa funcionando. | Probar una ficha en la nueva arquitectura |
-| [ ] CJ-052 Condicional | 051 | Preparar Compose local con servicios necesarios, comprobación de salud, volumen de desarrollo y ejemplo de variables sin secretos. | Arrancar en limpio, reiniciar y detener conservando datos ficticios. Documentar puertos ocupados y recuperación. | Preparar desarrollo local con Docker |
-| [ ] CJ-053 Condicional | 052 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 30 combinaciones, los 33 códigos, favoritos y consulta. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
+| [ ] CJ-050 P0 | 049 | Diseñar la tienda con Docker Compose. Evaluar Next.js, TypeScript, Prisma y PostgreSQL para la aplicación y separar desarrollo, pruebas y producción. | Registrar diagrama, límites de acceso, almacenamiento, migraciones, puertos y recuperación. Ninguna dependencia del HTML de portfolio. | Definir arquitectura y aislamiento de la tienda |
+| [ ] CJ-051 P0 | 050 | Crear la aplicación en un directorio propio con una ficha ficticia y pruebas de teclado, movimiento normal y reducido. Preparar su imagen de desarrollo. | Compilar y probar la ficha en un entorno aislado. Detectar errores de página. Mantener independiente el HTML del portfolio. | Crear la aplicación y su primera ficha |
+| [ ] CJ-052 P0 | 051 | Configurar Compose con aplicación, PostgreSQL, volumen persistente, comprobaciones de salud y ejemplo de variables sin credenciales reales. Escribir tutorial desde cero para Mac. | Mostrar arranque, URL, registros, parada y reinicio en terminal y Docker Desktop. Guardar un dato de ensayo, recrear el contenedor conservando el volumen y verificarlo. Explicar cómo diagnosticar un puerto ocupado. | Levantar la tienda y PostgreSQL en Docker Desktop |
+| [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 30 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
 
 ### 14 · Datos y PostgreSQL
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-054 Condicional | 050 | Definir modelo de producto, variante, material, categoría, imágenes, código y estado de publicación. Diferenciar desconocido, agotado y por encargo. | Representar un par de alianzas, una pieza única y un diseño en tres materiales sin perder la identidad. | Modelar productos y variantes |
-| [ ] CJ-055 Condicional | 052, 054 | Crear migraciones versionadas con claves únicas, relaciones y restricciones. Escribir procedimiento de recuperación. | Aplicar en base vacía y copia de prueba con datos. Rechazar duplicados y relaciones inexistentes. | Crear esquema y validaciones de catálogo |
-| [ ] CJ-056 Condicional | 055 | Importar las piezas de prueba de forma repetible y separar datos de muestra de producción. | Dos importaciones dejan exactamente 33 piezas. Probar fila inválida sin importación parcial inadvertida. | Cargar datos de demostración reproducibles |
+| [ ] CJ-054 P0 | 050 | Definir modelo de producto, variante, material, categoría, imágenes, código y estado de publicación. Diferenciar desconocido, agotado y por encargo. | Representar un par de alianzas, una pieza única y un diseño en tres materiales sin perder la identidad. | Modelar productos y variantes |
+| [ ] CJ-055 P0 | 052, 054 | Crear migraciones versionadas con claves únicas, relaciones y restricciones. Escribir procedimiento de recuperación. | Aplicar en base vacía y copia de prueba con datos. Rechazar duplicados y relaciones inexistentes. | Crear esquema y validaciones de catálogo |
+| [ ] CJ-056 P0 | 015, 055 | Importar las piezas de prueba de forma repetible y separar datos de muestra de producción. | Dos importaciones dejan exactamente 33 piezas. Probar fila inválida sin importación parcial inadvertida. | Cargar datos de demostración reproducibles |
 
 ### 15 · Administración privada
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-057 Condicional | 049 | Diseñar un prototipo privado con las tareas del mostrador. Definir qué acciones corresponden a cada rol. | Pedir a quien atiende que encuentre un código y cambie una foto en el prototipo ficticio. | Definir los recorridos de administración |
-| [ ] CJ-058 Condicional | 056, 057, 064 | Implementar listado privado y edición de borrador con validación por campo y en servidor. | Probar datos inválidos, permiso insuficiente y dos ediciones simultáneas. Mantener cambios recuperables. | Editar fichas privadas con validación |
-| [ ] CJ-059 Condicional | 058, 065 | Incorporar carga de fotos, orden, portada y texto alternativo. Mostrar avance real y permitir reintento. | Probar archivo inválido, pérdida de red y reemplazo cancelado. Conservar la imagen anterior ante fallo. | Administrar imágenes de producto |
-| [ ] CJ-060 Condicional | 058 | Añadir vista previa, publicación y archivo reversible. Registrar quién cambió qué y cuándo sin datos innecesarios. | Un borrador no aparece públicamente. Al archivar, retirar de resultados y ofrecer alternativas en enlaces viejos. | Controlar publicación y archivo de piezas |
+| [ ] CJ-057 P0 | 049 | Diseñar un prototipo privado con las tareas del mostrador. Definir qué acciones corresponden a cada rol. | Pedir a quien atiende que encuentre un código y cambie una foto en el prototipo ficticio. | Definir los recorridos de administración |
+| [ ] CJ-058 P0 | 056, 057, 064 | Implementar listado privado y edición de borrador con validación por campo y en servidor. | Probar datos inválidos, permiso insuficiente y dos ediciones simultáneas. Mantener cambios recuperables. | Editar fichas privadas con validación |
+| [ ] CJ-059 P0 | 058, 065 | Incorporar carga de fotos, orden, portada y texto alternativo. Mostrar avance real y permitir reintento. | Probar archivo inválido, pérdida de red y reemplazo cancelado. Conservar la imagen anterior ante fallo. | Administrar imágenes de producto |
+| [ ] CJ-060 P0 | 058 | Añadir vista previa, publicación y archivo reversible. Registrar quién cambió qué y cuándo sin datos innecesarios. | Un borrador no aparece públicamente. Al archivar, retirar de resultados y ofrecer alternativas en enlaces viejos. | Controlar publicación y archivo de piezas |
 
 ### 16 · Precios y disponibilidad
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-061 Condicional | 049, 054 | Definir con el local moneda, vigencia, redondeo y criterio para mostrar «Consultar precio». | Probar precio desconocido, cambio de valor y moneda. Distinguir cero de dato faltante. | Definir reglas de precios |
-| [ ] CJ-062 Condicional | 058, 061 | Permitir cambios de precio por variante con previa revisión e historial. Usar representación monetaria exacta. | Confirmar que un cambio afecta solo al código elegido y puede corregirse. Revisar formato argentino. | Administrar importes por variante |
-| [ ] CJ-063 Condicional | 058 | Decidir si el papel sigue siendo la fuente de disponibilidad. Solo con proceso acordado, registrar movimientos y conciliación. | Simular dos operaciones sobre la última unidad. Evitar cantidades negativas. Si no hay sincronización fiable, exigir consulta. | Registrar disponibilidad y conciliación |
+| [ ] CJ-061 P0 | 049, 054 | Definir con el local moneda, vigencia, redondeo y criterio para mostrar «Consultar precio». | Probar precio desconocido, cambio de valor y moneda. Distinguir cero de dato faltante. | Definir reglas de precios |
+| [ ] CJ-062 P0 | 058, 061 | Permitir cambios de precio por variante con previa revisión e historial. Usar representación monetaria exacta. | Confirmar que un cambio afecta solo al código elegido y puede corregirse. Revisar formato argentino. | Administrar importes por variante |
+| [ ] CJ-063 P0 | 058 | Registrar existencias de prueba por variante, movimientos, unidades reservadas y disponibles. Documentar cómo conciliar con el papel antes del uso comercial. | Simular dos operaciones sobre la última unidad. Verificar que la disponibilidad nunca sea negativa y que el inventario de prueba quede aislado. | Controlar stock por variante |
 
 ### 17 · Acceso, seguridad y datos
 
@@ -230,43 +243,43 @@ Activar revisión de seguridad antes de conectar información real. La numeraci�
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-064 Condicional | 051, 057 | Elegir autenticación mantenida, roles mínimos, recuperación, cierre de sesión y permisos validados en servidor. | Con cuentas de prueba comprobar lectura, edición y publicación permitidas y denegadas. Probar sesión vencida. | Restringir la administración por rol |
-| [ ] CJ-065 Condicional | 064 | Limitar formatos y tamaños, validar archivos en servidor, retirar metadatos sensibles y separar originales privados de recursos públicos. | Rechazar archivos de prueba incompatibles. Verificar acceso solo a las versiones previstas. | Proteger el tratamiento de fotos |
-| [ ] CJ-066 Condicional | 050 | Inventariar datos y proveedores, definir conservación y eliminación y separar secretos por entorno. | Revisar artefactos, registros y ejemplos sin imprimir valores sensibles. Registrar responsable de incidentes. | Documentar manejo de datos y secretos |
-| [ ] CJ-067 Condicional | 064, 066 | Revisar sesiones, límites de solicitudes, validación del servidor y trazabilidad de acciones administrativas. | Ejecutar pruebas defensivas en entorno propio de ensayo. Resolver hallazgos críticos y repetir la revisión. | Verificar controles del panel privado |
+| [ ] CJ-064 P0 | 051, 057 | Elegir autenticación mantenida, roles mínimos, recuperación, cierre de sesión y permisos validados en servidor. | Con cuentas de prueba comprobar lectura, edición y publicación permitidas y denegadas. Probar sesión vencida. | Restringir la administración por rol |
+| [ ] CJ-065 P0 | 064 | Limitar formatos y tamaños, validar archivos en servidor, retirar metadatos sensibles y separar originales privados de recursos públicos. | Rechazar archivos de prueba incompatibles. Verificar acceso solo a las versiones previstas. | Proteger el tratamiento de fotos |
+| [ ] CJ-066 P0 | 050 | Inventariar datos y proveedores, definir conservación y eliminación y separar secretos por entorno. | Revisar artefactos, registros y ejemplos sin imprimir valores sensibles. Registrar responsable de incidentes. | Documentar manejo de datos y secretos |
+| [ ] CJ-067 P0 | 064, 066 | Revisar sesiones, límites de solicitudes, validación del servidor y trazabilidad de acciones administrativas. | Ejecutar pruebas defensivas en entorno propio de ensayo. Resolver hallazgos críticos y repetir la revisión. | Verificar controles del panel privado |
 
 ## 18 · Carrito, pedidos y reservas
 
-Estas tareas requieren una decisión comercial adicional. Una consulta por WhatsApp no crea una reserva.
+El carrito y los pedidos persistentes forman parte de la primera entrega. Una consulta por WhatsApp no crea una reserva.
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-068 Condicional | 049, 061 | Decidir entre lista para consultar y carrito de compra. Definir unidades, variantes y qué significa confirmar. | Mostrar a la familia un pedido con dos talles del mismo diseño y revisar el texto final. | Especificar pedidos y consultas múltiples |
-| [ ] CJ-069 Condicional | 062, 068 | Permitir agregar, modificar y quitar líneas. Revalidar el precio antes de confirmar. | Dos variantes se mantienen separadas. Al cambiar el precio, solicitar revisión antes de continuar. | Gestionar líneas y totales del carrito |
-| [ ] CJ-070 Condicional | 063, 067, 069 | Definir estados de pedido, reserva temporal, vencimiento y cancelación. Registrar operaciones repetibles sin duplicar. | Simular dos confirmaciones, último artículo y expiración. Restituir disponibilidad exactamente una vez. | Controlar reservas y pedidos concurrentes |
+| [ ] CJ-068 P0 | 049, 061 | Especificar un carrito persistente con cantidades, dos talles del mismo modelo y precios de servidor. | Definir qué ocurre al recargar, cambiar precios o agotar un talle antes de confirmar. | Especificar carrito y confirmación |
+| [ ] CJ-069 P0 | 053, 062, 068 | Permitir agregar, modificar y quitar líneas. Revalidar el precio antes de confirmar. | Dos variantes se mantienen separadas. Al cambiar el precio, solicitar revisión antes de continuar. | Gestionar líneas y totales del carrito |
+| [ ] CJ-070 P0 | 063, 067, 069 | Definir estados de pedido, reserva temporal, vencimiento y cancelación. Registrar operaciones repetibles sin duplicar. | Simular dos confirmaciones, último artículo y expiración. Restituir disponibilidad exactamente una vez. | Controlar reservas y pedidos concurrentes |
 
 ## 19 · Cobros y entregas
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-071 Condicional | 068 | Acordar retiro en local, zonas, plazos, embalaje y restricciones del transportista para joyería. | Probar destino sin cobertura y retiro gratuito. Mostrar el costo antes de confirmar o señalar que falta cotizar. | Especificar opciones de entrega |
-| [ ] CJ-072 Condicional | 069, 071 | Reel 1, 9–13 y 28–43 s. Mostrar total completo, dirección editable y errores junto al campo. | Cambiar destino, conservar datos correctos y recalcular. Desactivar extras no solicitados. | Revisar envío e importe final |
-| [ ] CJ-073 Condicional | 070, 072 | Elegir proveedor y probar únicamente en su entorno de ensayo. Validar confirmación en servidor y evitar capturar datos de tarjeta. | Ensayar aprobado, pendiente, rechazo, cancelación y notificación duplicada. Una redirección sola no confirma el pago. | Ensayar pagos con confirmación verificable |
+| [ ] CJ-071 P0 | 068 | Acordar retiro en local, zonas, plazos, embalaje y restricciones del transportista para joyería. | Probar destino sin cobertura y retiro gratuito. Mostrar el costo antes de confirmar o señalar que falta cotizar. | Especificar opciones de entrega |
+| [ ] CJ-072 P0 | 069, 071 | Reel 1, 9–13 y 28–43 s. Mostrar total completo, dirección editable y errores junto al campo. | Cambiar destino, conservar datos correctos y recalcular. Desactivar extras no solicitados. | Revisar envío e importe final |
+| [ ] CJ-073 P0 | 070, 072, 097 | Probar Mercado Pago en entorno de ensayo o registrar la alternativa aprobada. Validar confirmación en servidor y evitar capturar datos de tarjeta. | Ensayar aprobado, pendiente, rechazo, cancelación y notificación duplicada. Una redirección sola no confirma el pago. | Ensayar pagos con confirmación verificable |
 | [ ] CJ-074 Condicional | 073 | Acordar devoluciones, conciliación y respuesta a incidentes antes de habilitar cobros. | Simular devolución parcial y total con datos de prueba. Cuadrar pedido, proveedor y disponibilidad. | Documentar conciliación y devoluciones |
 
 ## 20 · Descubrimiento y presencia local
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-075 P1 | 010, 049 | Preparar títulos, descripción, horarios y contacto confirmados. Mantener la demo con noindex. | Comparar textos con datos validados por el local. Revisar resultado sin imágenes y vista social. | Preparar identidad pública de Colón Joyas |
-| [ ] CJ-076 Condicional | 015, 075 | Definir enlaces estables por pieza y material, títulos y rutas canónicas. | Abrir directamente un producto, volver al catálogo y probar código retirado. Evitar enlaces que abran otra pieza. | Crear enlaces compartibles por joya |
-| [ ] CJ-077 Condicional | 076 | Preparar sitemap y datos estructurados solo para contenido real verificable. | Excluir borradores, piezas de muestra y datos inventados. Verificar rutas públicas y tratamiento de retiradas. | Preparar indexación del catálogo real |
+| [ ] CJ-075 P1 | 049, 051 | Preparar títulos, descripción, horarios y contacto confirmados. Mantener la demo con noindex. | Comparar textos con datos validados por el local. Revisar resultado sin imágenes y vista social. | Preparar identidad pública de Colón Joyas |
+| [ ] CJ-076 P0 | 053, 075 | Definir enlaces estables por pieza y material, títulos y rutas canónicas. | Abrir directamente un producto, volver al catálogo y probar código retirado. Evitar enlaces que abran otra pieza. | Crear enlaces compartibles por joya |
+| [ ] CJ-077 P0 | 060, 076 | Generar sitemap.xml, robots.txt y datos estructurados solo para contenido real verificable. | Excluir borradores, piezas de muestra y datos inventados. Verificar rutas públicas y tratamiento de retiradas. | Preparar indexación del catálogo real |
 
 ## 21 · Imágenes y velocidad
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-078 P1 | 001 | Medir tamaño de los archivos, tiempos de apertura y memoria de imágenes de ambas versiones. Documentar equipo y condiciones. | Registrar tres cargas comparables, separar primera visita y caché y guardar una referencia visual. | Medir el costo inicial de la demo |
+| [ ] CJ-078 P1 | 051 | Medir tamaño de los archivos, tiempos de apertura y memoria de imágenes de ambas versiones. Documentar equipo y condiciones. | Registrar tres cargas comparables, separar primera visita y caché y guardar una referencia visual. | Medir el costo inicial de la demo |
 | [ ] CJ-079 P1 | 078 | Comparar recortes actuales con fotos individuales optimizadas. Reservar dimensiones y cargar primero la portada. | Comparar peso, detalle del metal, ausencia de bordes vecinos y apertura sin red. No degradar las piezas ampliadas. | Optimizar fotografías del catálogo |
 | [ ] CJ-080 P1 | 034, 078 | Revisar filtrado y renderizado con una colección ficticia mayor en un entorno aislado. | Medir escritura rápida y cambio de material. Retirar datos extra tras la prueba y confirmar las 33 piezas originales. | Reducir trabajo al filtrar la colección |
 
@@ -274,19 +287,19 @@ Estas tareas requieren una decisión comercial adicional. Una consulta por Whats
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-081 P1 | 003, 020 | Separar casos de búsqueda, materiales y códigos de las pruebas visuales. Usar etiquetas accesibles o identificadores estables en lugar de posiciones frágiles. | Alterar el orden de las categorías en un ensayo. La prueba sigue seleccionando Cadenas. Verificar las 30 combinaciones en más de un ancho. | Robustecer las pruebas de catálogo |
-| [ ] CJ-082 P1 | 003, 005 | Crear referencias visuales de portada, menú, categoría, ficha, favoritos vacíos y consulta. Registrar navegador y resolución. | Introducir un recorte temporal en una copia y comprobar que la comparación lo detecta. Aprobar referencias nuevas tras inspección humana. | Detectar regresiones visuales |
-| [ ] CJ-083 P1 | 004, 016, 081 | Preparar un comando local que valide datos, empaquetado y recorrido. Conservar salida de fallo y evidencia útil. | Una prueba rota produce resultado fallido. Una ejecución correcta deja el repositorio limpio. | Agrupar la verificación local |
-| [ ] CJ-084 Condicional | 083 | Si se autoriza, configurar integración continua para cambios futuros. Limitar permisos y excluir archivos privados. | Una rama de prueba falla con un caso roto y pasa con su corrección. La ejecución no despliega el sitio. | Automatizar las pruebas del repositorio |
+| [ ] CJ-081 P1 | 020, 051 | Separar casos de búsqueda, materiales y códigos de las pruebas visuales. Usar etiquetas accesibles o identificadores estables en lugar de posiciones frágiles. | Alterar el orden de las categorías en un ensayo. La prueba sigue seleccionando Cadenas. Verificar las 30 combinaciones en más de un ancho. | Robustecer las pruebas de catálogo |
+| [ ] CJ-082 P1 | 005, 051 | Crear referencias visuales de portada, menú, categoría, ficha, favoritos vacíos y consulta. Registrar navegador y resolución. | Introducir un recorte temporal en una copia y comprobar que la comparación lo detecta. Aprobar referencias nuevas tras inspección humana. | Detectar regresiones visuales |
+| [ ] CJ-083 P1 | 004 | Preparar un comando local que valide datos, empaquetado y recorrido. Conservar salida de fallo y evidencia útil. | Una prueba rota produce resultado fallido. Una ejecución correcta deja el repositorio limpio. | Agrupar la verificación local |
+| [ ] CJ-084 Condicional | 100 | Si se autoriza, configurar integración continua de la tienda para cambios futuros. Limitar permisos y excluir archivos privados. | Una rama de prueba falla con un caso roto y pasa con su corrección. La ejecución no despliega el sitio. | Automatizar las pruebas del repositorio |
 
 ## 23 · Publicación y dominio
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [ ] CJ-085 Condicional | 049, 066, 075 | Elegir dominio, responsable, alojamiento y entorno de ensayo. Registrar costo y renovación antes de contratar. | Acordar acceso y recuperación. No comprar ni modificar DNS durante la planificación. | Definir alojamiento y responsabilidades |
-| [ ] CJ-086 Condicional | 085 | Preparar una versión candidata con fotos autorizadas, contenido confirmado y sin piezas ficticias. Mantener separada la demo familiar. | Revisar la candidata en un entorno autorizado. Comparar listado de productos, recursos y destinos con el listado del local. | Separar la tienda real de la demostración |
-| [ ] CJ-087 Condicional | 086, 083, 089 | Completar los veinte controles siguientes. Incluir revisión de seguridad si hay datos o panel. Ensayar reversión. | Adjuntar evidencia por control y explicar excepciones. Resolver bloqueos antes de pedir autorización. | Registrar la revisión previa al lanzamiento |
-| [ ] CJ-088 Condicional | 087 | Publicar únicamente la versión autorizada y comprobar producción. Mantener disponible el retorno a la versión previa. | Revisar HTTPS, enlaces, consulta y recursos en móvil y escritorio. Ante un bloqueo, ejecutar la reversión acordada. | Registrar versión publicada y comprobaciones |
+| [ ] CJ-086 Condicional | 048, 085 | Preparar una versión candidata con fotos autorizadas, contenido confirmado y sin piezas ficticias. Mantener separada la demo de portfolio. | Revisar la candidata en un entorno autorizado. Comparar listado de productos, recursos y destinos con el listado del local. | Separar la tienda real de la demostración |
+| [ ] CJ-087 Condicional | 077, 086, 089, 100, 101, 102, 103 | Completar los veinte controles siguientes. Incluir revisión de seguridad si hay datos o panel. Exigir CJ-074 antes de activar cobros reales o verificar que sigan desactivados al publicar. Ensayar reversión. | Adjuntar evidencia por control y explicar excepciones. Resolver bloqueos antes de pedir autorización. | Registrar la revisión previa al lanzamiento |
+| [ ] CJ-088 Condicional | 087 | Publicar únicamente la versión autorizada y comprobar producción. Mantener disponible el retorno a la versión previa. | Revisar HTTPS, enlaces, compra, administración y recursos en móvil y escritorio. Ante un bloqueo, ejecutar la reversión acordada. | Registrar versión publicada y comprobaciones |
 
 ### Veinte controles de gavi-publicacion
 
@@ -332,11 +345,28 @@ Estado inicial de esta lista para producción — **pendiente**. En CJ-087 regis
 | [ ] CJ-094 Condicional | 093 | Comparar el visor anterior con un modelo 3D real de una joya. Definir presupuesto de descarga y precisión antes de construirlo. | Cargar solo por pedido. Si falla WebGL, mantener fotos y consulta. Registrar si mejora una decisión concreta. | Evaluar el valor de un visor 3D |
 | [ ] CJ-095 Condicional | 049, 066 | Considerar cita para encargos solo si el taller necesita administrar turnos. Definir horarios, cancelación y datos mínimos. | Probar choques de horario y cancelación con turnos ficticios sin enviar invitaciones. | Evaluar turnos del taller |
 
+## Entregas transversales de la tienda
+
+| Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
+|---|---|---|---|---|
+| [x] CJ-096 P0 | Base | Separar tienda operativa y portfolio en la hoja de ruta, el guion familiar y README. | Verificar dependencias sin ciclos, rutas y los veinte controles de publicación. | Separar tienda y portfolio en la planificación |
+| [ ] CJ-097 P0 | 070, 072 | Conectar la confirmación del carrito con un pedido persistente. Validar importes y stock en servidor dentro de una operación atómica. | Reintentar tras un corte de red con el mismo identificador. Solo existe un pedido y una reserva. Confirmar que la referencia permite consultar únicamente el pedido autorizado. | Crear pedidos sin duplicar reservas |
+| [ ] CJ-098 P0 | 060, 073, 097 | Añadir gestión privada de pedidos con búsqueda, detalle, estado de pago, preparación, entrega y cancelación autorizada. | Una segunda sesión ve el pedido y los cambios tras recargar. Impedir saltos de estado inválidos, acceso de terceros y liberaciones duplicadas. | Gestionar pedidos desde el panel |
+| [ ] CJ-099 P1 | 053, 069 | Mantener carrito y favoritos entre visitas en el mismo dispositivo. Revalidar precio, disponibilidad y código al restaurar. | Cerrar y reabrir. Probar sesión distinta, producto retirado y almacenamiento bloqueado. No mezclar compradores. | Conservar la selección del comprador |
+| [ ] CJ-100 P0 | 059, 067, 098, 099 | Automatizar con Playwright el guion de PLAN.md en servicios aislados y datos reproducibles. Incluir rechazo de pago, concurrencia y reintentos. | Verificar con dos sesiones que catálogo, pedido y stock persisten después de reiniciar. Comprobar que el ensayo falla ante un error deliberado en una copia desechable. | Verificar la compra de principio a fin |
+| [ ] CJ-101 P0 | 034, 043, 045, 098, 099 | Aplicar las cuatro guías Gavi al recorrido de tienda y panel. Comparar antes y después de filtros, ficha, favoritos y confirmación. | Cuatro anchos, zoom, teclado, movimiento normal y reducido, interrupciones y traza de rendimiento. Probar singular y plural de cadena de plata. Sin fallos de foco ni activación doble. | Revisar fluidez y accesibilidad de la tienda |
+| [ ] CJ-102 P0 | 085 | Configurar HTTPS en el alojamiento de ensayo autorizado. Redirigir HTTP a HTTPS manteniendo ruta y parámetros. Revisar recursos, enlaces y cookies. | Probar certificado, redirección sin bucles, ausencia de contenido mixto y renovación prevista. Repetir en producción al publicar. | Forzar conexiones HTTPS en la tienda |
+| [ ] CJ-103 P0 | 077, 086 | Probar robots.txt y sitemap.xml de la versión candidata y verificar URLs canónicas y metadatos de productos. | Solo productos reales publicados en el mapa. Excluir pruebas, portfolio, panel y pedidos. Comprobar que las rutas privadas exigen permisos aunque se conozca su dirección. | Verificar indexación y privacidad de rutas |
+| [ ] CJ-104 P2 | 098, 048 | Diseñar estadísticas del panel por período con pedidos y cancelaciones de prueba. | Comparar totales contra un conjunto conocido sin duplicar pagos ni exponer datos de clientes. | Mostrar estadísticas del negocio |
+| [ ] CJ-105 P2 | 069, 048 | Si el local lo necesita, aplicar promociones por vigencia y variante desde el servidor. | Ensayar vencimiento y devolución con importes ficticios y mostrar el descuento antes de confirmar. | Gestionar promociones por variante |
+
 ## Bitácora y traspaso
+
+**17 de diciembre de 2026 · CJ-096** — Separadas las entregas en TASK.MD, PLAN.md y README.md. Verificador independiente y code-reviewer de ECC aprobaron la planificación. Se independizaron las pruebas del portfolio y se explicitó el requisito de conciliación para activar cobros. Validadas 105 tareas, sus dependencias y 20 controles. Docker Desktop respondió en el Mac con cliente y motor 29.10.2, Compose 5.8.1 y contexto desktop-linux. Sin cambios en servicios ni aplicación. Sigue CJ-049.
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden sugerido para las primeras sesiones** — CJ-001 → CJ-002 → CJ-020 → CJ-003 → CJ-004 → CJ-005. Después, priorizar correcciones que impidan la prueba familiar, elegir una interacción por vez y volver a ejecutar el recorrido completo. Las tareas con dependencias satisfechas se pueden reordenar según los comentarios del local.
+**Orden de trabajo** — CJ-049 → CJ-050 → CJ-051 → CJ-052 → CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con panel, catálogo, carrito, pedido, pago de ensayo, revisión de experiencia y CJ-047. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 
