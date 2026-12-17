@@ -72,3 +72,12 @@ test("rechaza códigos repetidos o inválidos, importes y talles imposibles", ()
   expect(() => validarCatalogo([{ ...pieza, variantes: [] }])).toThrow(/variantes/);
   expect(() => proyectar({ imagenes: [{ ruta: "/oro.jpg", alt: "" }] })).toThrow(/Imagen/);
 });
+
+test("medallas y cruces solo se clasifican dentro de Dijes", () => {
+  for (const subtipo of ["Medallas", "Cruces"] as const) {
+    expect(fichasPublicas([{ ...pieza, subtipo }])[0]).toMatchObject({ categoria: "Dijes", subtipo });
+    expect(() => validarCatalogo([{ ...marea, subtipo }])).toThrow(/Subtipo/);
+  }
+  expect(() => validarCatalogo([{ ...pieza, categoria: "Medallas y cruces" } as unknown as Producto]))
+    .toThrow(/Producto/);
+});

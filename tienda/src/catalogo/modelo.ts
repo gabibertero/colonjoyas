@@ -1,6 +1,6 @@
 export const materiales = ["Oro", "Plata", "Plata y oro"] as const;
 const categorias = ["Anillos", "Alianzas", "Cadenas", "Pulseras", "Aros", "Dijes",
-  "Collares", "Tobilleras", "Conjuntos", "Medallas y cruces"] as const;
+  "Collares", "Tobilleras", "Conjuntos"] as const;
 const estados = ["borrador", "publicado", "archivado"] as const;
 const disponibilidad = ["desconocida", "disponible", "agotada", "por_encargo"] as const;
 
@@ -17,6 +17,7 @@ export type Producto = {
   codigo: string;
   nombre: string;
   categoria: typeof categorias[number];
+  subtipo?: "Medallas" | "Cruces";
   unidad: "pieza" | "par" | "conjunto";
   estado: typeof estados[number];
   imagenes: readonly Imagen[];
@@ -48,6 +49,8 @@ export function validarCatalogo(productos: readonly Producto[]) {
     if (!texto(p.nombre) || !categorias.includes(p.categoria) || !estados.includes(p.estado)
       || !["pieza", "par", "conjunto"].includes(p.unidad))
       throw new Error("Producto inválido: " + p.codigo);
+    if (p.subtipo !== undefined && (p.categoria !== "Dijes" || !["Medallas", "Cruces"].includes(p.subtipo)))
+      throw new Error("Subtipo de dije inválido: " + p.codigo);
     validarImagenes(p.imagenes);
     if (!Array.isArray(p.variantes) || (p.estado === "publicado" && !p.variantes.length))
       throw new Error("Faltan variantes: " + p.codigo);
@@ -73,7 +76,7 @@ export function validarCatalogo(productos: readonly Producto[]) {
 export function fichasPublicas(productos: readonly Producto[]) {
   validarCatalogo(productos);
   return productos.filter(p => p.estado === "publicado").map(p => ({
-    codigo: p.codigo, nombre: p.nombre, categoria: p.categoria, unidad: p.unidad,
+    codigo: p.codigo, nombre: p.nombre, categoria: p.categoria, subtipo: p.subtipo, unidad: p.unidad,
     variantes: p.variantes.map(v => ({
       codigo: v.codigo, material: v.material, talle: v.talle, precioCentavos: v.precioCentavos,
       imagenes: (v.imagenes.length ? v.imagenes : p.imagenes).map(({ ruta, alt }) => ({ ruta, alt })),

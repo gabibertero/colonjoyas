@@ -30,7 +30,7 @@ small{letter-spacing:.21em;text-transform:uppercase;font-size:11px}h1,h2,h3{font
 <div id="filters">
 <label>Tipo de joya<select id="type"></select></label>
 <label>Material<select id="metal"></select></label>
-<label>Buscar<input type="search" id="query" placeholder="Ej. cadenas de plata"></label>
+<label>Buscar<input type="search" id="query" placeholder="Ej. plata o CJD003"></label>
 <button onclick="resetGrid()">Ver todas</button></div>
 <p id="status" role="status"></p><div id="grid"></div>
 <button id="more" class="pill">Ver más piezas ↓</button>
@@ -38,42 +38,68 @@ small{letter-spacing:.21em;text-transform:uppercase;font-size:11px}h1,h2,h3{font
 <section id="taller"><small>Colón Joyas · Córdoba</small><h2>Un taller en familia</h2><p>En nuestro taller de avenida Colón trabajamos el oro y la plata. Hacemos joyas por encargo, grabamos alianzas y reparamos esas piezas que querés seguir usando.</p></section></main>
 <footer><a href="#inicio">Colón Joyas ↑</a><span>Av. Colón 185 · Córdoba</span><span>Propuesta · Imágenes ilustrativas</span></footer>
 <dialog id="panel" aria-label="Colón Joyas"><div class="row"><small>Colón Joyas</small><button aria-label="Cerrar" onclick="panel.close()">×</button></div><div id="detail"></div></dialog>
+<script>// Datos ficticios del portfolio. El código pertenece a la pieza, no a su posición.
+// Las portadas identifican cada categoría por el código de una de sus piezas.
+const covers = {
+  "Anillos": "CJAN001",
+  "Alianzas": "CJAL003",
+  "Cadenas": "CJCA002",
+  "Pulseras": "CJP003",
+  "Aros": "CJAR002",
+  "Dijes": "CJD002",
+  "Collares": "CJCO002",
+  "Tobilleras": "CJT001",
+  "Conjuntos": "CJCN003"
+};
+const metals = ['Oro','Plata','Plata y oro'];
+// sheet identifica la lámina. x e y son porcentajes del recorte original.
+const items = [
+  {"code":"CJAN001","legacy":"CJ-001","name":"Anillo solitario","kind":"Anillos","material":"Oro","desc":"Piedra central redonda sobre un aro fino.","sheet":"oro","x":1,"y":1},
+  {"code":"CJAR001","legacy":"CJ-002","name":"Aros Roma","kind":"Aros","material":"Plata","desc":"Argollas pequeñas de volumen redondeado.","sheet":"plata","x":50,"y":50},
+  {"code":"CJD001","legacy":"CJ-003","name":"Dije Gota","kind":"Dijes","material":"Oro","desc":"Silueta de gota con superficie pulida y pasacadena.","sheet":"oro","x":99,"y":50},
+  {"code":"CJP001","legacy":"CJ-004","name":"Pulsera Alba","kind":"Pulseras","material":"Plata","desc":"Pulsera rígida abierta con extremos redondeados.","sheet":"plata","x":1,"y":50},
+  {"code":"CJAL001","legacy":"CJ-005","name":"Alianzas Unión","kind":"Alianzas","material":"Oro","desc":"Par de alianzas lisas de perfil redondeado.","sheet":"oro","x":50,"y":1},
+  {"code":"CJCA001","legacy":"CJ-006","name":"Cadena Grumet","kind":"Cadenas","material":"Oro","desc":"Eslabones planos entrelazados de acabado brillante.","sheet":"oro","x":99,"y":1},
+  {"code":"CJP002","legacy":"CJ-007","name":"Pulsera Alba","kind":"Pulseras","material":"Oro","desc":"Pulsera rígida abierta con extremos redondeados.","sheet":"oro","x":1,"y":50},
+  {"code":"CJAR002","legacy":"CJ-008","name":"Aros Roma","kind":"Aros","material":"Oro","desc":"Argollas pequeñas de volumen redondeado.","sheet":"oro","x":50,"y":50},
+  {"code":"CJCO001","legacy":"CJ-009","name":"Collar Perla","kind":"Collares","material":"Oro","desc":"Perla central entre dos pequeñas esferas.","sheet":"oro","x":1,"y":99},
+  {"code":"CJT001","legacy":"CJ-010","name":"Tobillera Astral","kind":"Tobilleras","material":"Oro","desc":"Cadena regulable con pequeñas estrellas colgantes.","sheet":"oro","x":50,"y":99},
+  {"code":"CJCN001","legacy":"CJ-011","name":"Conjunto Jazmín","kind":"Conjuntos","material":"Oro","desc":"Collar y par de aros con flores de cinco pétalos.","sheet":"oro","x":99,"y":99},
+  {"code":"CJAN002","legacy":"CJ-012","name":"Anillo Esmeralda","kind":"Anillos","material":"Plata","desc":"Piedra verde ovalada con engarce de cuatro uñas.","sheet":"plata","x":1,"y":1},
+  {"code":"CJAL002","legacy":"CJ-013","name":"Alianzas Unión","kind":"Alianzas","material":"Plata","desc":"Par de alianzas lisas de perfil redondeado.","sheet":"plata","x":50,"y":1},
+  {"code":"CJCA002","legacy":"CJ-014","name":"Cadena Grumet","kind":"Cadenas","material":"Plata","desc":"Eslabones planos entrelazados de acabado brillante.","sheet":"plata","x":99,"y":1},
+  {"code":"CJD002","legacy":"CJ-015","name":"Dije Gota","kind":"Dijes","material":"Plata","desc":"Silueta de gota con superficie pulida y pasacadena.","sheet":"plata","x":99,"y":50},
+  {"code":"CJCO002","legacy":"CJ-016","name":"Collar Índigo","kind":"Collares","material":"Plata","desc":"Piedra ovalada azul sobre cadena fina.","sheet":"plata","x":1,"y":99},
+  {"code":"CJT002","legacy":"CJ-017","name":"Tobillera Astral","kind":"Tobilleras","material":"Plata","desc":"Cadena regulable con pequeñas estrellas colgantes.","sheet":"plata","x":50,"y":99},
+  {"code":"CJCN002","legacy":"CJ-018","name":"Conjunto Jazmín","kind":"Conjuntos","material":"Plata","desc":"Collar y par de aros con flores de cinco pétalos.","sheet":"plata","x":99,"y":99},
+  {"code":"CJAN003","legacy":"CJ-019","name":"Anillo Trenza","kind":"Anillos","material":"Plata y oro","desc":"Dos tonos se entrelazan en una banda continua.","sheet":"mixto","x":1,"y":1},
+  {"code":"CJAL003","legacy":"CJ-020","name":"Alianzas Unión","kind":"Alianzas","material":"Plata y oro","desc":"Par de alianzas lisas de perfil redondeado.","sheet":"mixto","x":50,"y":1},
+  {"code":"CJCA003","legacy":"CJ-021","name":"Cadena Grumet","kind":"Cadenas","material":"Plata y oro","desc":"Eslabones planos entrelazados de acabado brillante.","sheet":"mixto","x":99,"y":1},
+  {"code":"CJP003","legacy":"CJ-022","name":"Pulsera Alba","kind":"Pulseras","material":"Plata y oro","desc":"Pulsera rígida abierta con extremos redondeados.","sheet":"mixto","x":1,"y":50},
+  {"code":"CJAR003","legacy":"CJ-023","name":"Aros Roma","kind":"Aros","material":"Plata y oro","desc":"Argollas pequeñas de volumen redondeado.","sheet":"mixto","x":50,"y":50},
+  {"code":"CJD003","legacy":"CJ-024","name":"Dije Gota","kind":"Dijes","material":"Plata y oro","desc":"Silueta de gota con superficie pulida y pasacadena.","sheet":"mixto","x":99,"y":50},
+  {"code":"CJCO003","legacy":"CJ-025","name":"Collar Sol","kind":"Collares","material":"Plata y oro","desc":"Sol de dos tonos con rayos ondulados.","sheet":"mixto","x":1,"y":99},
+  {"code":"CJT003","legacy":"CJ-026","name":"Tobillera Astral","kind":"Tobilleras","material":"Plata y oro","desc":"Cadena regulable con pequeñas estrellas colgantes.","sheet":"mixto","x":50,"y":99},
+  {"code":"CJCN003","legacy":"CJ-027","name":"Conjunto Jazmín","kind":"Conjuntos","material":"Plata y oro","desc":"Collar y par de aros con flores de cinco pétalos.","sheet":"mixto","x":99,"y":99},
+  {"code":"CJD004","legacy":"CJ-028","name":"Medalla Norte","kind":"Dijes","subtype":"Medallas","material":"Oro","desc":"Medalla circular con estrella de ocho puntas.","sheet":"simbolos","x":1,"y":1},
+  {"code":"CJD005","legacy":"CJ-029","name":"Medalla Norte","kind":"Dijes","subtype":"Medallas","material":"Plata","desc":"Medalla circular con estrella de ocho puntas.","sheet":"simbolos","x":50,"y":1},
+  {"code":"CJD006","legacy":"CJ-030","name":"Medalla Norte","kind":"Dijes","subtype":"Medallas","material":"Plata y oro","desc":"Medalla circular con estrella de ocho puntas.","sheet":"simbolos","x":99,"y":1},
+  {"code":"CJD007","legacy":"CJ-031","name":"Cruz Serena","kind":"Dijes","subtype":"Cruces","material":"Oro","desc":"Cruz de líneas simples con bordes suaves.","sheet":"simbolos","x":1,"y":99},
+  {"code":"CJD008","legacy":"CJ-032","name":"Cruz Serena","kind":"Dijes","subtype":"Cruces","material":"Plata","desc":"Cruz de líneas simples con bordes suaves.","sheet":"simbolos","x":50,"y":99},
+  {"code":"CJD009","legacy":"CJ-033","name":"Cruz Serena","kind":"Dijes","subtype":"Cruces","material":"Plata y oro","desc":"Cruz de líneas simples con bordes suaves.","sheet":"simbolos","x":99,"y":99}
+];
+</script>
 <script>
 const $=id=>document.getElementById(id),panel=$('panel'),detail=$('detail'),query=$('query');
-const metals=['Oro','Plata','Plata y oro'];
-const types=['Anillos','Alianzas','Cadenas','Pulseras','Aros','Dijes','Collares','Tobilleras','Conjuntos','Medallas y cruces'];
-// Una fila por diseño. Las columnas de variantes siguen el orden de los metales.
-const designs=[
-  [['Anillo solitario','Anillo Esmeralda','Anillo Trenza'],['Piedra central redonda sobre un aro fino.','Piedra verde ovalada con engarce de cuatro uñas.','Dos tonos se entrelazan en una banda continua.']],
-  ['Alianzas Unión','Par de alianzas lisas de perfil redondeado.'],
-  ['Cadena Grumet','Eslabones planos entrelazados de acabado brillante.'],
-  ['Pulsera Alba','Pulsera rígida abierta con extremos redondeados.'],
-  ['Aros Roma','Argollas pequeñas de volumen redondeado.'],
-  ['Dije Gota','Silueta de gota con superficie pulida y pasacadena.'],
-  [['Collar Perla','Collar Índigo','Collar Sol'],['Perla central entre dos pequeñas esferas.','Piedra ovalada azul sobre cadena fina.','Sol de dos tonos con rayos ondulados.']],
-  ['Tobillera Astral','Cadena regulable con pequeñas estrellas colgantes.'],
-  ['Conjunto Jazmín','Collar y par de aros con flores de cinco pétalos.'],
-  ['Medalla Norte','Medalla circular con estrella de ocho puntas.'],
-  ['Cruz Serena','Cruz de líneas simples con bordes suaves.']
-];
+const types=Object.keys(covers);
 const type=$('type'),metal=$('metal'),fav=new Set();
 for(const [select,options] of [[type,types],[metal,metals]]){
   select.add(new Option('Todos',''));
   options.forEach(value=>select.add(new Option(value,value)));
 }
-// Mantener los cuatro códigos de la demo original.
-const first=[0,13,5,12];
-const order=[...first,...Array.from({length:33},(_,i)=>i).filter(i=>!first.includes(i))];
-const items=order.map((id,i)=>{
-  const m=id<27?Math.floor(id/9):(id-27)%3;
-  const d=id<27?id%9:9+Math.floor((id-27)/3);
-  const [name,desc]=designs[d].map(v=>Array.isArray(v)?v[m]:v);
-  return {name,desc,m,d,kind:types[Math.min(d,9)],material:metals[m],code:'CJ-'+String(i+1).padStart(3,'0')};
-});
-function art({d,m}){
-  const sheet=d<9?['oro','plata','mixto'][m]:'simbolos';
-  const x=d<9?d%3:m, y=d<9?Math.floor(d/3):2*(d-9);
-  return `<span aria-hidden="true" class="art ${sheet}" style="--x:${1+x*49}%;--y:${1+y*49}%"></span>`;
+const byCode=new Map(items.map(p=>[p.code,p]));
+function art({sheet,x,y}){
+  return `<span aria-hidden="true" class="art ${sheet}" style="--x:${x}%;--y:${y}%"></span>`;
 }
 let favorites=false,limit=8;
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -82,16 +108,15 @@ function render(){
   const wantsGold=terms.includes('oro'), wantsSilver=terms.includes('plata');
   const requested=wantsGold&&wantsSilver?'Plata y oro':wantsGold?'Oro':wantsSilver?'Plata':'';
   const results=items.filter(p=>{
-    if(favorites&&!fav.has(p)||type.value&&p.kind!==type.value||metal.value&&p.material!==metal.value)return false;
+    if(favorites&&!fav.has(p.code)||type.value&&p.kind!==type.value||metal.value&&p.material!==metal.value)return false;
     if(requested&&p.material!==requested)return false;
-    const category=p.d===9?'medallas':p.d===10?'cruces':p.kind;
-    const text=normalize([p.name,p.material,category,p.code,p.desc].join(' '));
+    const text=normalize([p.name,p.material,p.kind,p.subtype,p.code,p.legacy,p.desc].join(' '));
     return terms.every(t=>text.includes(t));
   });
   $('title').textContent=favorites?'Tus favoritos':type.value||(terms.length||metal.value?'Colección':'Piezas destacadas');
   $('heart').setAttribute('aria-pressed',favorites);
   [...$('categories').children].forEach((b,i)=>b.setAttribute('aria-pressed',type.value===types[i]));
-  $('grid').innerHTML=results.slice(0,limit).map(p=>`<button class="piece" id="${p.code}" onclick="piece(${items.indexOf(p)})">${art(p)}${p.name}<span>${p.material} · Ver pieza →</span></button>`).join('');
+  $('grid').innerHTML=results.slice(0,limit).map(p=>`<button class="piece" id="${p.code}" onclick="piece(this.id)">${art(p)}${p.name}<span>${p.material} · ${p.code}<br>Ver pieza →</span></button>`).join('');
   $('more').hidden=results.length<=limit;
   $('status').textContent=results.length?`Mostrando ${Math.min(limit,results.length)} de ${results.length} ${results.length===1?'pieza':'piezas'}`:
     favorites&&!fav.size?'Todavía no guardaste joyas. Elegí Ver todas y abrí una pieza para guardarla.':'Sin coincidencias. Probá otro filtro o elegí Ver todas.';
@@ -112,7 +137,7 @@ function choose(select,value){
   favorites=false;query.value='';select.value=value;refresh();jump();
 }
 $('categories').innerHTML=types.map((name,i)=>{
-  const cover=items.find(p=>p.d===i&&p.m===[0,2,1,2,0,1,1,0,2,0][i]);
+  const cover=byCode.get(covers[name]);
   return `<button onclick="choose($('type'),types[${i}])">${art(cover)}${name}</button>`;
 }).join('');
 query.oninput=type.onchange=metal.onchange=refresh;
@@ -126,19 +151,19 @@ function openMenu(){
     '<a href="#joyas" onclick="panel.close();resetGrid()">Todas las joyas</a><a href="#taller" onclick="panel.close()">El taller</a><a href="#inicio" onclick="panel.close()">Inicio</a>';
   panel.showModal();panel.scrollTop=0;
 }
-function piece(i){
-  const p=items[i];
+function piece(code){
+  const p=byCode.get(code);
   panel.setAttribute('aria-label',p.name+' · '+p.material);
   detail.innerHTML=`${art(p)}<small>${p.material} · ${p.code}</small><h3>${p.name}</h3><p>${p.desc}</p>
     <button id="save"></button><button class="pill" id="ask">Consultar disponibilidad →</button>
     <div id="preview" hidden tabindex="-1"><p id="msg">¡Hola, Colón Joyas! Me interesa ${p.name} en ${p.material.toLowerCase()} (${p.code}). ¿Me pasan el precio y la disponibilidad?</p>
     <p>Vista previa de WhatsApp. Esta demo no envía mensajes.</p></div>`;
-  const label=()=>{$('save').textContent=fav.has(p)?'♥ Quitar de favoritos':'♡ Guardar en favoritos'};
+  const label=()=>{$('save').textContent=fav.has(p.code)?'♥ Quitar de favoritos':'♡ Guardar en favoritos'};
   label();
-  $('save').onclick=()=>{fav.has(p)?fav.delete(p):fav.add(p);label()};
+  $('save').onclick=()=>{fav.has(p.code)?fav.delete(p.code):fav.add(p.code);label()};
   panel.onclose=()=>{
     panel.onclose=null;
-    if(favorites&&!fav.has(p)){
+    if(favorites&&!fav.has(p.code)){
       render();($('grid').firstElementChild||$('title')).focus();
     }
   };

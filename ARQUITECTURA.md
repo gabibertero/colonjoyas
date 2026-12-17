@@ -12,7 +12,7 @@ El [modelo TypeScript](tienda/src/catalogo/modelo.ts) define los datos de ensayo
 
 | Concepto | Identidad y reglas |
 |---|---|
-| Producto | Diseño con código permanente, nombre, una de las diez categorías, unidad de venta (pieza, par o conjunto) y estado. Solo se muestran productos publicados. Borradores y archivados conservan sus códigos. |
+| Producto | Diseño con código permanente, nombre, una de las nueve categorías (Medallas y Cruces son subtipos de Dijes), unidad de venta (pieza, par o conjunto) y estado. Solo se muestran productos publicados. Borradores y archivados conservan sus códigos. |
 | Variante | Pertenece a un producto. Código explícito y único en todo el catálogo, incluso frente a códigos de producto. Material (oro, plata o plata y oro), talle comercial opcional, precio en centavos de ARS y disponibilidad informada manualmente. El orden nunca define el código. |
 | Selección | Por ahora un diseño admite una variante por combinación de material y talle, incluso cuando el talle es nulo. Antes de ofrecer largos o anchos distintos para la misma combinación, habrá que ampliar esa clave. El código sigue siendo la referencia del cliente. |
 | Fotos | El orden del arreglo define portada y galería. Cada foto tiene una ruta local y texto alternativo. La galería de la variante reemplaza la general cuando existe. Para publicar se exige al menos una variante y una foto efectiva por variante. |

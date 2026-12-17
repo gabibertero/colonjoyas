@@ -45,11 +45,12 @@ docker stop colon-cj051
 
 Descargá [Colon-Joyas.html](./Colon-Joyas.html) y abrilo en un navegador. Incluye las imágenes y funciona sin conexión. También podés clonar el repositorio y abrir [index.html](./index.html) desde la carpeta del proyecto.
 
-La demo permite combinar diez categorías con oro, plata o plata y oro, buscar por pieza o código, guardar favoritos durante la visita y ver el texto de una consulta por WhatsApp. Las 33 piezas son ficticias. No se envían mensajes ni se procesan pagos o reservas.
+La demo permite combinar nueve categorías con oro, plata o plata y oro, buscar por pieza o código, guardar favoritos durante la visita y ver el texto de una consulta por WhatsApp. Dijes incluye los dijes clásicos, las medallas y las cruces. Podés escribir «medallas» o «cruces» para ver solo ese grupo. Cada pieza ficticia lleva una referencia propia, por ejemplo CJD003. Ver las [33 equivalencias por categoría](CODIGOS.md). No se envían mensajes ni se procesan pagos o reservas.
 
 ## Editar la demo
 
 - `index.html` contiene la estructura, los estilos y la interacción.
+- [catalogo.js](catalogo.js) contiene las piezas, referencias y portadas. Mantenelo junto a `index.html` al editar. La copia portátil lo lleva incrustado.
 - `marca/Logo.png` contiene el logo del local.
 - `generated_images/` contiene la portada y cuatro láminas generadas con IA. Cada ficha muestra un recorte de su lámina mediante CSS.
 - Después de modificar la versión editable, ejecutá `node empaquetar.mjs` para regenerar el HTML independiente. No requiere instalar dependencias.

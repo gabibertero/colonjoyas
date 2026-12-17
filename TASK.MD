@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-015. Estabilizar los 33 códigos de pieza según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-055. Crear el esquema y las validaciones del catálogo según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -22,12 +22,12 @@
 | Estado | Evidencia | Qué preservar |
 |---|---|---|
 | [x] Imágenes ilustrativas | 13083f9 | Cuatro láminas JPEG para los productos. La portada usa otra maqueta PNG. |
-| [x] Catálogo | 0586cfd | 33 piezas, tres materiales y diez categorías. Medallas y cruces comparten categoría. |
+| [x] Catálogo | 0586cfd | 33 piezas y tres materiales. Desde CJ-015 hay nueve categorías, con medallas y cruces dentro de Dijes. |
 | [x] Navegación y versión portátil | 6ea4d4e | Menú, búsqueda, filtros, favoritos en memoria, consulta simulada y expansión de la lista. |
 | [ ] Presentación familiar validada | Guion en PLAN.md | Registrar observaciones reales antes de atribuir preferencias a la familia. |
 | [ ] Operación comercial | Pendiente de decisión | Las imágenes generadas, los códigos y las descripciones sirven para probar. No ofrecer existencias, precios, pagos o reservas reales. |
 
-**Mapa de archivos** — [index.html](index.html) contiene interfaz, estilos, catálogo y lógica. [empaquetar.mjs](empaquetar.mjs) incrusta imágenes en [Colon-Joyas.html](Colon-Joyas.html). Editar la fuente y regenerar la copia. [prueba.cjs](prueba.cjs) usa Playwright y Chrome. Las capturas de demo/ son locales. Mantener fuera del repositorio datos personales, credenciales, notas privadas, inventarios internos y registros de clientes.
+**Mapa de archivos** — [index.html](index.html) contiene interfaz, estilos y lógica. [catalogo.js](catalogo.js) conserva los 33 códigos y recortes del portfolio. [empaquetar.mjs](empaquetar.mjs) incrusta datos e imágenes en [Colon-Joyas.html](Colon-Joyas.html). Editar la fuente y regenerar la copia. [prueba.cjs](prueba.cjs) usa Playwright y Chrome. Las capturas de demo/ son locales. Mantener fuera del repositorio datos personales, credenciales, notas privadas, inventarios internos y registros de clientes.
 
 ## Qué versión recibe cada cambio
 
@@ -125,7 +125,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-015 P0 | 054 | Sustituir códigos derivados de posición por identificadores explícitos. Separar datos y presentación manteniendo el empaquetado. | Comparar las 33 correspondencias antes y después. Reordenar en una prueba y verificar que CJ-001 a CJ-004 y los demás códigos no cambien. | Estabilizar códigos de pieza |
+| [x] CJ-015 P0 | 054 | Sustituir códigos derivados de posición por identificadores explícitos. Separar datos y presentación manteniendo el empaquetado. | Comparar las 33 correspondencias antes y después. Migrar a CJ + categoría + tres cifras y comprobar que el reordenamiento mantiene cada referencia. Conservar los anteriores como alias de búsqueda. | Estabilizar códigos de pieza |
 | [ ] CJ-016 P1 | 015 | Validar que cada pieza tenga código único, categoría, material, nombre, descripción y foto válida. | Probar duplicado, material desconocido y foto ausente con datos ficticios. Informar campo y pieza afectados. | Validar el catálogo de muestra |
 | [ ] CJ-017 P1 | 005 | Reel 3, 13,5–18 s. Probar selector de material con radios y marca deslizante en escritorio. Conservar alternativa compacta si el ancho es insuficiente. | Usar flechas, tacto y cambios rápidos. Sincronizar todos los controles. Con reduce la marca aparece en destino. | Mostrar el material con un selector accesible |
 | [ ] CJ-018 P1 | 015, 017 | Reel 2, 23,5–28,5 s. Mantener nodos por código y mover solo las tarjetas que cambian de lugar. | Alternar tres filtros antes de terminar la animación. Sin duplicados, clics en piezas equivocadas ni pérdida de foco. Con reduce ordenar al instante. | Dar continuidad al filtrado de piezas |
@@ -212,7 +212,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 | [x] CJ-050 P0 | 049 | Diseñar la tienda con Docker Compose. Evaluar Next.js, TypeScript, Prisma y PostgreSQL para la aplicación y separar desarrollo, pruebas y producción. | Registrar diagrama, límites de acceso, almacenamiento, migraciones, puertos y recuperación. Ninguna dependencia del HTML de portfolio. | Definir arquitectura y aislamiento de la tienda |
 | [x] CJ-051 P0 | 050 | Crear la aplicación en un directorio propio con una ficha ficticia y pruebas de teclado, movimiento normal y reducido. Preparar su imagen de desarrollo. | Compilar y probar la ficha en un entorno aislado. Detectar errores de página. Mantener independiente el HTML del portfolio. | Crear la aplicación y su primera ficha |
 | [x] CJ-052 P0 | 051 | Configurar Compose con aplicación, PostgreSQL, volumen persistente, comprobaciones de salud y ejemplo de variables sin credenciales reales. Escribir tutorial desde cero para Mac. | Mostrar arranque, URL, registros, parada y reinicio en terminal y Docker Desktop. Guardar un dato de ensayo, recrear el contenedor conservando el volumen y verificarlo. Explicar cómo diagnosticar un puerto ocupado. | Levantar la tienda y PostgreSQL en Docker Desktop |
-| [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 30 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
+| [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 27 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
 
 ### 14 · Datos y PostgreSQL
 
@@ -289,7 +289,7 @@ El carrito y los pedidos persistentes forman parte de la primera entrega. Una co
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-081 P1 | 020, 051 | Separar casos de búsqueda, materiales y códigos de las pruebas visuales. Usar etiquetas accesibles o identificadores estables en lugar de posiciones frágiles. | Alterar el orden de las categorías en un ensayo. La prueba sigue seleccionando Cadenas. Verificar las 30 combinaciones en más de un ancho. | Robustecer las pruebas de catálogo |
+| [ ] CJ-081 P1 | 020, 051 | Separar casos de búsqueda, materiales y códigos de las pruebas visuales. Usar etiquetas accesibles o identificadores estables en lugar de posiciones frágiles. | Alterar el orden de las categorías en un ensayo. La prueba sigue seleccionando Cadenas. Verificar las 27 combinaciones en más de un ancho. | Robustecer las pruebas de catálogo |
 | [ ] CJ-082 P1 | 005, 051 | Crear referencias visuales de portada, menú, categoría, ficha, favoritos vacíos y consulta. Registrar navegador y resolución. | Introducir un recorte temporal en una copia y comprobar que la comparación lo detecta. Aprobar referencias nuevas tras inspección humana. | Detectar regresiones visuales |
 | [ ] CJ-083 P1 | 004 | Preparar un comando local que valide datos, empaquetado y recorrido. Conservar salida de fallo y evidencia útil. | Una prueba rota produce resultado fallido. Una ejecución correcta deja el repositorio limpio. | Agrupar la verificación local |
 | [ ] CJ-084 Condicional | 100 | Si se autoriza, configurar integración continua de la tienda para cambios futuros. Limitar permisos y excluir archivos privados. | Una rama de prueba falla con un caso roto y pasa con su corrección. La ejecución no despliega el sitio. | Automatizar las pruebas del repositorio |
@@ -384,6 +384,10 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 
 ## Bitácora y traspaso
 
+**17 de diciembre de 2026 · CJ-015** — [33 equivalencias](CODIGOS.md) entre la base 456fa13 y los nuevos códigos por categoría y material. Se conservan las referencias antiguas para buscar. Nueve categorías y 27 combinaciones. Dijes incluye medallas y cruces tanto en el portfolio como en el modelo de tienda. Las fichas de la tienda siguen independientes. Regenerar dos veces con `node empaquetar.mjs` dio el mismo SHA-256 (6b03df17…). En macOS con Chrome 159 y Node 26, `NODE_PATH="$PWD/tienda/node_modules" node prueba.cjs` pasó sin red en ambos HTML, portátil aislado, orden invertido, alias, favoritos y consultas. En tienda/, `npm run build` y `npm test` pasaron los 15 casos. Verificador independiente y code-reviewer ECC aprobaron.
+
+Prueba adicional de CJD003 con movimiento normal, teclado y tacto emulado a 320, 390, 768 y 1440 px en ambos HTML. Capturas temporales en /tmp/cj015-XZ9zQs/. Con zoom CSS 2 en body a 1440 × 844 el clic automático en Consultar quedó fuera del área visible. Pasó con teclado y con puntero a 720 × 422 con escala 2. Pendiente comprobar el zoom nativo en CJ-045. Sin equipo táctil físico. Sigue CJ-055.
+
 **17 de diciembre de 2026 · CJ-054** — Modelo en tienda/src/catalogo/, ficha Marea y pruebas en tienda/tests/. Stock exclusivamente manual y venta física. En macOS arm64 desde tienda/, `npm run build` y `npm test` pasaron. Tras `./entorno dev up -d --build --wait app`, `TIENDA_URL=http://127.0.0.1:3000 npm test` también pasó. Seis casos de catálogo y ocho de Chrome por ejecución. Probados par por encargo, pieza única, tres materiales, reordenamiento, validación y fotos públicas. Tras revisión se limitaron ambas galerías a ruta y texto alternativo y se repitieron las pruebas. Verificador independiente y code-reviewer de ECC aprobaron. Capturas temporales de /tmp/cj054-v3 idénticas a /tmp/cj054-prev.vukEZh/antes a 320, 390, 768 y 1440 px con movimiento reducido. Teclado y ambos modos de movimiento emulados. Sin teléfono físico. Sin cambios en el portfolio ni migraciones. Sigue CJ-015.
 
 **17 de diciembre de 2026 · CJ-052** — [Guía para Mac](README.md#docker-desde-cero-para-la-tienda), ARQUITECTURA.md, tienda/compose.yaml, entorno, .env.example y tests/persistencia.sh. En macOS arm64 y Docker Desktop con Compose 5.8.1, los dos proyectos arrancaron con app y db saludables, HTTP 200 en 3000 y 3100 y PostgreSQL 17 interno. Desde tienda/ se ejecutó `sh tests/persistencia.sh`. La marca sobrevivió al reemplazo de db y al reinicio de pruebas. Desarrollo conservó su contenedor sin esa tabla. Playwright pasó 8/8 en Chrome contra 3100. Se verificaron estado, registros y parada desde Terminal. El recorrido gráfico de Docker Desktop quedó documentado sin prueba manual de sus botones.
@@ -402,7 +406,7 @@ En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 
