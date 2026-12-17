@@ -1,29 +1,39 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { fichaMarea } from "../src/catalogo/marea";
 
-export default function Consulta() {
+export default function Consulta({ ficha, children }: { ficha: typeof fichaMarea; children: React.ReactNode }) {
   const [lista, habilitar] = useState(false);
   useEffect(() => habilitar(true), []);
-  const [talle, elegir] = useState<number | null>(null);
+  const [seleccion, elegir] = useState<string | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
-  const codigo = talle ? "AN-01-" + talle : "AN-01";
+  const variante = ficha.variantes.find(v => v.codigo === seleccion);
+  const codigo = variante?.codigo ?? ficha.codigo;
+  const talle = variante?.talle;
+  const opciones = [...ficha.variantes, null];
+  const primero = ficha.variantes[0].precioCentavos;
+  const comun = ficha.variantes.every(v => v.precioCentavos === primero) ? primero : null;
+  const precio = variante ? variante.precioCentavos : comun;
 
   return <>
+    <p className="precio">{precio === null ? "Consultar precio" :
+      <>{`$${(precio / 100).toLocaleString("es-AR")}`} <small>ARS</small></>}</p>
+    {children}
     <fieldset disabled={!lista}>
       <legend>Talle</legend>
       <div className="opciones">
-        {[16, 18, null].map(valor =>
-          <label key={valor ?? "consulta"}>
-            <input type="radio" name="talle" checked={talle === valor}
-              onChange={() => elegir(valor)} />
-            <span>{valor ?? "No sé mi talle"}</span>
+        {opciones.map(valor =>
+          <label key={valor?.codigo ?? "consulta"}>
+            <input type="radio" name="talle" checked={(valor?.codigo ?? null) === seleccion}
+              onChange={() => elegir(valor?.codigo ?? null)} />
+            <span>{valor?.talle ?? "No sé mi talle"}</span>
           </label>
         )}
       </div>
     </fieldset>
     <div className="estado">
-      <span>Disponibilidad a confirmar</span>
+      <span>{variante?.aviso ?? "Disponibilidad a confirmar"}</span>
       <span aria-live="polite">Ref. {codigo}</span>
     </div>
     <button disabled={!lista} aria-haspopup="dialog" onClick={() => dialogo.current?.showModal()}>

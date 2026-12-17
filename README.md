@@ -4,12 +4,12 @@ Joyería familiar con taller en Córdoba, Argentina. El proyecto tiene dos entre
 
 | Entrega | Estado | Uso |
 |---|---|---|
-| Tienda online | Primera ficha local | Venta asistida por WhatsApp, stock manual y alianzas por encargo. Primera presentación privada con pedidos persistentes, administración y pagos de prueba. |
+| Tienda online | Primera ficha local | Catálogo de ensayo con stock manual. Venta actual exclusiva en el local físico. Primera presentación privada con pedidos persistentes, administración y pagos de prueba. |
 | Portfolio | Disponible | Catálogo HTML independiente con piezas ficticias y consultas simuladas. |
 
 ## Tienda online
 
-El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. Docker Compose ya arranca la ficha y PostgreSQL. La conexión del catálogo a la base y las cuentas siguen pendientes. Para empezar, seguí la [guía de Docker para Mac](#docker-desde-cero-para-la-tienda).
+El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local comprueba el stock manualmente. El plazo de 24 horas para pagar forma parte del ensayo privado previsto. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. Docker Compose ya arranca la ficha y PostgreSQL. La conexión del catálogo a la base y las cuentas siguen pendientes. Para empezar, seguí la [guía de Docker para Mac](#docker-desde-cero-para-la-tienda).
 
 La tienda tendrá servidores, datos y configuración independientes del portfolio. Los datos de ensayo se mantendrán separados de producción. Nunca incluir secretos, pedidos ni información de clientes en los archivos públicos.
 

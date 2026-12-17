@@ -4,6 +4,24 @@
 
 El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una consulta y el local confirma la disponibilidad. Solo entonces empieza la reserva. La tienda debe poder compilarse, probarse y recuperarse sin los HTML, scripts ni imágenes del portfolio. El contexto de construcción será exclusivamente `tienda/`. CJ-056 cargará datos ficticios propios y CJ-053 comprobará la equivalencia del catálogo por separado.
 
+## CJ-054 · Catálogo con inventario manual
+
+Hoy se vende únicamente en el local físico. El personal verifica cada pieza en el mostrador. La web permite consultar. Los recorridos de pedido, pago y reserva de este documento corresponden exclusivamente a futuros ensayos privados. Cualquier automatización comercial requiere una nueva decisión del local.
+
+El [modelo TypeScript](tienda/src/catalogo/modelo.ts) define los datos de ensayo. CJ-055 llevará las restricciones a PostgreSQL. La [ficha Marea](tienda/src/catalogo/marea.ts) sigue siendo independiente del portfolio.
+
+| Concepto | Identidad y reglas |
+|---|---|
+| Producto | Diseño con código permanente, nombre, una de las diez categorías, unidad de venta (pieza, par o conjunto) y estado. Solo se muestran productos publicados. Borradores y archivados conservan sus códigos. |
+| Variante | Pertenece a un producto. Código explícito y único en todo el catálogo, incluso frente a códigos de producto. Material (oro, plata o plata y oro), talle comercial opcional, precio en centavos de ARS y disponibilidad informada manualmente. El orden nunca define el código. |
+| Selección | Por ahora un diseño admite una variante por combinación de material y talle, incluso cuando el talle es nulo. Antes de ofrecer largos o anchos distintos para la misma combinación, habrá que ampliar esa clave. El código sigue siendo la referencia del cliente. |
+| Fotos | El orden del arreglo define portada y galería. Cada foto tiene una ruta local y texto alternativo. La galería de la variante reemplaza la general cuando existe. Para publicar se exige al menos una variante y una foto efectiva por variante. |
+| Precio | Un entero no negativo representa centavos. Un valor nulo indica que hay que consultar el precio. Cero conserva su valor. Cambiar el precio no cambia el código. |
+
+El catálogo no registra cantidades ni movimientos. El estado manual «desconocida» y el último dato «disponible» se muestran como «Disponibilidad a confirmar». «Agotada» se muestra como «Agotado». «Por encargo» identifica una consulta de fabricación sin stock asociado. Las alianzas pueden cotizarse como par sin asignar talles personales al catálogo. La publicación de una pieza y su disponibilidad son independientes.
+
+La ficha actual ofrece solo plata y dos talles. «No sé mi talle» consulta el código del diseño. Al elegir un talle se usa el código explícito de la variante. Los casos de tres materiales y de alianzas se comprueban en [pruebas del modelo](tienda/tests/catalogo.spec.ts). La interfaz multivariante completa y la importación de los 33 códigos siguen pendientes.
+
 ## Recorrido y límites de acceso
 
 ```text

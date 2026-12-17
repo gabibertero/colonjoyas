@@ -1,7 +1,12 @@
 import Image from "next/image";
+import { fichaMarea } from "../src/catalogo/marea";
+import { notFound } from "next/navigation";
 import Consulta from "./consulta";
 
 export default function Ficha() {
+  if (!fichaMarea) notFound();
+  const [primera] = fichaMarea.variantes;
+  const [foto] = primera.imagenes;
   return <>
     <header>
       <span>Córdoba, Argentina</span>
@@ -9,13 +14,13 @@ export default function Ficha() {
       <span>Demo privada</span>
     </header>
     <main>
-      <Image className="foto" src="/an-01.jpg" alt="Anillo de plata con dos curvas pulidas que se cruzan en el frente" width={1024} height={1024} preload unoptimized />
+      <Image className="foto" src={foto.ruta} alt={foto.alt} width={1024} height={1024} preload unoptimized />
       <article>
-        <p className="serie">Anillos · Plata</p>
-        <h1>Anillo Marea</h1>
-        <p className="precio">$50.000 <small>ARS</small></p>
-        <p className="detalle">Dos curvas de plata se encuentran en una banda ancha. El acabado pulido refleja la luz con cada movimiento de la mano.</p>
-        <Consulta />
+        <p className="serie">{`${fichaMarea.categoria} · ${primera.material}`}</p>
+        <h1>{fichaMarea.nombre}</h1>
+        <Consulta ficha={fichaMarea}>
+          <p className="detalle">Dos curvas de plata se encuentran en una banda ancha. El acabado pulido refleja la luz con cada movimiento de la mano.</p>
+        </Consulta>
       </article>
     </main>
   </>;

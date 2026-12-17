@@ -1,10 +1,12 @@
 # Colón Joyas · Guía de implementación y verificación
 
-**Primera entrega** — Una tienda funcional para presentar a los padres de Gabi en un entorno privado. Deben poder publicar una joya, consultarla desde otra sesión y confirmar la reserva desde el local, ver el pedido en administración y comprobar el stock después de reiniciar. El pago se ensaya sin dinero real. WhatsApp será el canal principal de venta. Simular la consulta sin envío.
+**Operación actual** — Venta exclusiva en el local físico y stock únicamente manual. Las cantidades, reservas y pagos de las tareas posteriores son simulaciones privadas. Mantener desactivada la venta automática hasta una decisión expresa del local.
+
+**Primera entrega** — Una tienda funcional para presentar a los padres de Gabi en un entorno privado. Deben poder publicar una joya, consultarla desde otra sesión y confirmar la reserva desde el local, ver el pedido en administración y comprobar el stock después de reiniciar. El pago se ensaya sin dinero real. WhatsApp será el canal principal de consulta. Simular la consulta sin envío.
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-054. Modelar productos y variantes según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-015. Estabilizar los 33 códigos de pieza según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -216,7 +218,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-054 P0 | 050 | Definir modelo de producto, variante, material, categoría, imágenes, código y estado de publicación. Diferenciar desconocido, agotado y por encargo. | Representar un par de alianzas, una pieza única y un diseño en tres materiales sin perder la identidad. | Modelar productos y variantes |
+| [x] CJ-054 P0 | 050 | Definir modelo de producto, variante, material, categoría, imágenes, código y estado de publicación. Diferenciar desconocido, agotado y por encargo. | Representar un par de alianzas, una pieza única y un diseño en tres materiales sin perder la identidad. | Modelar productos y variantes |
 | [ ] CJ-055 P0 | 052, 054 | Crear migraciones versionadas con claves únicas, relaciones y restricciones. Escribir procedimiento de recuperación. | Aplicar en base vacía y copia de prueba con datos. Rechazar duplicados y relaciones inexistentes. | Crear esquema y validaciones de catálogo |
 | [ ] CJ-056 P0 | 015, 055 | Importar las piezas de prueba de forma repetible y separar datos de muestra de producción. | Dos importaciones dejan exactamente 33 piezas. Probar fila inválida sin importación parcial inadvertida. | Cargar datos de demostración reproducibles |
 
@@ -382,6 +384,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 
 ## Bitácora y traspaso
 
+**17 de diciembre de 2026 · CJ-054** — Modelo en tienda/src/catalogo/, ficha Marea y pruebas en tienda/tests/. Stock exclusivamente manual y venta física. En macOS arm64 desde tienda/, `npm run build` y `npm test` pasaron. Tras `./entorno dev up -d --build --wait app`, `TIENDA_URL=http://127.0.0.1:3000 npm test` también pasó. Seis casos de catálogo y ocho de Chrome por ejecución. Probados par por encargo, pieza única, tres materiales, reordenamiento, validación y fotos públicas. Tras revisión se limitaron ambas galerías a ruta y texto alternativo y se repitieron las pruebas. Verificador independiente y code-reviewer de ECC aprobaron. Capturas temporales de /tmp/cj054-v3 idénticas a /tmp/cj054-prev.vukEZh/antes a 320, 390, 768 y 1440 px con movimiento reducido. Teclado y ambos modos de movimiento emulados. Sin teléfono físico. Sin cambios en el portfolio ni migraciones. Sigue CJ-015.
+
 **17 de diciembre de 2026 · CJ-052** — [Guía para Mac](README.md#docker-desde-cero-para-la-tienda), ARQUITECTURA.md, tienda/compose.yaml, entorno, .env.example y tests/persistencia.sh. En macOS arm64 y Docker Desktop con Compose 5.8.1, los dos proyectos arrancaron con app y db saludables, HTTP 200 en 3000 y 3100 y PostgreSQL 17 interno. Desde tienda/ se ejecutó `sh tests/persistencia.sh`. La marca sobrevivió al reemplazo de db y al reinicio de pruebas. Desarrollo conservó su contenedor sin esa tabla. Playwright pasó 8/8 en Chrome contra 3100. Se verificaron estado, registros y parada desde Terminal. El recorrido gráfico de Docker Desktop quedó documentado sin prueba manual de sus botones.
 
 Verificador independiente y revisiones ECC de código y seguridad aprobados. Se corrigió y volvió a probar el bloqueo de generación de clave ante un volumen existente sin archivo local. Validadas 113 tareas, enlaces y git diff --check. Queda activo colon-dev y detenido colon-test. La ficha sigue usando datos ficticios locales. Sigue CJ-054 para definir productos y variantes antes de migraciones.
@@ -398,7 +402,7 @@ En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 

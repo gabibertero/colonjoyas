@@ -32,6 +32,8 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.getByRole("radio", { name: "No sé mi talle" })).toBeFocused();
       await page.keyboard.press("ArrowRight");
       await expect(page.getByText("Ref. AN-01-16")).toBeVisible();
+      await expect(page.getByText("Disponibilidad a confirmar")).toBeVisible();
+      await expect(page.getByText("$50.000 ARS")).toBeVisible();
       await page.keyboard.press("ArrowRight");
       await expect(page.getByText("Ref. AN-01-18")).toBeVisible();
       await page.keyboard.press("Tab");

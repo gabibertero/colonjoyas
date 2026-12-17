@@ -7,3 +7,6 @@
 !public/**
 !tsconfig.json
 !next.config.ts
+!src/
+!src/catalogo/
+!src/catalogo/**
