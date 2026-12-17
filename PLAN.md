@@ -2,7 +2,7 @@
 
 La presentación a la familia tiene que demostrar una venta completa en un entorno privado. El cliente prepara una consulta por WhatsApp desde el celular. Quien atiende el local comprueba las existencias manualmente, registra la reserva en el panel y prepara la entrega tras verificar el pago. Al reiniciar la aplicación, el pedido y el stock conservan su estado.
 
-La tienda está planificada. El HTML disponible hoy es la demo de portfolio. Las instrucciones de esa versión están en [README.md](README.md). El orden de trabajo y las pruebas por tarea están en [TASK.MD](TASK.MD).
+La primera ficha local está disponible para ensayos. El resto del recorrido sigue en planificación. El HTML disponible hoy es la demo de portfolio. Las instrucciones de esa versión están en [README.md](README.md). El orden de trabajo y las pruebas por tarea están en [TASK.MD](TASK.MD).
 
 ## Hitos
 
@@ -38,7 +38,7 @@ Disponibles = existencias − reservas activas, por variante. En cada caso empez
 
 ### Alianzas por encargo
 
-La acción es «Solicitar presupuesto». Registrar modelo, material, ancho y medida de cada dedo por separado. El taller confirma talles, precio y plazo antes de solicitar el pago. Por ejemplo, un par encargado no altera AN-01-16 ni AN-01-18. Para el ensayo, al confirmar el presupuesto aceptado, dar 24 horas para pagar sin reservar piezas terminadas. Si vence, revisar el presupuesto antes de seguir. Tras verificar el pago y los talles, pasar a fabricación, listo y entregado.
+La acción es «Solicitar presupuesto». Confirmar modelo, material, ancho y medida de cada dedo para ese encargo. No crear un historial de medidas del cliente. El taller confirma talles, precio y plazo antes de solicitar el pago. Por ejemplo, un par encargado no altera AN-01-16 ni AN-01-18. Para el ensayo, al confirmar el presupuesto aceptado, dar 24 horas para pagar sin reservar piezas terminadas. Si vence, revisar el presupuesto antes de seguir. Tras verificar el pago y los talles, pasar a fabricación, listo y entregado.
 
 **Pendiente de la familia** · Confirmar cómo verificar transferencias, quién concilia el registro manual con el panel y cómo resolver pagos tardíos. Acordar señas, plazos y condiciones de los encargos. Los importes, el retiro gratuito y el pago completo del encargo son ejemplos de ensayo.
 
@@ -50,7 +50,7 @@ Desde el menú y junto al selector de cada ficha, ofrecer instrucciones ilustrad
 - **Cadenas y collares**. Abrí la cadena y extendela sin estirar. Medí el largo en centímetros de punta a punta con el cierre incluido. Anotá el extensor por separado. Para estimar la caída, probá un cordón del largo elegido. La ilustración de 35, 40, 45, 50, 55, 60 y 70 cm será orientativa. [Referencia de medición](https://www.miamada.com/guias/como-elegir-largo-collar/).
 - **Pulseras**. Medí el contorno de la muñeca en centímetros con cinta flexible sin ajustar y elegí cómo te gusta llevarla, ceñida, normal u holgada. Para una esclava rígida cerrada, medí también la parte más ancha de la mano con el pulgar recogido o el diámetro interior de una esclava circular que te pase bien. Indicá qué mediste.
 
-**Talles argentinos** · [Joyería Cristian](https://www.joyascris.com.ar/talles), [MG Joyas](https://mgjoyas.com.ar/medidor-de-anillos/) y [Dulce María](https://www.dulcemariajoyeria.com.ar/talles/) coinciden en este ejemplo redondeado. El talle 16 corresponde a 17,8 mm de diámetro interno o 56 mm de contorno. MG advierte que las tablas varían entre joyerías. Validar las equivalencias con el anillero de Colón Joyas antes de habilitar la calculadora. Conservar método, valor y unidad originales incluso si hay un talle sugerido. Entre talles o fuera de tabla, pedir confirmación sin redondear automáticamente.
+**Talles argentinos** · [Joyería Cristian](https://www.joyascris.com.ar/talles), [MG Joyas](https://mgjoyas.com.ar/medidor-de-anillos/) y [Dulce María](https://www.dulcemariajoyeria.com.ar/talles/) coinciden en este ejemplo redondeado. El talle 16 corresponde a 17,8 mm de diámetro interno o 56 mm de contorno. MG advierte que las tablas varían entre joyerías. Validar las equivalencias con el anillero de Colón Joyas antes de habilitar la calculadora. Mostrar método, valor y unidad en la consulta si el cliente lo elige. Descartar la medición al salir de la guía o consulta, sin guardarla en el perfil. Entre talles o fuera de tabla, pedir confirmación sin redondear automáticamente.
 
 Ejemplo de consulta editable para una alianza · «Me interesa este modelo. Medí el contorno del dedo con papel y me dio 56 mm. ¿Me confirman el talle y el presupuesto?».
 

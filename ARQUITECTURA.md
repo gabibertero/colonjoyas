@@ -1,6 +1,6 @@
 # Colón Joyas · Arquitectura de la tienda
 
-**CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordinará ambos servicios en el Mac. Las rutas y los puertos de este documento son previstos. [README](README.md) indicará cómo arrancarlos cuando estén implementados.
+**CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordinará ambos servicios en el Mac. CJ-051 usa temporalmente el puerto local 3151 para la ficha. Los puertos de Compose son previstos. [README](README.md) indicará cómo arrancarlos cuando estén implementados.
 
 El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una consulta y el local confirma la disponibilidad. Solo entonces empieza la reserva. La tienda debe poder compilarse, probarse y recuperarse sin los HTML, scripts ni imágenes del portfolio. El contexto de construcción será exclusivamente `tienda/`. CJ-056 cargará datos ficticios propios y CJ-053 comprobará la equivalencia del catálogo por separado.
 
@@ -35,6 +35,16 @@ Los dos recorridos usan la misma aplicación. Esto permite mantener una sola reg
 - **Base y medios**. La cuenta de ejecución solo lee y modifica los datos necesarios. Usar otra cuenta para cambios de esquema. Guardar los secretos por entorno fuera de Git, imágenes, navegador y registros. El historial conserva operación, fecha, responsable y resultado, sin mensajes privados ni credenciales.
 
 Referencia de diseño para los [controles de acceso de Next.js](https://nextjs.org/docs/app/guides/authentication).
+
+## Cuentas opcionales y carrito · diseño pendiente de implementación
+
+El invitado puede consultar y comprar sin registrarse. Conservar el carrito y favoritos en el dispositivo. Ofrecer iniciar sesión para sincronizarlos entre dispositivos. Antes de combinar selecciones, mostrar diferencias de cantidades y pedir confirmación. Revalidar variantes, disponibilidad y precios en el servidor. Al salir, limpiar del dispositivo el estado de la cuenta sin borrar el carrito remoto. Guardar una selección nunca reserva stock.
+
+**Sin medidas en el perfil**. El carrito puede identificar una variante comercial por su código. Las medidas del cuerpo introducidas en la guía solo se usan en memoria para preparar una consulta voluntaria. Excluirlas de cuentas, favoritos, almacenamiento local, analítica, CRM y campañas. Distinguir las especificaciones de fabricación que el taller confirme para un pedido concreto.
+
+Para clientes, prever Google y correo verificado con una solución mantenida. Si se usan contraseñas propias, aplicar Argon2id. Prever recuperación, límites de intentos, sesiones revocables, cierre global y segundo factor opcional. En producción, exigir HTTPS y cookies de sesión HttpOnly, Secure y SameSite adecuadas al flujo. Renovar la sesión al autenticar y comprobar la propiedad del carrito en cada operación. No vincular historiales solo por coincidencia de correo o teléfono.
+
+Al final del recorrido funcional, habilitar el panel con una cuenta administrativa exclusiva de prueba, sin clave predeterminada, con permisos mínimos y segundo factor obligatorio. Separar el registro de clientes de la asignación de roles. El alta de cuenta no suscribe a campañas. Registrar la opción voluntaria de marketing y permitir su baja también a invitados.
 
 ## Entornos y puertos
 

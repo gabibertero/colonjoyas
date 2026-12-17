@@ -1,0 +1,49 @@
+* { box-sizing: border-box }
+:root { --tinta: #2c211b; --linea: #d9cbbc; --bronce: #795233 }
+body { margin: 0; background: #fcf9f3; color: var(--tinta); font: 400 16px/1.6 Manrope, sans-serif }
+header, main { width: min(90%, 1180px); margin: auto; display: grid; align-items: center }
+header { grid-template-columns: 1fr auto 1fr; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 13px }
+header img { mix-blend-mode: multiply }
+header span:last-child { text-align: right }
+main { grid-template-columns: 54% 1fr; gap: 7%; padding: clamp(30px, 4vw, 68px) 0 }
+.foto { width: 100%; height: auto; display: block }
+article { min-width: 0; max-width: 420px }
+p, h1, h2 { margin: 0 }
+.serie, small { color: var(--bronce); text-transform: uppercase; letter-spacing: .17em; font-size: 12px; font-weight: 600 }
+h1, h2 { font: 500 clamp(46px, 5vw, 74px)/1.05 "Cormorant Garamond", serif; letter-spacing: -.045em; margin: 12px 0 }
+h2 { font-size: 42px }
+.precio { font-size: 23px }
+.detalle { color: #5d5048; margin: 20px 0 24px; text-wrap: pretty }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+legend { padding: 0; font-weight: 600 }
+.opciones, .estado, button { display: flex; align-items: center; gap: 10px }
+.opciones { margin-top: 10px; flex-wrap: wrap }
+label { position: relative; cursor: pointer }
+input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer }
+label span { display: grid; place-items: center; padding: 0 14px; min-width: 54px; min-height: 46px; border: 1px solid #958273; font-size: 15px }
+input:checked + span { background: #f1e6d5; border-color: var(--bronce); box-shadow: inset 0 0 0 1px var(--bronce); font-weight: 600 }
+input:focus-visible + span, button:focus-visible { outline: 3px solid #185470; outline-offset: 4px }
+.estado { flex-wrap: wrap; justify-content: space-between; margin: 26px 0 14px; border-top: 1px solid var(--linea); padding-top: 18px; font-size: 13px }
+.estado span:first-child::before { content: ""; display: inline-block; width: 7px; height: 7px; background: #986124; border-radius: 50%; margin-right: 7px }
+button { cursor: pointer; justify-content: center; font: inherit; font-weight: 600; width: 100%; padding: 15px 8px; background: var(--tinta); color: white; border: 0 }
+button:hover { background: #594130 }
+.aviso, #aviso { margin-top: 12px; color: #69594e; font-size: 13px }
+dialog { width: min(92%, 440px); border: 0; background: #fcf9f3; color: inherit; padding: clamp(20px, 4vw, 36px) }
+dialog h2 { margin-top: 0 }
+dialog::backdrop { background: #21150b90 }
+form { margin-top: 25px }
+@media(max-width: 880px) {
+  main { grid-template-columns: 1fr; gap: 26px; max-width: 560px; padding: 22px 0 44px }
+  article { max-width: none }
+  header { font-size: 12px }
+  header img { width: 64px; height: 64px }
+  .foto { max-height: 48svh; object-fit: contain; background: #f3ebdf }
+}
+@media(prefers-reduced-motion: no-preference) {
+  button, label span { transition: background-color 150ms }
+  dialog[open] { animation: mostrar 170ms ease-out }
+  @keyframes mostrar { from { opacity: 0; transform: translateY(6px) } }
+}
+@media(forced-colors: active) {
+  input:checked + span { outline: 2px solid Highlight; outline-offset: -5px }
+}

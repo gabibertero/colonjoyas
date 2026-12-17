@@ -4,14 +4,42 @@ Joyería familiar con taller en Córdoba, Argentina. El proyecto tiene dos entre
 
 | Entrega | Estado | Uso |
 |---|---|---|
-| Tienda online | En planificación | Venta asistida por WhatsApp, stock manual y alianzas por encargo. Primera presentación privada con pedidos persistentes, administración y pagos de prueba. |
+| Tienda online | Primera ficha local | Venta asistida por WhatsApp, stock manual y alianzas por encargo. Primera presentación privada con pedidos persistentes, administración y pagos de prueba. |
 | Portfolio | Disponible | Catálogo HTML independiente con piezas ficticias y consultas simuladas. |
 
 ## Tienda online
 
-El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La aplicación y los servicios Docker todavía no están implementados. Las instrucciones de instalación se incorporarán con el entorno verificado.
+El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. Compose, la base y las cuentas siguen pendientes.
 
 La tienda tendrá servidores, datos y configuración independientes del portfolio. Los datos de ensayo se mantendrán separados de producción. Nunca incluir secretos, pedidos ni información de clientes en los archivos públicos.
+
+## Probar la ficha de la tienda · CJ-051
+
+Desde la raíz del repositorio, con Docker Desktop activo, construir la imagen y abrir [la ficha local](http://127.0.0.1:3151) después de iniciar el contenedor. Para incorporar cambios de código, detenerlo y repetir ambos comandos.
+
+```sh
+docker build -t colon-joyas:cj051 tienda
+docker run --rm -d -p 127.0.0.1:3151:3000 --name colon-cj051 colon-joyas:cj051
+```
+
+Elegí 16 o 18 y revisá la referencia en la consulta. Escape vuelve a la ficha. «No sé mi talle» permite consultar sin elegir variante. No se envía nada. La selección se descarta al recargar. La imagen del anillo es ilustrativa y generada con IA.
+
+Para probar con Node, npm y Google Chrome instalados en el Mac, ejecutar desde la raíz. El primer ensayo usa el contenedor activo. El segundo levanta temporalmente la compilación local en el puerto 3100. Las capturas quedan en `tienda/test-results/` hasta la próxima ejecución.
+
+```sh
+cd tienda
+npm ci
+TIENDA_URL=http://127.0.0.1:3151 npm test
+npm run build
+npm test
+```
+
+Para comprobar la compilación sin conexión dentro de la imagen y luego parar la ficha, ejecutar desde cualquier directorio.
+
+```sh
+docker run --rm --network none colon-joyas:cj051 npm run build
+docker stop colon-cj051
+```
 
 ## Abrir la demo de portfolio
 
