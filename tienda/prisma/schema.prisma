@@ -1,0 +1,108 @@
+datasource db {
+  provider = "postgresql"
+}
+
+enum Estado {
+  borrador
+  publicado
+  archivado
+}
+
+enum Unidad {
+  pieza
+  par
+  conjunto
+}
+
+enum Disponibilidad {
+  desconocida
+  disponible
+  agotada
+  por_encargo
+}
+
+enum Clase {
+  producto
+  variante
+}
+
+// La clave compartida impide asignar el mismo código a dos clases.
+model Referencia {
+  codigo   String    @id
+  clase    Clase
+  producto Producto?
+  variante Variante?
+
+  @@unique([codigo, clase])
+}
+
+model Categoria {
+  nombre        String         @id
+  productos     Producto[]
+  subcategorias Subcategoria[]
+}
+
+model Subcategoria {
+  categoria String
+  nombre    String
+  padre     Categoria  @relation(fields: [categoria], references: [nombre], onUpdate: Restrict)
+  productos Producto[]
+
+  @@id([categoria, nombre])
+}
+
+model Material {
+  nombre    String     @id
+  variantes Variante[]
+}
+
+model Producto {
+  codigo      String        @id
+  clase       Clase         @default(producto)
+  referencia  Referencia    @relation(fields: [codigo, clase], references: [codigo, clase], onUpdate: Restrict)
+  nombre      String
+  descripcion String
+  categoria   String
+  subtipo     String?
+  grupo       Categoria     @relation(fields: [categoria], references: [nombre], onUpdate: Restrict)
+  subgrupo    Subcategoria? @relation(fields: [categoria, subtipo], references: [categoria, nombre], onDelete: Restrict, onUpdate: Restrict)
+  unidad      Unidad
+  estado      Estado        @default(borrador)
+  variantes   Variante[]
+  imagenes    Imagen[]
+
+  @@unique([codigo, clase])
+  @@index([categoria, subtipo])
+}
+
+model Variante {
+  codigo         String         @id
+  clase          Clase          @default(variante)
+  referencia     Referencia     @relation(fields: [codigo, clase], references: [codigo, clase], onUpdate: Restrict)
+  producto       String
+  modelo         Producto       @relation(fields: [producto], references: [codigo], onUpdate: Restrict)
+  material       String
+  metal          Material       @relation(fields: [material], references: [nombre], onUpdate: Restrict)
+  talle          Decimal?       @db.Decimal
+  precioCentavos BigInt?
+  disponibilidad Disponibilidad @default(desconocida)
+  imagenes       Imagen[]
+
+  @@unique([codigo, clase])
+  // NULLS NOT DISTINCT en la migración incluye las variantes sin talle.
+  @@unique([producto, material, talle])
+}
+
+model Imagen {
+  id       Int       @id @default(autoincrement())
+  producto String?
+  variante String?
+  modelo   Producto? @relation(fields: [producto], references: [codigo], onDelete: Restrict, onUpdate: Restrict)
+  opcion   Variante? @relation(fields: [variante], references: [codigo], onDelete: Restrict, onUpdate: Restrict)
+  orden    Int
+  ruta     String
+  alt      String
+
+  @@unique([producto, orden])
+  @@unique([variante, orden])
+}

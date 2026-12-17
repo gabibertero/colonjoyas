@@ -71,7 +71,7 @@ Para repetir la prueba automática con Chrome y Playwright disponibles, ejecutá
 
 Docker Desktop ejecuta dos programas en tu Mac. **app** muestra la página y **db** ejecuta PostgreSQL. Cada uno corre dentro de un contenedor creado a partir de una imagen. [Compose](tienda/compose.yaml) coordina los dos. Un volumen llamado `pgdata` mantiene los archivos de la base al reemplazar su contenedor.
 
-Por ahora, la ficha usa un anillo ficticio definido en la aplicación. Todavía no lee productos de PostgreSQL. Las tareas CJ-054 a CJ-056 preparan el modelo y los datos. Para ver la ficha no necesitás abrir la base ni configurar usuarios.
+Por ahora, la ficha usa un anillo ficticio definido en la aplicación. Todavía no lee productos de PostgreSQL. CJ-055 prepara las tablas de prueba y CJ-056 cargará las piezas. Para ver la ficha no necesitás abrir la base ni configurar usuarios.
 
 ### Primera vez en el Mac
 
@@ -135,3 +135,50 @@ sh tests/persistencia.sh
 Esperá «Dato recuperado» y luego el número 1. Para verificar también la ficha, con Node, npm y Google Chrome instalados, ejecutá `npm ci` si faltan las dependencias y luego `TIENDA_URL=http://127.0.0.1:3100 npm test`. Al terminar, ejecutá `./entorno test stop`.
 
 Más información en la documentación de Docker sobre [Containers](https://docs.docker.com/desktop/use-desktop/container/), [orden de arranque](https://docs.docker.com/compose/how-tos/startup-order/) y [volúmenes](https://docs.docker.com/engine/storage/volumes/).
+
+## Crear las tablas de prueba · CJ-055
+
+Las tablas son la estructura que recibirá las joyas. En esta etapa se cargan solo nueve categorías, los dos subtipos de Dijes y tres materiales. No se crean existencias digitales. La ficha Marea continúa usando su ejemplo local.
+
+Desde `tienda/`, con Docker Desktop en el contexto local `desktop-linux`, ejecutá estos comandos de a uno. El primero inicia solo la base de pruebas. El segundo construye una herramienta temporal independiente de la web. Repetí la construcción cada vez que cambien los archivos de migración.
+
+```sh
+./entorno test up -d --wait db
+./entorno test build migrar
+./migrar test deploy
+./migrar test status
+```
+
+Esperá `Database schema is up to date!`. Repetir `deploy` conserva las tablas y aplica únicamente las migraciones pendientes. El comando prepara el esquema `catalogo` y la cuenta restringida `cj_migrador`. Conservá también `.env.migrador.test` fuera de Git. Si falta y la cuenta ya existe, recuperá la clave original. La aplicación no necesita esta contraseña. La herramienta también admite `dev` para una futura aplicación deliberada en desarrollo, con su propio archivo y su propia imagen.
+
+Para comprobar la creación, el rechazo de datos inválidos, la publicación simultánea y la recuperación, con la base de pruebas activa ejecutá el siguiente comando desde `tienda/`.
+
+```sh
+sh tests/migraciones.sh
+```
+
+El ensayo usa tres bases nuevas con prefijo aleatorio `cj055_`. Compara una base vacía y una copia con una tabla previa. Luego importa una pieza ficticia, repite las migraciones y restaura el esquema en otra base. Al finalizar correctamente, limpia solo sus bases y archivos temporales. Si falla, registra el prefijo y conserva la evidencia en el contenedor de pruebas. Para detener el grupo usá `./entorno test stop`.
+
+### Recuperación local
+
+1. Ante un error, suspendé escrituras. Revisá `./migrar test status` y `./entorno test logs --tail 30 db`. Confirmá proyecto, volumen y última migración. No borres volúmenes ni ejecutes un reinicio de esquema.
+2. Antes de cualquier cambio, guardá un volcado de la base y conservá también la última copia válida. El siguiente ejemplo usa una carpeta privada temporal del Mac. Para conservar la copia, guardala cifrada fuera del equipo junto con la versión del código. La prueba supone que el rol local ya existe.
+3. Restaurá la copia en una base nueva. Este ejemplo usa solo datos ficticios de `colon-test`, sin reemplazar la original.
+
+```sh
+(
+  set -eu
+  umask 077
+  carpeta=$(mktemp -d)
+  destino="cj055_$(openssl rand -hex 6)_restaurada"
+  echo "$carpeta $destino"
+  ./entorno test exec -T db pg_dump -U postgres -Fc colon > "$carpeta/colon.dump"
+  ./entorno test exec -T db createdb -U postgres "$destino"
+  ./entorno test exec -T db pg_restore -U postgres -e -d "$destino" < "$carpeta/colon.dump"
+  ./migrar test status "$destino"
+  ./entorno test exec -T db psql -U postgres -d "$destino" -c 'SELECT count(*) FROM catalogo."Categoria"'
+)
+```
+
+4. Compará categorías, referencias, imágenes y datos previos con la copia esperada. Una copia anterior a CJ-055 todavía no tiene esquema de catálogo. En ese caso ensayá `./migrar test deploy "$destino"` en la copia antes de consultar el estado, usando el nombre impreso en el paso anterior. Si falla la comparación, mantené la original intacta. La restauración no cambia automáticamente la base activa.
+5. Las migraciones iniciales no tienen reversión destructiva automática. Si el problema ya se aplicó, prepará una nueva migración correctiva y probala en la copia. Si quedó una migración interrumpida, verificá los objetos y el historial antes de resolverla. Nunca marques como completada una operación que no se verificó.

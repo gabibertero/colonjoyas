@@ -8,7 +8,7 @@ El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una c
 
 Hoy se vende únicamente en el local físico. El personal verifica cada pieza en el mostrador. La web permite consultar. Los recorridos de pedido, pago y reserva de este documento corresponden exclusivamente a futuros ensayos privados. Cualquier automatización comercial requiere una nueva decisión del local.
 
-El [modelo TypeScript](tienda/src/catalogo/modelo.ts) define los datos de ensayo. CJ-055 llevará las restricciones a PostgreSQL. La [ficha Marea](tienda/src/catalogo/marea.ts) sigue siendo independiente del portfolio.
+El [modelo TypeScript](tienda/src/catalogo/modelo.ts) define los datos de ensayo. CJ-055 implementa las restricciones en PostgreSQL de pruebas. La [ficha Marea](tienda/src/catalogo/marea.ts) sigue siendo independiente del portfolio.
 
 | Concepto | Identidad y reglas |
 |---|---|
@@ -21,6 +21,17 @@ El [modelo TypeScript](tienda/src/catalogo/modelo.ts) define los datos de ensayo
 El catálogo no registra cantidades ni movimientos. El estado manual «desconocida» y el último dato «disponible» se muestran como «Disponibilidad a confirmar». «Agotada» se muestra como «Agotado». «Por encargo» identifica una consulta de fabricación sin stock asociado. Las alianzas pueden cotizarse como par sin asignar talles personales al catálogo. La publicación de una pieza y su disponibilidad son independientes.
 
 La ficha actual ofrece solo plata y dos talles. «No sé mi talle» consulta el código del diseño. Al elegir un talle se usa el código explícito de la variante. Los casos de tres materiales y de alianzas se comprueban en [pruebas del modelo](tienda/tests/catalogo.spec.ts). La interfaz multivariante completa y la importación de los 33 códigos siguen pendientes.
+
+## CJ-055 · Persistencia del catálogo
+
+El [esquema Prisma](tienda/prisma/schema.prisma) se versiona junto al [SQL de migraciones](tienda/prisma/migrations/). La primera migración define la estructura. La segunda carga los valores permitidos de clasificación. El paquete en `tienda/prisma/` fija Prisma 7.10.1 y fuerza Effect 3.22.6 para evitar la alerta de la versión transitiva anterior. El contenedor de migraciones se conecta solo a la red interna y termina al completar el comando. El alta local de la cuenta usa el administrador dentro de PostgreSQL. Prisma opera con el propietario del esquema, sin permisos de superusuario. El futuro usuario de aplicación debe ser distinto.
+
+- **Identidad**. Registrar primero cada código con su clase en Referencia. Las claves externas compuestas y las restricciones de clase impiden compartirlo entre Producto y Variante. Para CJ-056 conservar las referencias comerciales de [CODIGOS.md](CODIGOS.md) en las variantes y asignar identificadores distintos a sus diseños.
+- **Clasificación**. Producto incorpora descripción, categoría y subtipo opcional. Una clave compuesta restringe Medallas y Cruces a Dijes. La categoría, el material y el subtipo se validan contra las tablas de referencia.
+- **Oferta manual**. La combinación de producto, material y talle es única incluso sin talle. El precio opcional se expresa en centavos enteros y se limita al rango entero seguro del modelo TypeScript. No hay saldos, reservas ni automatismos de venta.
+- **Publicación**. Cada imagen ordenada pertenece a un producto o a una variante. Un control diferido bloquea el producto y valida al confirmar la transacción que cada ficha publicada conserve variantes y fotos propias o heredadas. Crear el conjunto en una transacción o publicar al final. Los controles SQL, los disparadores y el índice con `NULLS NOT DISTINCT` deben conservarse al revisar futuras migraciones.
+
+[Pruebas y recuperación](README.md#crear-las-tablas-de-prueba--cj-055). El ensayo opera sobre PostgreSQL 17 real en bases privadas de pruebas. El esquema del catálogo no requiere acceso a los HTML.
 
 ## Recorrido y límites de acceso
 
@@ -93,9 +104,9 @@ Referencia sobre [bloqueos de PostgreSQL](https://www.postgresql.org/docs/curren
 
 ## Persistencia, cambios y recuperación
 
-- **Base**. El volumen `pgdata` guarda catálogo, variantes, movimientos, pedidos, reservas, eventos e historial. CJ-054 y CJ-055 concretarán tablas y restricciones. La aplicación espera a que la base acepte conexiones y el esquema sea compatible. Si falla, suspender escrituras y mostrar una salida recuperable. Conservar la referencia para reintentar.
+- **Base**. El volumen `pgdata` guarda catálogo, variantes, movimientos, pedidos, reservas, eventos e historial. CJ-054 y CJ-055 definen el catálogo. Pedidos, reservas y pagos quedan para fases posteriores. La aplicación espera a que la base acepte conexiones y el esquema sea compatible. Si falla, suspender escrituras y mostrar una salida recuperable. Conservar la referencia para reintentar.
 - **Fotos**. El volumen `media` queda fuera del directorio web. Guardar en la base referencias estables. Validar originales privados y generar versiones sin metadatos sensibles. Servir al público solo derivados de productos publicados. Conservar la versión anterior hasta confirmar el reemplazo. CJ-059 y CJ-065 cubrirán carga y acceso.
-- **Migraciones**. Crear con `prisma migrate dev` en desarrollo, revisar el SQL y versionarlo en `tienda/prisma/migrations/`. Verificar en una base vacía y otra con datos de ensayo. Aplicar las migraciones aprobadas una vez por entorno mediante `prisma migrate deploy` antes de habilitar la nueva versión. Separar la carga de muestras. Ver [flujo de Prisma Migrate](https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production).
+- **Migraciones**. El SQL inicial se generó con `prisma migrate diff --from-empty --to-schema schema.prisma --script` y se amplió con controles de PostgreSQL. Para futuras versiones, generar diferencias contra el esquema anterior en un entorno descartable, revisar el SQL y versionarlo en `tienda/prisma/migrations/`. Verificar en una base vacía y otra con datos de ensayo. Aplicar las migraciones aprobadas una vez por entorno mediante `prisma migrate deploy` antes de habilitar la nueva versión. Separar la carga de muestras. Ver [flujo de Prisma Migrate](https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production).
 - **Reinicio**. Recrear contenedores preservando los volúmenes. Si falta información, verificar primero proyecto, montajes y versión. Evitar inicializar encima de datos desconocidos. Los volúmenes por sí solos no cubren pérdida del disco.
 
 ### Si hay que restaurar

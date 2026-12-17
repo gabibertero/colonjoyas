@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-055. Crear el esquema y las validaciones del catálogo según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-056. Importar de forma repetible las 33 referencias de ensayo según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -219,7 +219,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [x] CJ-054 P0 | 050 | Definir modelo de producto, variante, material, categoría, imágenes, código y estado de publicación. Diferenciar desconocido, agotado y por encargo. | Representar un par de alianzas, una pieza única y un diseño en tres materiales sin perder la identidad. | Modelar productos y variantes |
-| [ ] CJ-055 P0 | 052, 054 | Crear migraciones versionadas con claves únicas, relaciones y restricciones. Escribir procedimiento de recuperación. | Aplicar en base vacía y copia de prueba con datos. Rechazar duplicados y relaciones inexistentes. | Crear esquema y validaciones de catálogo |
+| [x] CJ-055 P0 | 052, 054 | Crear migraciones versionadas con claves únicas, relaciones y restricciones. Escribir procedimiento de recuperación. | Aplicar en base vacía y copia de prueba con datos. Rechazar duplicados y relaciones inexistentes. | Crear esquema y validaciones de catálogo |
 | [ ] CJ-056 P0 | 015, 055 | Importar las piezas de prueba de forma repetible y separar datos de muestra de producción. | Dos importaciones dejan exactamente 33 piezas. Probar fila inválida sin importación parcial inadvertida. | Cargar datos de demostración reproducibles |
 
 ### 15 · Administración privada
@@ -384,6 +384,10 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 
 ## Bitácora y traspaso
 
+**17 de diciembre de 2026 · CJ-055** — [Esquema Prisma](tienda/prisma/schema.prisma), migraciones versionadas, servicio temporal y [recuperación](README.md#crear-las-tablas-de-prueba--cj-055). En macOS arm64, Docker Desktop y PostgreSQL 17, desde tienda/ se ejecutaron `./migrar test deploy`, `./migrar test status` y `sh tests/migraciones.sh`. En colon-test quedaron nueve categorías, dos subtipos y tres materiales, sin productos. Se conservó la fila de CJ-052. Desarrollo sin cambios. Se verificaron base vacía, copia de ensayo con datos, rechazo de duplicados, claves inexistentes, valores inválidos y publicación incompleta. Reaplicación sin migraciones pendientes. Restauración de catálogo poblado y ensayo independiente de la copia completa según README. Sin datos comerciales ni stock automático.
+
+Tras revisión se corrigieron el bloqueo de borradores al publicar, el alta transaccional del rol y la validación de privilegios y nombres de base. Dos conexiones comprobaron que se rechaza eliminar la última imagen durante la publicación. Verificador independiente, code-reviewer y security-reviewer de ECC aprobaron. Prisma 7.10.1 validó el esquema. Se fijó Effect 3.22.6 y npm audit del paquete de migración quedó sin alertas. Pasaron `npm run build` y las 15 pruebas de `npm test` en tienda/. Sin cambios en la interfaz ni en el portfolio. Sigue CJ-056.
+
 **17 de diciembre de 2026 · CJ-015** — [33 equivalencias](CODIGOS.md) entre la base 456fa13 y los nuevos códigos por categoría y material. Se conservan las referencias antiguas para buscar. Nueve categorías y 27 combinaciones. Dijes incluye medallas y cruces tanto en el portfolio como en el modelo de tienda. Las fichas de la tienda siguen independientes. Regenerar dos veces con `node empaquetar.mjs` dio el mismo SHA-256 (6b03df17…). En macOS con Chrome 159 y Node 26, `NODE_PATH="$PWD/tienda/node_modules" node prueba.cjs` pasó sin red en ambos HTML, portátil aislado, orden invertido, alias, favoritos y consultas. En tienda/, `npm run build` y `npm test` pasaron los 15 casos. Verificador independiente y code-reviewer ECC aprobaron.
 
 Prueba adicional de CJD003 con movimiento normal, teclado y tacto emulado a 320, 390, 768 y 1440 px en ambos HTML. Capturas temporales en /tmp/cj015-XZ9zQs/. Con zoom CSS 2 en body a 1440 × 844 el clic automático en Consultar quedó fuera del área visible. Pasó con teclado y con puntero a 720 × 422 con escala 2. Pendiente comprobar el zoom nativo en CJ-045. Sin equipo táctil físico. Sigue CJ-055.
@@ -406,7 +410,7 @@ En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 

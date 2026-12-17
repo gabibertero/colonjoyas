@@ -1,0 +1,41 @@
+#!/bin/sh
+# Solo PostgreSQL local de Compose. La aplicación nunca recibe esta conexión.
+set -eu
+cd "$(dirname "$0")"
+case "${1-}" in dev|test) entorno=$1 ;; *) echo 'Uso: ./migrar dev|test [deploy|status] [base de ensayo]' >&2; exit 2 ;; esac
+accion=${2-deploy}
+case "$accion" in status|deploy) ;; *) exit 2 ;; esac
+base=${3-colon}
+case "$base" in *[!a-z0-9_]*) exit 2 ;; esac
+if [ "$base" != colon ]; then
+  test "$entorno" = test
+  printf '%s\n' "$base" | grep -Eq '^cj055_[a-f0-9]{12}_(vacia|copia|restaurada)$'
+fi
+test "$(docker context show)" = desktop-linux
+test -z "${DOCKER_HOST-}"
+db() { ./entorno "$entorno" exec -T db psql -XAt -v ON_ERROR_STOP=1 -U postgres -d "$base" "$@"; }
+test "$(db -c 'SELECT current_database()')" = "$base"
+archivo=".env.migrador.$entorno"
+if [ "$accion" = deploy ]; then
+  if [ "$(db -c "SELECT count(*) FROM pg_roles WHERE rolname='cj_migrador'")" = 0 ]; then
+    umask 077
+    if [ ! -e "$archivo" ]; then
+      (set -C; openssl rand -hex 32 > "$archivo")
+    fi
+    grep -Eq '^[a-f0-9]{64}$' "$archivo"
+    cat "$archivo" "$archivo" | db -1 \
+      -c 'CREATE ROLE cj_migrador LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE' \
+      -c '\password cj_migrador'
+  fi
+fi
+test "$(db -c "SELECT rolcanlogin AND NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
+    AND NOT EXISTS (SELECT FROM pg_auth_members WHERE member=r.oid)
+    FROM pg_roles r WHERE rolname='cj_migrador'")" = t || {
+    echo 'El rol de migraciones tiene permisos inesperados.' >&2; exit 1;
+  }
+if [ "$accion" = deploy ]; then
+  db -c 'CREATE SCHEMA IF NOT EXISTS catalogo AUTHORIZATION cj_migrador'
+fi
+test "$(db -c "SELECT nspowner::regrole FROM pg_namespace WHERE nspname='catalogo'")" = cj_migrador
+grep -Eq '^[a-f0-9]{64}$' "$archivo" || { echo "Recuperá $archivo antes de continuar." >&2; exit 1; }
+exec ./entorno "$entorno" run --rm -T --no-deps migrar "$base" "$accion" < "$archivo"
