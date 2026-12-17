@@ -9,11 +9,11 @@ Joyería familiar con taller en Córdoba, Argentina. El proyecto tiene dos entre
 
 ## Tienda online
 
-El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. Compose, la base y las cuentas siguen pendientes.
+El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. Docker Compose ya arranca la ficha y PostgreSQL. La conexión del catálogo a la base y las cuentas siguen pendientes. Para empezar, seguí la [guía de Docker para Mac](#docker-desde-cero-para-la-tienda).
 
 La tienda tendrá servidores, datos y configuración independientes del portfolio. Los datos de ensayo se mantendrán separados de producción. Nunca incluir secretos, pedidos ni información de clientes en los archivos públicos.
 
-## Probar la ficha de la tienda · CJ-051
+## Alternativa para probar solo la ficha · CJ-051
 
 Desde la raíz del repositorio, con Docker Desktop activo, construir la imagen y abrir [la ficha local](http://127.0.0.1:3151) después de iniciar el contenedor. Para incorporar cambios de código, detenerlo y repetir ambos comandos.
 
@@ -24,7 +24,7 @@ docker run --rm -d -p 127.0.0.1:3151:3000 --name colon-cj051 colon-joyas:cj051
 
 Elegí 16 o 18 y revisá la referencia en la consulta. Escape vuelve a la ficha. «No sé mi talle» permite consultar sin elegir variante. No se envía nada. La selección se descarta al recargar. La imagen del anillo es ilustrativa y generada con IA.
 
-Para probar con Node, npm y Google Chrome instalados en el Mac, ejecutar desde la raíz. El primer ensayo usa el contenedor activo. El segundo levanta temporalmente la compilación local en el puerto 3100. Las capturas quedan en `tienda/test-results/` hasta la próxima ejecución.
+Para probar con Node, npm y Google Chrome instalados en el Mac, ejecutar desde la raíz. El primer ensayo usa el contenedor activo. El segundo levanta temporalmente la compilación local en el puerto 3100. Si ya arrancaste Compose, antes de ese segundo ensayo ejecutá `./entorno test stop` para liberar el puerto. Las capturas quedan en `tienda/test-results/` hasta la próxima ejecución.
 
 ```sh
 cd tienda
@@ -68,16 +68,69 @@ Para repetir la prueba automática con Chrome y Playwright disponibles, ejecutá
 
 ## Docker desde cero para la tienda
 
-Docker Desktop ya está instalado en el Mac de desarrollo. Un **contenedor** es el entorno donde corre un servicio. La idea es tener uno para la aplicación y otro para PostgreSQL, que guarda productos y pedidos. **Compose** describe cómo arrancan y se conectan. Un **volumen** conserva los archivos de la base cuando se reemplaza su contenedor. También necesitaremos copias de seguridad independientes.
+Docker Desktop ejecuta dos programas en tu Mac. **app** muestra la página y **db** ejecuta PostgreSQL. Cada uno corre dentro de un contenedor creado a partir de una imagen. [Compose](tienda/compose.yaml) coordina los dos. Un volumen llamado `pgdata` mantiene los archivos de la base al reemplazar su contenedor.
 
-Hoy podés comprobar la instalación desde Terminal con estos comandos de lectura.
+Por ahora, la ficha usa un anillo ficticio definido en la aplicación. Todavía no lee productos de PostgreSQL. Las tareas CJ-054 a CJ-056 preparan el modelo y los datos. Para ver la ficha no necesitás abrir la base ni configurar usuarios.
 
-| Comando | Qué mirar |
+### Primera vez en el Mac
+
+1. Abrí Docker Desktop desde Aplicaciones y esperá a que el motor esté en marcha. Abrí Terminal con Spotlight.
+2. Entrá a la carpeta de la tienda. Si moviste el proyecto, escribí `cd ` y arrastrá la carpeta `tienda` a Terminal. Presioná Enter. Todos los comandos de esta guía se ejecutan ahí.
+3. Comprobá que aparecen Client y Server, la versión de Compose y el contexto local `desktop-linux`. Si el contexto es remoto, detenete y elegí el motor local antes de continuar.
+
+```sh
+cd "$HOME/Desktop/Colon Joyas/tienda"
+docker version
+docker compose version
+docker context show
+```
+
+4. Arrancá la tienda. La primera vez Docker necesita internet para descargar las imágenes e instalar dependencias. Esperá a que termine el comando.
+
+```sh
+./entorno dev up -d --build --wait
+./entorno dev ps
+```
+
+5. Buscá **healthy** en los dos servicios. Abrí [la tienda en este Mac](http://127.0.0.1:3000). Seleccioná el talle 16 y comprobá que la consulta mencione AN-01-16. No se envía ningún mensaje.
+
+El archivo [entorno](tienda/entorno) elige el proyecto y genera una contraseña aleatoria para cada entorno al usarlo por primera vez. Conservá `.env.dev` y `.env.test` en tu Mac. No los compartas, edites sus claves ni los subas al repositorio. [.env.example](tienda/.env.example) muestra solo el formato. Si falta el archivo y ya existe el volumen, el comando se detiene para que recuperes el archivo original. Generar otra clave no cambia la que ya guardó PostgreSQL.
+
+### Uso diario
+
+En Docker Desktop abrí **Containers** y desplegá **colon-dev**. Verás **app** y **db**. Seleccioná un contenedor y abrí **Logs** para ver su actividad. Usá **Stop** en el grupo cuando termines y **Start** para volver a usarlo. Para reiniciar, detenelo y volvé a iniciarlo. Esperá hasta que ambos estén listos. Si ves `colon-cj051`, es la ficha anterior independiente del puerto 3151.
+
+En Terminal podés hacer lo mismo con estos comandos. Ejecutá solo la fila que necesites.
+
+| Acción | Comando |
 |---|---|
-| `docker version` | Si aparecen Client y Server, la terminal se está comunicando con el motor. Si solo aparece Client, revisar que Docker Desktop terminó de iniciar y que la terminal tiene acceso. |
-| `docker compose version` | Muestra la versión del programa que coordinará los servicios. |
-| `docker context show` | Indica a qué entorno apunta la terminal. En el Mac se verificó desktop-linux. |
+| Ver el estado, incluso detenidos | `./entorno dev ps -a` |
+| Leer las últimas líneas | `./entorno dev logs --tail 30 app db` |
+| Seguir los registros y salir con Control + C | `./entorno dev logs -f` |
+| Detener sin perder los datos | `./entorno dev stop` |
+| Volver a iniciar los contenedores existentes | `./entorno dev start --wait` |
+| Aplicar cambios del código o crear los contenedores si faltan | `./entorno dev up -d --build --wait` |
 
-En CJ-052 vamos a crear y probar la configuración del proyecto. La guía de esa tarea debe explicar desde qué carpeta trabajar, cómo ver los dos servicios en Docker Desktop, qué dirección abrir en el navegador, cómo leer los registros y cómo detener y volver a iniciar sin eliminar datos. Evitar borrar volúmenes para resolver fallos de arranque.
+No uses la papelera de Volumes ni `down -v` para apagar la tienda. Podrías borrar los datos. El volumen conserva información local y también hacen falta copias de seguridad independientes.
 
-Lectura opcional de Docker para principiantes sobre [cómo coordinar varios contenedores con Compose](https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/) y [cómo conservar los datos](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/).
+### Si no abre
+
+- Si falta Server en `docker version`, comprobá que Docker Desktop esté abierto y listo.
+- Si aparece «port is already allocated», ejecutá `lsof -nP -iTCP:3000 -sTCP:LISTEN` y revisá Containers. Si otra aplicación usa ese puerto, cambiá solo `APP_PORT` en `.env.dev` a un puerto libre, por ejemplo 3001. Repetí `./entorno dev up -d --wait` y abrí `http://127.0.0.1:3001`. Para pruebas hacé lo mismo con 3100 y `.env.test`.
+- Si un servicio indica **unhealthy**, mirá sus registros. La aplicación espera a que PostgreSQL acepte conexiones al crear el grupo. El puerto 5432 es interno. No necesitás publicarlo.
+
+### Prueba de persistencia · CJ-052
+
+Dejá desarrollo encendido. El siguiente grupo es independiente y sirve para ensayos con datos ficticios. Usa [otra dirección local](http://127.0.0.1:3100). El script comprueba los nombres de proyectos y volúmenes en Docker Desktop para Mac. Escribe una marca en una única fila de `cj052_prueba`, reemplaza el contenedor **db de pruebas**, verifica que recuperó la marca y que la tabla sigue ausente en desarrollo.
+
+```sh
+./entorno test up -d --build --wait
+sh tests/persistencia.sh
+./entorno test stop
+./entorno test start --wait
+./entorno test exec -T db psql -U postgres -d colon -Atc 'SELECT count(*) FROM cj052_prueba'
+```
+
+Esperá «Dato recuperado» y luego el número 1. Para verificar también la ficha, con Node, npm y Google Chrome instalados, ejecutá `npm ci` si faltan las dependencias y luego `TIENDA_URL=http://127.0.0.1:3100 npm test`. Al terminar, ejecutá `./entorno test stop`.
+
+Más información en la documentación de Docker sobre [Containers](https://docs.docker.com/desktop/use-desktop/container/), [orden de arranque](https://docs.docker.com/compose/how-tos/startup-order/) y [volúmenes](https://docs.docker.com/engine/storage/volumes/).

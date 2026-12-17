@@ -4,7 +4,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-052. Levantar la aplicación y PostgreSQL con Docker Compose según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-054. Modelar productos y variantes según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -209,7 +209,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 |---|---|---|---|---|
 | [x] CJ-050 P0 | 049 | Diseñar la tienda con Docker Compose. Evaluar Next.js, TypeScript, Prisma y PostgreSQL para la aplicación y separar desarrollo, pruebas y producción. | Registrar diagrama, límites de acceso, almacenamiento, migraciones, puertos y recuperación. Ninguna dependencia del HTML de portfolio. | Definir arquitectura y aislamiento de la tienda |
 | [x] CJ-051 P0 | 050 | Crear la aplicación en un directorio propio con una ficha ficticia y pruebas de teclado, movimiento normal y reducido. Preparar su imagen de desarrollo. | Compilar y probar la ficha en un entorno aislado. Detectar errores de página. Mantener independiente el HTML del portfolio. | Crear la aplicación y su primera ficha |
-| [ ] CJ-052 P0 | 051 | Configurar Compose con aplicación, PostgreSQL, volumen persistente, comprobaciones de salud y ejemplo de variables sin credenciales reales. Escribir tutorial desde cero para Mac. | Mostrar arranque, URL, registros, parada y reinicio en terminal y Docker Desktop. Guardar un dato de ensayo, recrear el contenedor conservando el volumen y verificarlo. Explicar cómo diagnosticar un puerto ocupado. | Levantar la tienda y PostgreSQL en Docker Desktop |
+| [x] CJ-052 P0 | 051 | Configurar Compose con aplicación, PostgreSQL, volumen persistente, comprobaciones de salud y ejemplo de variables sin credenciales reales. Escribir tutorial desde cero para Mac. | Mostrar arranque, URL, registros, parada y reinicio en terminal y Docker Desktop. Guardar un dato de ensayo, recrear el contenedor conservando el volumen y verificarlo. Explicar cómo diagnosticar un puerto ocupado. | Levantar la tienda y PostgreSQL en Docker Desktop |
 | [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 30 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
 
 ### 14 · Datos y PostgreSQL
@@ -382,6 +382,10 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 
 ## Bitácora y traspaso
 
+**17 de diciembre de 2026 · CJ-052** — [Guía para Mac](README.md#docker-desde-cero-para-la-tienda), ARQUITECTURA.md, tienda/compose.yaml, entorno, .env.example y tests/persistencia.sh. En macOS arm64 y Docker Desktop con Compose 5.8.1, los dos proyectos arrancaron con app y db saludables, HTTP 200 en 3000 y 3100 y PostgreSQL 17 interno. Desde tienda/ se ejecutó `sh tests/persistencia.sh`. La marca sobrevivió al reemplazo de db y al reinicio de pruebas. Desarrollo conservó su contenedor sin esa tabla. Playwright pasó 8/8 en Chrome contra 3100. Se verificaron estado, registros y parada desde Terminal. El recorrido gráfico de Docker Desktop quedó documentado sin prueba manual de sus botones.
+
+Verificador independiente y revisiones ECC de código y seguridad aprobados. Se corrigió y volvió a probar el bloqueo de generación de clave ante un volumen existente sin archivo local. Validadas 113 tareas, enlaces y git diff --check. Queda activo colon-dev y detenido colon-test. La ficha sigue usando datos ficticios locales. Sigue CJ-054 para definir productos y variantes antes de migraciones.
+
 **17 de diciembre de 2026 · CJ-051** — Primera ficha AN-01 en tienda/ con imagen ilustrativa, marca local y vista previa sin envío. Portfolio intacto. Actualizados README.md, PLAN.md y ARQUITECTURA.md. CJ-109 a CJ-113 planifican cuentas opcionales, sincronización, panel, CRM y campañas. Se excluyeron las medidas personales del perfil y se separó el inventario de servidor del panel posterior.
 
 En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [README](README.md). Compilaron Next.js y TypeScript localmente y dentro de la imagen sin red. Se corrigieron la interacción antes de cargar y el bloqueo de la conexión de desarrollo para 127.0.0.1. Playwright pasó 8/8 en la compilación local y 8/8 en Docker a 320, 390, 768 y 1440 px con ambos modos de movimiento. Teclado, código, Escape, foco y consulta sin talle correctos. Prueba adicional de tacto emulado con zoom CSS al 200 % a 390 px. Sin teléfono físico. Capturas locales en tienda/test-results/. Aprobaciones del verificador independiente, code-reviewer y security-reviewer de ECC. Validadas 113 tareas sin ciclos y git diff --check. Sigue CJ-052.
@@ -394,7 +398,7 @@ En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-052 → CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 

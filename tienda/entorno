@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1-}" in
+  dev) port=3000 ;;
+  test) port=3100 ;;
+  *) echo 'Uso: ./entorno dev|test COMANDO [opciones de compose]' >&2; exit 2 ;;
+esac
+project="colon-$1"
+file=".env.$1"
+shift
+unset APP_PORT CJ_DB_PASSWORD
+if [ ! -f "$file" ]; then
+  volumes=$(docker volume ls --format '{{.Name}}')
+  if printf '%s\n' "$volumes" | grep -Fxq "${project}_pgdata"; then
+    echo "Ya existe el volumen de $project. Recuperá $file antes de continuar." >&2
+    exit 1
+  fi
+  umask 077
+  password=$(openssl rand -hex 32)
+  (set -C; printf 'APP_PORT=%s\nCJ_DB_PASSWORD=%s\n' "$port" "$password" > "$file")
+fi
+if ! grep -Eq '^CJ_DB_PASSWORD=[[:xdigit:]]{64}$' "$file"; then
+  echo "Falta la clave generada. Recuperá el archivo $file original." >&2
+  exit 1
+fi
+exec docker compose -f compose.yaml -p "$project" --env-file "$file" "$@"

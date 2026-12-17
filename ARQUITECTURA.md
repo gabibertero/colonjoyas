@@ -1,6 +1,6 @@
 # Colón Joyas · Arquitectura de la tienda
 
-**CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordinará ambos servicios en el Mac. CJ-051 usa temporalmente el puerto local 3151 para la ficha. Los puertos de Compose son previstos. [README](README.md) indicará cómo arrancarlos cuando estén implementados.
+**CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordina ambos servicios en el Mac. CJ-051 usa temporalmente el puerto local 3151 para la ficha. CJ-052 implementa los puertos locales de Compose. [README](README.md) explica cómo arrancarlos.
 
 El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una consulta y el local confirma la disponibilidad. Solo entonces empieza la reserva. La tienda debe poder compilarse, probarse y recuperarse sin los HTML, scripts ni imágenes del portfolio. El contexto de construcción será exclusivamente `tienda/`. CJ-056 cargará datos ficticios propios y CJ-053 comprobará la equivalencia del catálogo por separado.
 
@@ -54,9 +54,13 @@ Al final del recorrido funcional, habilitar el panel con una cuenta administrati
 | Pruebas · proyecto `colon-test` | `127.0.0.1:3100` → `app:3000` | Red, credenciales, base y volúmenes independientes. Conservarlos durante las pruebas de reinicio. Para ejecuciones paralelas asignar nombre y puerto únicos. |
 | Producción futura | HTTPS en 443 mediante entrada gestionada | Infraestructura y secretos independientes. Sin datos de ejemplo ni montajes del Mac. Alojamiento por decidir en CJ-085. Publicación sujeta a CJ-087 y CJ-088. |
 
-En cada proyecto, la aplicación accede a PostgreSQL por `db:5432` en una red privada. Omitir la publicación del puerto de la base. Dejar que Compose asigne los nombres de redes y volúmenes por proyecto, sin recursos externos compartidos. Antes de importar, migrar o limpiar, comprobar el entorno y el destino efectivo. Si hay dudas, detener la operación. Bloquear cargas de muestra fuera de desarrollo y pruebas.
+En cada proyecto, la aplicación puede alcanzar PostgreSQL por `db:5432` en una red privada. Omitir la publicación del puerto de la base. Dejar que Compose asigne los nombres de redes y volúmenes por proyecto, sin recursos externos compartidos. Antes de importar, migrar o limpiar, comprobar el entorno y el destino efectivo. Si hay dudas, detener la operación. Bloquear cargas de muestra fuera de desarrollo y pruebas.
 
 Si el puerto está ocupado, cambiar solo el puerto local de la aplicación. Mantener la dirección de bucle local. Esta configuración permite ensayar desde el Mac. Para usar un teléfono físico se necesitará un acceso privado autorizado aparte. Consultar [redes de Compose](https://docs.docker.com/compose/how-tos/networking/) y [publicación de puertos](https://docs.docker.com/engine/network/port-publishing/).
+
+### Estado local de CJ-052
+
+[Compose](tienda/compose.yaml) arranca la ficha con su propia imagen y espera la disponibilidad de PostgreSQL 17. La red interna `datos` comunica ambos contenedores. Solo la aplicación tiene además acceso a la red predeterminada del proyecto. Las comprobaciones verifican la respuesta HTTP y la aceptación de conexiones de PostgreSQL por separado. La ficha todavía no consulta la base. Solo el contenedor de PostgreSQL recibe la contraseña inicial mediante un secreto de Compose. Antes de conectar el catálogo, crear permisos de ejecución separados del administrador de base. Las migraciones, la comprobación de esquema y los medios persistentes son posteriores.
 
 ## Cómo evitar una doble venta
 
