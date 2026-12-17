@@ -4,7 +4,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-050. Diseñar la arquitectura de la tienda. Seguir con CJ-051 y CJ-052 para poner en marcha la tienda con Docker Desktop. Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-051. Crear la aplicación y su primera ficha siguiendo la [arquitectura de la tienda](ARQUITECTURA.md). Después, CJ-052 pondrá en marcha los servicios con Docker Compose. Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -207,7 +207,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-050 P0 | 049 | Diseñar la tienda con Docker Compose. Evaluar Next.js, TypeScript, Prisma y PostgreSQL para la aplicación y separar desarrollo, pruebas y producción. | Registrar diagrama, límites de acceso, almacenamiento, migraciones, puertos y recuperación. Ninguna dependencia del HTML de portfolio. | Definir arquitectura y aislamiento de la tienda |
+| [x] CJ-050 P0 | 049 | Diseñar la tienda con Docker Compose. Evaluar Next.js, TypeScript, Prisma y PostgreSQL para la aplicación y separar desarrollo, pruebas y producción. | Registrar diagrama, límites de acceso, almacenamiento, migraciones, puertos y recuperación. Ninguna dependencia del HTML de portfolio. | Definir arquitectura y aislamiento de la tienda |
 | [ ] CJ-051 P0 | 050 | Crear la aplicación en un directorio propio con una ficha ficticia y pruebas de teclado, movimiento normal y reducido. Preparar su imagen de desarrollo. | Compilar y probar la ficha en un entorno aislado. Detectar errores de página. Mantener independiente el HTML del portfolio. | Crear la aplicación y su primera ficha |
 | [ ] CJ-052 P0 | 051 | Configurar Compose con aplicación, PostgreSQL, volumen persistente, comprobaciones de salud y ejemplo de variables sin credenciales reales. Escribir tutorial desde cero para Mac. | Mostrar arranque, URL, registros, parada y reinicio en terminal y Docker Desktop. Guardar un dato de ensayo, recrear el contenedor conservando el volumen y verificarlo. Explicar cómo diagnosticar un puerto ocupado. | Levantar la tienda y PostgreSQL en Docker Desktop |
 | [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 30 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
@@ -370,13 +370,15 @@ Estado inicial de esta lista para producción — **pendiente**. En CJ-087 regis
 
 ## Bitácora y traspaso
 
+**17 de diciembre de 2026 · CJ-050** — [ARQUITECTURA.md](ARQUITECTURA.md) y README.md documentan la aplicación, límites de acceso, entornos, puertos, persistencia, migraciones y recuperación. En macOS arm64, los seis casos de escritorio del documento resultaron coherentes con PLAN.md. Se precisaron y volvieron a revisar el pago posterior a cancelación y la validación de la copia antes de procesar vencimientos. Verificador independiente, code-reviewer y security-reviewer de ECC aprobaron la documentación. Comprobados enlaces locales, 108 tareas sin ciclos y git diff --check. Portfolio intacto. Sin ejecución de servicios ni restauración real. CJ-051 inicia la aplicación, CJ-052 probará la persistencia y CJ-089 la restauración completa.
+
 **17 de diciembre de 2026 · CJ-049** — PLAN.md, README.md y TASK.MD documentan venta por WhatsApp, control manual, reserva de 24 horas y alianzas por encargo. En macOS arm64, prueba de escritorio con los casos de AN-01-16 de PLAN.md. Una sola reserva, liberación única y pago tardío en revisión. Se aclaró el identificador previo al intento y se repitieron corte de red y doble confirmación. Verificador independiente y code-reviewer de ECC aprobaron. Comprobadas 108 tareas únicas sin ciclos, rutas locales y git diff --check. Sin cambios de interfaz, servicios ni datos sensibles. La guía, calculadora e integración quedan pendientes en CJ-106 a CJ-108. El taller debe validar la tabla de talles. Sigue CJ-050.
 
 **17 de diciembre de 2026 · CJ-096** — Separadas las entregas en TASK.MD, PLAN.md y README.md. Verificador independiente y code-reviewer de ECC aprobaron la planificación. Se independizaron las pruebas del portfolio y se explicitó el requisito de conciliación para activar cobros. Validadas 105 tareas, sus dependencias y 20 controles. Docker Desktop respondió en el Mac con cliente y motor 29.10.2, Compose 5.8.1 y contexto desktop-linux. Sin cambios en servicios ni aplicación. Sigue CJ-049.
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-050 → CJ-051 → CJ-052 → CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con panel, catálogo, carrito, pedido, pago de ensayo, revisión de experiencia y CJ-047. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-051 → CJ-052 → CJ-054 → CJ-015 → CJ-055 → CJ-056 → CJ-053. Continuar con panel, catálogo, carrito, pedido, pago de ensayo, revisión de experiencia y CJ-047. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 

@@ -9,7 +9,7 @@ Joyería familiar con taller en Córdoba, Argentina. El proyecto tiene dos entre
 
 ## Tienda online
 
-El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La aplicación y los servicios Docker todavía no están implementados. Las instrucciones de instalación se incorporarán con el entorno verificado.
+El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local confirma la disponibilidad y desde esa confirmación hay 24 horas para pagar. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La aplicación y los servicios Docker todavía no están implementados. Las instrucciones de instalación se incorporarán con el entorno verificado.
 
 La tienda tendrá servidores, datos y configuración independientes del portfolio. Los datos de ensayo se mantendrán separados de producción. Nunca incluir secretos, pedidos ni información de clientes en los archivos públicos.
 
