@@ -4,7 +4,7 @@ La primera entrega es un catálogo para consultar precio y disponibilidad por Wh
 
 ## 01 · Probar la demo en familia
 
-Abrí `index.html` en el navegador. Para llevar una copia sin conexión usá `Colon-Joyas.html`. Las cuatro piezas son ilustrativas. Los favoritos duran hasta recargar la página y la consulta solo muestra un mensaje de ejemplo.
+Abrí `index.html` en el navegador. Para llevar una copia sin conexión usá `Colon-Joyas.html`. Las 33 piezas son ficticias. Los favoritos duran hasta recargar la página y la consulta solo muestra un mensaje de ejemplo.
 
 Pedile a quien atiende el local que haga estas tareas desde el celular sin explicarle dónde tocar. Anotá qué esperaba encontrar y dónde dudó.
 

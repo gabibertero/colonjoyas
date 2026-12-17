@@ -16,7 +16,7 @@ small{letter-spacing:.21em;text-transform:uppercase;font-size:11px}h1,h2,h3{font
 #categories button[aria-pressed=true],button:hover{text-decoration:underline;text-underline-offset:4px}#notice,#status{color:#70543c;font-size:14px}#more{margin-top:32px} [hidden]{display:none!important}
 @media(max-width:900px){#catalog #filters{grid-template-columns:1fr 1fr}#categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:740px){#categories{grid-template-columns:1fr 1fr;gap:20px 10px}#filters label{min-width:0}#filters :is(input,select){font-size:16px;padding:6px}#filters label:last-of-type{grid-column:1/-1}#filters button{grid-column:1/-1}#catalog{margin-top:30px}dialog#panel{padding:16px}}
-#taller{text-align:center;background:#e8dbcb;padding:75px 7%}#taller p{max-width:520px;margin:22px auto 0}#taller h2{margin-top:16px}footer{background:#251c16;color:white;padding:30px 5%;font-size:14px}dialog{border:0;border-radius:6px;padding:28px;background:#f7efe5;color:inherit;width:min(440px,94vw);max-height:90dvh}dialog::backdrop{background:#170e08aa}dialog .art{max-width:310px;margin:auto}dialog .row button{font-size:30px;line-height:1}dialog .pill{width:100%;background:#281e17;color:white;margin-top:20px}dialog a{display:block;font:28px Georgia;padding:16px 0;border-bottom:1px solid #cbb}input,select{padding:12px;background:transparent;border:1px solid #96826e;border-radius:4px;width:100%;margin-top:8px}#filters{margin:15px auto;max-width:450px}#filters button{text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #b9833c}#msg{background:#fff9f1;padding:16px}nav button[aria-pressed=true] svg{fill:#79462e}
+#taller{text-align:center;background:#e8dbcb;padding:75px 7%}#taller p{max-width:520px;margin:22px auto 0}#taller h2{margin-top:16px}footer{background:#251c16;color:white;padding:30px 5%;font-size:14px}dialog{border:0;border-radius:6px;padding:28px;background:#f7efe5;color:inherit;width:min(440px,94vw);max-height:90dvh}dialog::backdrop{background:#170e08aa}dialog .art{max-width:min(310px,35dvh);margin:0 auto 12px}dialog .row button{font-size:30px;line-height:1}dialog .pill{width:100%;background:#281e17;color:white;margin-top:20px}dialog a{display:block;font:28px Georgia;padding:16px 0;border-bottom:1px solid #cbb}input,select{padding:12px;background:transparent;border:1px solid #96826e;border-radius:4px;width:100%;margin-top:8px}#filters{margin:15px auto;max-width:450px}#filters button{text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #b9833c}#msg{background:#fff9f1;padding:16px}nav button[aria-pressed=true] svg{fill:#79462e}
 @media(max-width:1030px){.photo{width:calc(100% - 35%);background-size:auto 818px;background-position:88% 20.8%}.hero{background:#1c1007}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1c1007 20%,transparent 80%);z-index:-1}}
 @media(max-width:740px){header{height:68px}header img{width:62px}nav span,nav a{display:none}.hero{height:clamp(455px,110vw,580px);padding:0 6% 32px;align-items:end}.photo{width:100%;height:65%;background-size:auto 205%;background-position:93% 20.8%;mask-image:linear-gradient(black 60%,transparent)}.hero:after{display:none}h1{font-size:clamp(32px,9.5vw,54px);margin:10px 0 22px}small{font-size:10px}.pill{font-size:15px;padding:10px 20px}#joyas{padding:36px 4% 46px}#grid{grid-template-columns:1fr 1fr;gap:26px 8px;margin-top:18px}.piece{font-size:15px}footer{flex-direction:column;gap:10px}#taller{padding:48px 7%}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}dialog[open]{animation:enter .22s ease-out}@keyframes enter{from{transform:translateY(10px);opacity:.4}}}
@@ -79,9 +79,13 @@ let favorites=false,limit=8;
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function render(){
   const terms=normalize(query.value).split(/\s+/).filter(t=>t&&!['de','en','y'].includes(t));
+  const wantsGold=terms.includes('oro'), wantsSilver=terms.includes('plata');
+  const requested=wantsGold&&wantsSilver?'Plata y oro':wantsGold?'Oro':wantsSilver?'Plata':'';
   const results=items.filter(p=>{
     if(favorites&&!fav.has(p)||type.value&&p.kind!==type.value||metal.value&&p.material!==metal.value)return false;
-    const text=normalize([p.name,p.material,p.kind,p.code,p.desc].join(' '));
+    if(requested&&p.material!==requested)return false;
+    const category=p.d===9?'medallas':p.d===10?'cruces':p.kind;
+    const text=normalize([p.name,p.material,category,p.code,p.desc].join(' '));
     return terms.every(t=>text.includes(t));
   });
   $('title').textContent=favorites?'Tus favoritos':type.value||(terms.length||metal.value?'Colección':'Piezas destacadas');
@@ -89,7 +93,7 @@ function render(){
   [...$('categories').children].forEach((b,i)=>b.setAttribute('aria-pressed',type.value===types[i]));
   $('grid').innerHTML=results.slice(0,limit).map(p=>`<button class="piece" id="${p.code}" onclick="piece(${items.indexOf(p)})">${art(p)}${p.name}<span>${p.material} · Ver pieza →</span></button>`).join('');
   $('more').hidden=results.length<=limit;
-  $('status').textContent=results.length?`Mostrando ${Math.min(limit,results.length)} de ${results.length} piezas`:
+  $('status').textContent=results.length?`Mostrando ${Math.min(limit,results.length)} de ${results.length} ${results.length===1?'pieza':'piezas'}`:
     favorites&&!fav.size?'Todavía no guardaste joyas. Elegí Ver todas y abrí una pieza para guardarla.':'Sin coincidencias. Probá otro filtro o elegí Ver todas.';
 }
 function refresh(){limit=8;render()}
@@ -99,30 +103,32 @@ function jump(target=$('title')){
   target.focus({preventScroll:true});
 }
 function filter(mode){
-  const showFavorites=mode==='fav'&&!favorites;
-  resetGrid();favorites=showFavorites;render();
+  favorites=mode==='fav'&&!favorites;
+  type.value=metal.value=query.value='';refresh();
   jump(mode==='buscar'?query:$('title'));
 }
 function choose(select,value){
   if(panel.open)panel.close();
-  resetGrid();select.value=value;refresh();jump();
+  favorites=false;query.value='';select.value=value;refresh();jump();
 }
 $('categories').innerHTML=types.map((name,i)=>{
   const cover=items.find(p=>p.d===i&&p.m===[0,2,1,2,0,1,1,0,2,0][i]);
-  return `<button onclick="choose(document.getElementById(&quot;type&quot;),types[${i}])">${art(cover)}${name}</button>`;
+  return `<button onclick="choose($('type'),types[${i}])">${art(cover)}${name}</button>`;
 }).join('');
 query.oninput=type.onchange=metal.onchange=refresh;
 $('more').onclick=()=>{
   const next=limit;limit+=8;render();$('grid').children[next].focus();
 };
 function openMenu(){
-  const group=(title,key,values)=>`<small>${title}</small><div class="choices">${values.map((v,i)=>`<button onclick="choose(document.getElementById(&quot;${key}&quot;),${key}s[${i}])">${v}</button>`).join('')}</div>`;
+  panel.setAttribute('aria-label','Menú');
+  const group=(title,key,values)=>`<small>${title}</small><div class="choices">${values.map((v,i)=>`<button onclick="choose($('${key}'),${key}s[${i}])">${v}</button>`).join('')}</div>`;
   detail.innerHTML=group('Material','metal',metals)+group('Tipo de joya','type',types)+
     '<a href="#joyas" onclick="panel.close();resetGrid()">Todas las joyas</a><a href="#taller" onclick="panel.close()">El taller</a><a href="#inicio" onclick="panel.close()">Inicio</a>';
   panel.showModal();panel.scrollTop=0;
 }
 function piece(i){
   const p=items[i];
+  panel.setAttribute('aria-label',p.name+' · '+p.material);
   detail.innerHTML=`${art(p)}<small>${p.material} · ${p.code}</small><h3>${p.name}</h3><p>${p.desc}</p>
     <button id="save"></button><button class="pill" id="ask">Consultar disponibilidad →</button>
     <div id="preview" hidden tabindex="-1"><p id="msg">¡Hola, Colón Joyas! Me interesa ${p.name} en ${p.material.toLowerCase()} (${p.code}). ¿Me pasan el precio y la disponibilidad?</p>
