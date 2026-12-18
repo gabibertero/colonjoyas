@@ -22,7 +22,7 @@ docker build -t colon-joyas:cj051 tienda
 docker run --rm -d -p 127.0.0.1:3151:3000 --name colon-cj051 colon-joyas:cj051
 ```
 
-Elegí 16 o 18 y revisá la referencia en la consulta. Escape vuelve a la ficha. «No sé mi talle» permite consultar sin elegir variante. No se envía nada. La selección se descarta al recargar. La imagen del anillo es ilustrativa y generada con IA.
+Elegí 16 o 18 y revisá la referencia en la consulta. Escape vuelve a la ficha. «No sé mi talle» permite consultar sin elegir variante. No se envía nada. El talle elegido en la ficha se descarta al recargar; las líneas que agregaste al carrito se conservan. La imagen del anillo es ilustrativa y generada con IA.
 
 Para probar con Node, npm y Google Chrome instalados en el Mac, ejecutar desde la raíz. El primer ensayo usa el contenedor activo. El segundo levanta temporalmente la compilación local en el puerto 3100. Si ya arrancaste Compose, antes de ese segundo ensayo ejecutá `./entorno test stop` para liberar el puerto. Las capturas quedan en `tienda/test-results/` hasta la próxima ejecución.
 
@@ -39,6 +39,18 @@ Para comprobar la compilación sin conexión dentro de la imagen y luego parar l
 ```sh
 docker run --rm --network none colon-joyas:cj051 npm run build
 docker stop colon-cj051
+```
+
+## Carrito de ensayo en Marea · CJ-069
+
+En `/marea`, elegí un talle y pulsá «Agregar al carrito de ensayo». Agregar el mismo talle suma una unidad; los talles 16 y 18 se mantienen por separado. Abrí «Ver carrito de ensayo» para ajustar cantidades, quitar una línea o aceptar el total estimado. Al abrir y aceptar, el servidor vuelve a cotizar. Si cambia un precio, revisá y aceptá el nuevo total. Si falta disponibilidad o falla la consulta, corregí la línea o reintentá sin perder la selección.
+
+El navegador solo guarda códigos de variante y cantidades. Los precios en ARS y las unidades de Marea son datos ficticios servidos por la aplicación, independientes de PostgreSQL. Aceptar el total no crea pedidos, reservas, pagos ni envíos. El catálogo de joyas conserva su consulta por WhatsApp.
+
+Con la ficha ya iniciada en el puerto 3151, desde `tienda/`:
+
+```sh
+TIENDA_URL=http://127.0.0.1:3151 npm test -- tests/carrito.spec.ts tests/ficha.spec.ts
 ```
 
 ## Abrir la demo de portfolio

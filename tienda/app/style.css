@@ -95,3 +95,14 @@ body:has(dialog[open]) { overflow: hidden }
 .medir-anillo :is(input, select) { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 0 10px; border: 1px solid #958273; background: transparent; color: inherit; font: inherit; font-size: 16px }
 .medir-anillo :is(input, select):focus-visible { outline: 3px solid #185470; outline-offset: 3px }
 .medir-anillo p { overflow-wrap: anywhere }
+
+.carrito-ensayo { margin-top: 22px; border-top: 1px solid var(--linea); padding-top: 14px }
+.carrito-ensayo > p:first-child { margin-bottom: 8px }
+.carrito-ensayo button:disabled { background: #e9ded2; color: #604d3e; cursor: default }
+.carrito-dialogo { width: min(92%, 520px); overscroll-behavior: contain }
+.carrito-dialogo > form { margin: 0 }
+.carrito-dialogo ul { list-style: none; padding: 0; border-bottom: 1px solid var(--linea) }
+.carrito-dialogo li { border-top: 1px solid var(--linea); padding: 12px 0; overflow-wrap: anywhere }
+.carrito-cantidad { display: grid; grid-template-columns: 44px 44px 1fr; gap: 8px; margin-top: 8px }
+.carrito-cantidad button { min-height: 44px; padding: 6px }
+.carrito-dialogo > button { margin-top: 10px }

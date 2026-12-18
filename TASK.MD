@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-069, implementación de líneas y totales del carrito de ensayo. CJ-053, CJ-061 y CJ-068 ya están resueltas. CJ-107 completó el recorrido de consulta sin tabla. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
+**Próxima tarea** — CJ-063, existencias de ensayo por variante; requiere aprobación previa. CJ-069 ya permite revisar el carrito en Marea. CJ-070 sigue bloqueada por CJ-063 y CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -259,7 +259,7 @@ El carrito y los pedidos persistentes forman parte de la primera entrega. Una co
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [x] CJ-068 P0 | 049, 061 | Especificar un carrito persistente con cantidades, dos talles del mismo modelo y precios de servidor. | Definir qué ocurre al recargar, cambiar precios o agotar un talle antes de confirmar. | Especificar carrito y confirmación |
-| [ ] CJ-069 P0 | 053, 061, 068 | Usar precios de ensayo del servidor antes de disponer del editor CJ-062. Permitir agregar, modificar y quitar líneas. Revalidar el precio antes de confirmar. | Dos variantes se mantienen separadas. Al cambiar el precio, solicitar revisión antes de continuar. | Gestionar líneas y totales del carrito |
+| [x] CJ-069 P0 | 053, 061, 068 | Usar precios de ensayo del servidor antes de disponer del editor CJ-062. Permitir agregar, modificar y quitar líneas. Revalidar el precio antes de confirmar. | Dos variantes se mantienen separadas. Al cambiar el precio, solicitar revisión antes de continuar. | Gestionar líneas y totales del carrito |
 | [ ] CJ-070 P0 | 063, 067, 069 | Aplicar CJ-049. Reservar por 24 horas desde la confirmación del local tras cotejar stock manual. Separar encargos, cancelaciones, vencimientos y pagos tardíos. Registrar operaciones repetibles sin duplicar. | Simular dos confirmaciones, último artículo y expiración. Restituir disponibilidad exactamente una vez. | Controlar reservas y pedidos concurrentes |
 
 ## 19 · Cobros y entregas
@@ -385,6 +385,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 | [ ] CJ-113 P1 | 112, 105 | Diseñar beneficios y campañas de correo con suscripción voluntaria independiente de la cuenta. | Simular alta, baja y exclusión de contactos sin consentimiento, sin enviar correos. | Preparar campañas y beneficios |
 
 ## Bitácora y traspaso
+
+**18 de diciembre de 2026 · CJ-069 · Crítica** — Carrito de ensayo en Marea. Solo persiste código y cantidad; la cotización en centavos de ARS se recalcula en servidor con datos ficticios. Chrome en macOS arm64: Playwright 11/11 en carrito y ficha; prueba focalizada final 2/2, con foco al quitar una línea. Verificación independiente aprobada: sesiones separadas, dos talles, cambio de precio, agotado y reintento sin descontar unidades. TypeScript y compilación de Next.js aprobados. Sin prueba en teléfono físico, Docker ni PostgreSQL; sin pedidos, reservas, pagos ni cambios de portfolio. CJ-070 sigue bloqueada por CJ-063 y CJ-067.
 
 **18 de diciembre de 2026 · CJ-068 · Documentación** — [Especificación del carrito de ensayo](PLAN.md#cj-068--carrito-de-ensayo). Verificación de escritorio en macOS arm64: dos talles y cantidades al recargar, centavos y nueva aceptación tras cambio de precio, corrección explícita del talle agotado y reintento sin reserva. Contrastado con CJ-049, CJ-061 y el diseño de invitado en ARQUITECTURA.md. No se ejecutó la aplicación: CJ-069 implementará líneas y totales; CJ-070, pedidos y reservas. Sin cambios de código, Docker ni portfolio.
 

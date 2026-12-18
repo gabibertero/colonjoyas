@@ -1,5 +1,6 @@
 "use client";
 
+import CarritoEnsayo from "./carrito-ensayo";
 import GuiaMedidas from "./guia-medidas";
 import { useEffect, useRef, useState } from "react";
 import type { fichaMarea } from "../src/catalogo/marea";
@@ -46,6 +47,7 @@ export default function Consulta({ ficha, children }: { ficha: typeof fichaMarea
       Consultar por WhatsApp
     </button>
     <p className="aviso">Pieza ficticia. Solo verás una vista previa, sin envío ni reserva.</p>
+    <CarritoEnsayo seleccion={seleccion} ficha={ficha} />
     <dialog ref={dialogo} aria-labelledby="titulo" aria-describedby="mensaje aviso">
       <h2 id="titulo">Vista previa</h2>
       <p id="mensaje">Hola, me interesa el anillo Marea de plata ({codigo}). {talle
