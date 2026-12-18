@@ -1,6 +1,6 @@
 # Colón Joyas · Arquitectura de la tienda
 
-**CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordina ambos servicios en el Mac. CJ-051 usa temporalmente el puerto local 3151 para la ficha. CJ-052 implementa los puertos locales de Compose. [README](README.md) explica cómo arrancarlos.
+**CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordina ambos servicios en el Mac. CJ-051 usa temporalmente el puerto local 3151 para la ficha. CJ-052 implementa los puertos locales de Compose. La [guía técnica](docs/GUIA-TECNICA.md#docker-desde-cero-para-la-tienda) explica cómo arrancarlos.
 
 El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una consulta y el local confirma la disponibilidad. Solo entonces empieza la reserva. La tienda debe poder compilarse, probarse y recuperarse sin los HTML, scripts ni imágenes del portfolio. El contexto de construcción será exclusivamente `tienda/`. CJ-056 carga datos ficticios propios y CJ-053 comprueba la equivalencia del catálogo por separado.
 
@@ -31,13 +31,13 @@ El [esquema Prisma](tienda/prisma/schema.prisma) se versiona junto al [SQL de mi
 - **Oferta manual**. La combinación de producto, material y talle es única incluso sin talle. El precio opcional se expresa en centavos enteros y se limita al rango entero seguro del modelo TypeScript. No hay saldos, reservas ni automatismos de venta.
 - **Publicación**. Cada imagen ordenada pertenece a un producto o a una variante. Un control diferido bloquea el producto y valida al confirmar la transacción que cada ficha publicada conserve variantes y fotos propias o heredadas. Crear el conjunto en una transacción o publicar al final. Los controles SQL, los disparadores y el índice con `NULLS NOT DISTINCT` deben conservarse al revisar futuras migraciones.
 
-[Pruebas y recuperación](README.md#crear-las-tablas-de-prueba--cj-055). El ensayo opera sobre PostgreSQL 17 real en bases privadas de pruebas. El esquema del catálogo no requiere acceso a los HTML.
+[Pruebas y recuperación](docs/GUIA-TECNICA.md#crear-las-tablas-de-prueba--cj-055). El ensayo opera sobre PostgreSQL 17 real en bases privadas de pruebas. El esquema del catálogo no requiere acceso a los HTML.
 
 ## CJ-056 · Datos de muestra locales
 
 La [muestra](tienda/muestra/piezas.json) identifica cada diseño con un código DEM independiente de su posición. Las variantes conservan los códigos comerciales. Los alias históricos se guardan en el archivo para contrastar las equivalencias, sin modificar el esquema de PostgreSQL. Las fotos se extrajeron de los recortes originales y se empaquetaron por separado en `tienda/muestra/fotos/`. Compose las monta en modo de solo lectura. La muestra queda fuera de las imágenes Docker de aplicación y migraciones. Este Compose es exclusivamente local.
 
-[El importador](tienda/muestra/importar.mjs) comprueba el destino, el volumen, los códigos y la integridad de las imágenes antes de enviar los datos por entrada estándar al contenedor verificado. [La transacción SQL](tienda/muestra/importar.sql) usa la cuenta de migración restringida y bloquea escrituras concurrentes durante la comparación. Solo inserta si no existe ninguna de las referencias de muestra. Las repeticiones deben coincidir con las filas existentes. Un fallo revierte todo el lote y conserva los registros ajenos. Para repetir el ensayo ver [README](README.md#importar-las-joyas-de-ensayo--cj-056).
+[El importador](tienda/muestra/importar.mjs) comprueba el destino, el volumen, los códigos y la integridad de las imágenes antes de enviar los datos por entrada estándar al contenedor verificado. [La transacción SQL](tienda/muestra/importar.sql) usa la cuenta de migración restringida y bloquea escrituras concurrentes durante la comparación. Solo inserta si no existe ninguna de las referencias de muestra. Las repeticiones deben coincidir con las filas existentes. Un fallo revierte todo el lote y conserva los registros ajenos. Para repetir el ensayo ver la [guía de carga](docs/GUIA-TECNICA.md#importar-las-joyas-de-ensayo--cj-056).
 
 ## Recorrido y límites de acceso
 

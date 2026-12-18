@@ -4,7 +4,7 @@
 
 La presentación a la familia tiene que demostrar una venta completa en un entorno privado. El cliente prepara una consulta por WhatsApp desde el celular. Quien atiende el local comprueba las existencias manualmente, registra la reserva en el panel y prepara la entrega tras verificar el pago. Al reiniciar la aplicación, el pedido y el stock conservan su estado.
 
-La primera ficha local está disponible para ensayos. El resto del recorrido sigue en planificación. El HTML disponible hoy es la demo de portfolio. Las instrucciones de esa versión están en [README.md](README.md). El orden de trabajo y las pruebas por tarea están en [TASK.MD](TASK.MD).
+El catálogo, la ficha Marea y su carrito están disponibles para ensayos locales. El recorrido completo de pedido y pago de prueba sigue pendiente. El HTML disponible hoy es la demo de portfolio. Las instrucciones del HTML están en la [guía técnica](docs/GUIA-TECNICA.md#abrir-la-demo-de-portfolio). El orden de trabajo y las pruebas por tarea están en [TASK.MD](TASK.MD).
 
 ## Hitos
 
