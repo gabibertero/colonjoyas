@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-024. CJ-015 está completa. Preparar la transición a la ficha para habilitar CJ-025.
+**Próxima tarea** — CJ-025. CJ-024 está completa. Mostrar detalles y variantes por pieza.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -146,7 +146,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-024 P1 | 015 | Reel 2, 4–9 s. Abrir la ficha desde la tarjeta mediante cambio de posición y escala de la foto. Mantener el texto sin deformar y el diálogo nativo. | Cerrar durante la entrada y abrir otra pieza. Volver al mismo botón y altura. Si desapareció, enfocar un vecino o el título. Con reduce abrir sin viaje. | Relacionar tarjeta y ficha de producto |
+| [x] CJ-024 P1 | 015 | Reel 2, 4–9 s. Abrir la ficha desde la tarjeta mediante cambio de posición y escala de la foto. Mantener el texto sin deformar y el diálogo nativo. | Cerrar durante la entrada y abrir otra pieza. Volver al mismo botón y altura. Si desapareció, enfocar un vecino o el título. Con reduce abrir sin viaje. Verificado en Chrome 159.0.8154.108 con prueba.cjs y Playwright vía NODE_PATH, ambos HTML sin red, 320/390/768/1440 px. Reapertura, foco, altura y reduce OK. En la fuente, Escape con vecino y captura final idéntica. | Relacionar tarjeta y ficha de producto |
 | [ ] CJ-025 P1 | 024 | Presentar medidas, material, variantes y código cuando existan. No deducir pureza ni piedra natural de una foto. | Probar pieza sin medida, pieza con varias medidas y descripción larga. Al cambiar de pieza se limpia la selección anterior. | Mostrar detalles y variantes por pieza |
 | [ ] CJ-026 P2 | 025 | Añadir galería solo a piezas con más de una vista del mismo diseño. Botones anterior y siguiente, contador y gesto horizontal opcional. | Con una foto no hay navegación sobrante. Con varias, teclado y tacto recorren las mismas vistas sin bloquear el scroll vertical. | Incorporar una galería por diseño |
 | [ ] CJ-027 P2 | 026 | Permitir ampliar una foto de detalle cuando la resolución lo justifique. Mantener el zoom del navegador. | Entrar, mover y salir con Escape. Restaurar la foto activa y el foco. Evitar ampliar pixelado. | Ampliar detalles de la joya |
