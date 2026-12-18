@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-064, restringir la administración por rol (requiere plan y aprobación previa). CJ-067 sigue bloqueada por CJ-064, y CJ-070 por CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
+**Próxima tarea** — CJ-065, proteger el tratamiento de fotos. CJ-067 también queda habilitada; CJ-070 sigue bloqueada por CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -247,7 +247,7 @@ Activar revisión de seguridad antes de conectar información real. La numeraci�
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-064 P0 | 051, 057, 066 | Preparar una cuenta de administración exclusiva de prueba con segundo factor obligatorio, autenticación mantenida, roles mínimos, recuperación, cierre de sesión y permisos validados en servidor. | Con cuentas de prueba comprobar lectura, edición y publicación permitidas y denegadas. Probar sesión vencida. | Restringir la administración por rol |
+| [x] CJ-064 P0 | 051, 057, 066 | Preparar una cuenta de administración exclusiva de prueba con segundo factor obligatorio, autenticación mantenida, roles mínimos, recuperación, cierre de sesión y permisos validados en servidor. | Con cuentas de prueba comprobar lectura, edición y publicación permitidas y denegadas. Probar sesión vencida. | Restringir la administración por rol |
 | [ ] CJ-065 P0 | 064 | Limitar formatos y tamaños, validar archivos en servidor, retirar metadatos sensibles y separar originales privados de recursos públicos. | Rechazar archivos de prueba incompatibles. Verificar acceso solo a las versiones previstas. | Proteger el tratamiento de fotos |
 | [x] CJ-066 P0 | 050 | [Inventariar datos y proveedores, definir conservación y eliminación y separar secretos por entorno](DATOS-Y-SECRETOS.md). | Revisar artefactos, registros y ejemplos sin imprimir valores sensibles. Registrar responsable de incidentes. | Documentar manejo de datos y secretos |
 | [ ] CJ-067 P0 | 064, 066 | Revisar sesiones, límites de solicitudes, validación del servidor y trazabilidad de acciones administrativas. | Ejecutar pruebas defensivas en entorno propio de ensayo. Resolver hallazgos críticos y repetir la revisión. | Verificar controles del panel privado |
@@ -385,6 +385,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 | [ ] CJ-113 P1 | 112, 105 | Diseñar beneficios y campañas de correo con suscripción voluntaria independiente de la cuenta. | Simular alta, baja y exclusión de contactos sin consentimiento, sin enviar correos. | Preparar campañas y beneficios |
 
 ## Bitácora y traspaso
+
+**4 de enero de 2027 · CJ-064 · Crítica** — [Acceso local por rol](README.md#acceso-por-rol-de-ensayo--cj-064) en macOS arm64: Keycloak 26.8.3, segundo factor obligatorio y códigos de recuperación de un solo uso. Vendedor lee; Administración también edita y publica una pieza ficticia en memoria. Chrome: 2/2 pruebas de acceso y sesión, 18/18 de regresión de ficha, carrito y lógica de catálogo; foco de teclado y sin desborde a 320, 390, 768 y 1440 px. Compilación y TypeScript aprobados; la ruta responde 404 en la compilación de producción. Verificación independiente 2/2. Sin cambios en PostgreSQL, catálogo público, portfolio ni despliegue. CJ-065 y CJ-067 quedan habilitadas.
 
 **18 de diciembre de 2026 · CJ-066 · Documentación** — [Manejo de datos y secretos](DATOS-Y-SECRETOS.md): inventario, proveedores por estado, conservación y eliminación, entornos y responsables por rol. Revisión estática local en macOS: 73 archivos de texto versionados y un artefacto de texto sin coincidencias en los patrones comprobados de claves privadas, tokens, URL de base con clave literal y cabeceras de autorización. Verificados el ejemplo sin clave de base, exclusiones Git/compilación y mensaje de error fijo. Capturas y demás binarios no inspeccionados visualmente; tampoco contenedores, archivos de credenciales ni historial completo. Sin cambios operativos. Antes de datos reales quedan por confirmar la designación nominal, los proveedores y los plazos comerciales.
 

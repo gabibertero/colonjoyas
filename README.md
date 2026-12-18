@@ -61,6 +61,43 @@ Para validar con quien atiende, dejá el rol **Administración** y pedile sin mo
 
 Para repetir las pruebas automáticas desde la raíz, con Node, las dependencias de desarrollo de `tienda/` ya instaladas y Chrome disponible: `node prototipos/mostrador.test.cjs`. Si Chrome está en otra ruta, indicá el ejecutable con `CHROME_PATH`.
 
+## Acceso por rol de ensayo · CJ-064
+
+Aislado de la tienda comercial y del portfolio. Vendedor solo lee una pieza ficticia; Administración puede editarla y publicarla **dentro del ensayo**. No modifica el catálogo público, PostgreSQL ni el stock. Reiniciar la aplicación descarta la pieza y todas sus sesiones. No usar este modo HTTP en otro equipo, en una red compartida ni en producción.
+
+En una terminal desde la raíz, con Docker Desktop local activo, Node y las dependencias de la tienda ya instaladas (`cd tienda && npm ci`):
+
+```sh
+docker --context desktop-linux pull quay.io/keycloak/keycloak@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222 # Keycloak 26.8.3
+DIR=$(TMPDIR=/tmp node tienda/identidad-ensayo/preparar.mjs)
+chmod 644 "$DIR/import/colon-ensayo-realm.json" # Docker lee este archivo dentro de un directorio privado.
+docker --context desktop-linux run --pull never --rm -d --name colon-cj064-idp -p 127.0.0.1:18064:8080 \
+  --mount "type=bind,src=$DIR/import/colon-ensayo-realm.json,dst=/opt/keycloak/data/import/colon-ensayo-realm.json,readonly" \
+  quay.io/keycloak/keycloak@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222 \
+  start-dev --import-realm --hostname http://localhost:18064
+```
+
+`docker run` inicia Keycloak en segundo plano (`-d`), expuesto solo a tu Mac. `--rm` retira el contenedor cuando lo detenés. El generador crea credenciales nuevas en un directorio privado temporal; no las pegues en un chat, un log o un commit. No configura correo, cuentas de clientes ni un proveedor remoto.
+
+Cuando Keycloak responda en `http://localhost:18064/realms/colon-ensayo/.well-known/openid-configuration`, iniciá la tienda en esa misma terminal:
+
+```sh
+cd tienda
+(set -a; . "$DIR/app.env"; set +a; NEXT_TELEMETRY_DISABLED=1 npm run dev -- --port 3044)
+```
+
+Abrí [Acceso de ensayo](http://127.0.0.1:3044/acceso-ensayo). Consultá en privado `cuentas.json` dentro de `DIR` para las contraseñas de `administracion` y `vendedor`. Cargá la clave correspondiente de `segundo-factor.json` en un autenticador TOTP (6 dígitos, SHA-1, 30 segundos). En el primer ingreso usá ese segundo factor y guardá los códigos de recuperación de un solo uso; para recuperar el acceso iniciá con tu contraseña y elegí un código de recuperación como segundo factor. Si también se pierde la contraseña, no hay restablecimiento por correo: en el ensayo se recrea el entorno con cuentas nuevas. Cerrar sesión invalida inmediatamente la sesión local y solicita el cierre en Keycloak. Fuera de este arranque explícito, la ruta responde 404.
+
+Para repetir el caso automático, iniciá un realm y una aplicación nuevos con los pasos anteriores (sin enrolar las cuentas manualmente) y anteponé `CJ064_TEST_SHORT_SESSION=1` a `npm run dev` para probar el vencimiento en 35 segundos. Desde otra terminal, en `tienda/`, reemplazá la ruta por el directorio temporal generado:
+
+```sh
+DIR=/tmp/colon-cj064-XXXXXX
+TIENDA_URL=http://127.0.0.1:3044 CJ064_TEST_ACCOUNTS="$DIR/cuentas.json" \
+  npm test -- tests/acceso-ensayo.spec.ts --output "$DIR/resultados"
+```
+
+Para parar, presioná Ctrl+C donde corre Next y ejecutá `docker --context desktop-linux stop colon-cj064-idp`. El contenedor se descarta; la imagen queda disponible. Retirá el directorio temporal de ese ensayo y sus códigos de recuperación cuando ya no los necesites. No conectes este entorno a información real.
+
 ## Abrir la demo de portfolio
 
 Descargá [Colon-Joyas.html](./Colon-Joyas.html) y abrilo en un navegador. Incluye las imágenes y funciona sin conexión. También podés clonar el repositorio y abrir [index.html](./index.html) desde la carpeta del proyecto.
