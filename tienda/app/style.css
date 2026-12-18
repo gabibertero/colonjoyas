@@ -91,3 +91,7 @@ body:has(dialog[open]) { overflow: hidden }
 .guia-medidas figure { margin: 10px 0; padding: 8px 12px; background: #f1e6d5; color: var(--bronce) }
 .guia-medidas svg { display: block; width: min(100%, 240px); margin: auto }
 .guia-medidas figcaption { font-size: 14px }
+.medir-anillo label { display: block; margin-top: 12px }
+.medir-anillo :is(input, select) { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 0 10px; border: 1px solid #958273; background: transparent; color: inherit; font: inherit; font-size: 16px }
+.medir-anillo :is(input, select):focus-visible { outline: 3px solid #185470; outline-offset: 3px }
+.medir-anillo p { overflow-wrap: anywhere }

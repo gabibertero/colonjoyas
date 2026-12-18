@@ -33,7 +33,7 @@ export default function Consulta({ ficha, children }: { ficha: typeof fichaMarea
         )}
       </div>
     </fieldset>
-    <GuiaMedidas />
+    <GuiaMedidas consultar={() => dialogo.current?.showModal()} />
     <div className="estado">
       <span>{variante?.aviso ?? "Disponibilidad a confirmar"}</span>
       <span aria-live="polite">Ref. {codigo}</span>

@@ -1,5 +1,45 @@
 import { test, expect } from "@playwright/test";
 
+test("medida en memoria y consulta sin tabla de talles", async ({ page }) => {
+  const errores: string[] = [];
+  page.on("pageerror", error => errores.push(error.message));
+  await page.setViewportSize({ width: 320, height: 840 });
+  await page.goto("/marea");
+  const abrir = page.getByRole("button", { name: "Guía de medidas" });
+  const guia = page.getByRole("dialog", { name: "Guía de medidas" });
+  const metodo = guia.getByLabel("Método");
+  const medida = guia.getByLabel("Medida en mm");
+  const aviso = guia.getByRole("status");
+  await abrir.click();
+  for (const valor of ["17,8", "17.8", "17,85", "0,01", "999"]) {
+    await medida.fill(valor);
+    await expect(aviso).toHaveText(`Diámetro interior · ${valor.replace(".", ",")} mm`);
+  }
+  for (const valor of ["0", "-1", "17,8.2", "56 mm", "1e2"]) {
+    await medida.fill(valor);
+    await expect(medida).toHaveAttribute("aria-invalid", "true");
+    await expect(aviso).toContainText("mayor que cero");
+  }
+  await metodo.selectOption("Contorno del dedo");
+  await expect(medida).toHaveValue("");
+  await medida.fill("56.125");
+  await expect(aviso).toHaveText("Contorno del dedo · 56,125 mm");
+  await expect(guia).toContainText("validar la tabla de talles");
+  await page.keyboard.press("Tab");
+  await expect(guia.getByRole("button", { name: "Consultar talle" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(guia).toBeHidden();
+  const consulta = page.getByRole("dialog", { name: "Vista previa" });
+  await expect(consulta).toContainText("elegir el talle");
+  await expect(consulta).not.toContainText("56,125");
+  await page.keyboard.press("Escape");
+  await expect(abrir).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(medida).toHaveValue("");
+  await expect(metodo).toHaveValue("Diámetro interior");
+  expect(errores).toEqual([]);
+});
+
 for (const width of [320, 390, 768, 1440]) {
   for (const motion of ["reduce", "no-preference"] as const) {
     test(`${width}px · ${motion}`, async ({ page, baseURL }, info) => {

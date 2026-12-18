@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-107. CJ-106 está completa. La tabla de talles sigue pendiente de validación por el taller.
+**Próxima tarea** — CJ-061, requisito del carrito CJ-068. CJ-107 completó el recorrido de consulta sin tabla. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -369,7 +369,7 @@ Estado inicial de esta lista para producción — **pendiente**. En CJ-087 regis
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [x] CJ-106 P1 | 025, 049 | Ilustrar los métodos de PLAN.md para dedos, anillos, alianzas, cadenas, pulseras y esclavas. Acceso desde menú y ficha. | Comprobar unidades, largos y texto alternativo en móvil y con teclado. Volver sin perder foco ni variante. | Incorporar la guía de medidas |
-| [ ] CJ-107 P1 | 106 | Calcular talles orientativos según la tabla validada por el taller. Distinguir diámetro y contorno en mm. | Ensayar coma y punto decimal, límites, valores inválidos e intermedios. Sin tabla confirmada, mostrar la medida solo en memoria y ofrecer consulta. | Estimar talles con la tabla del taller |
+| [x] CJ-107 P1 | 106 | Calcular talles orientativos según la tabla validada por el taller. Distinguir diámetro y contorno en mm. | Ensayar coma y punto decimal, límites, valores inválidos e intermedios. Sin tabla confirmada, mostrar la medida solo en memoria y ofrecer consulta. | Incorporar la medición de anillos y la consulta |
 | [ ] CJ-108 P1 | 039, 107 | Sin guardar medidas en el perfil, incluir opcionalmente método, medida, unidad y talle sugerido en la vista previa editable de WhatsApp por pieza. | Probar dos alianzas con medidas distintas, cambio de pieza y consulta sin talle. No enviar ni crear reservas. | Incorporar medidas a la consulta |
 
 ## 27 · Cuentas opcionales y gestión del local
@@ -387,6 +387,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 ## Bitácora y traspaso
 
 **17 de diciembre de 2026 · CJ-106 · Estándar** — Guía ilustrada desde el menú del catálogo, la ficha y Marea. Pasaron 23 pruebas de Playwright en colon-test, incluidas comprobaciones de unidades, largos, alternativas textuales, foco y variante en Chrome a 320, 390, 768 y 1440 px con movimiento normal y reducido. Compilación en Docker sin red aprobada. Sin prueba en teléfono físico. Sigue CJ-107.
+
+**17 de diciembre de 2026 · CJ-107 · Estándar** — Guía con diámetro interior y contorno en mm, medida temporal y acceso a la vista previa desde la ficha. En `colon-test`, Playwright pasó 3 pruebas focalizadas y 24/24 en total. Se probaron coma, punto, cero, negativos, formatos inválidos, valores intermedios sin redondeo, descarte al cerrar y foco al volver. Chrome a 320, 390, 768 y 1440 px con movimiento normal y reducido. Capturas iniciales en `/tmp/cj107-antes.nRSOIl/` y finales en `tienda/test-results/`. Compilación Docker sin red y `git diff --check` aprobados. El taller debe validar la tabla y sus límites antes de sugerir talles. Sigue CJ-061 para habilitar CJ-068. Commit «CJ-107 Incorporar la medición de anillos y la consulta».
 
 **17 de diciembre de 2026 · CJ-025 · Crítica** — Migración aprobada y aplicada en PostgreSQL 17 de colon-test. La ficha muestra variantes publicadas por diseño, actualiza foto, material, disponibilidad y referencia de consulta, e inicia cada apertura en la variante de la tarjeta. Chrome 159.0.8154.108 pasó las 23 pruebas a 320, 390, 768 y 1440 px con ambos modos de movimiento. En esos cuatro anchos también pasó la pieza ficticia con talles 16 y 18,5 y descripción larga. Se retiró al terminar. Ensayo y capturas temporales en /tmp/cj025-pruebas/. Sin teléfono físico.
 

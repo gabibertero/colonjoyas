@@ -26,6 +26,13 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(guia).toContainText("35, 40, 45, 50, 55, 60 y 70 cm");
       await expect(guia).toContainText("Medí en cm el contorno de la muñeca");
       expect(await guia.evaluate(d => d.scrollWidth <= d.clientWidth)).toBe(true);
+      if (reducedMotion === "reduce") {
+        const medida = guia.getByLabel("Medida en mm");
+        await medida.fill("17,85");
+        await expect(guia.getByRole("status")).toHaveText("Diámetro interior · 17,85 mm");
+        await guia.getByText("Para consultar, abrí la ficha de una pieza.").scrollIntoViewIfNeeded();
+        await guia.screenshot({ path: info.outputPath("guia-medida.png") });
+      }
       await page.keyboard.press("Escape");
       await expect(menu).toBeFocused();
       const buscar = page.getByRole("searchbox");

@@ -43,7 +43,7 @@ function Ficha({ pieza, variantes }: { pieza: Pieza; variantes: Pieza[] }) {
           </select>
         </label>
       ) : medida && <p>Talle {medida}</p>}
-      <GuiaMedidas />
+      <GuiaMedidas consultar={() => consulta.current?.showModal()} />
       <p className="estado">{aviso} · Consultar precio</p>
       <button aria-haspopup="dialog" onClick={() => consulta.current?.showModal()}>Consultar por WhatsApp</button>
       <p className="aviso">Vista previa sin envío ni reserva.</p>

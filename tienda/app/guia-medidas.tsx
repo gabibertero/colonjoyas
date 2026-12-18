@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef, useState } from "react";
 
 const metodos = [
   {
@@ -30,8 +30,20 @@ const metodos = [
   },
 ];
 
-export default function GuiaMedidas() {
+export default function GuiaMedidas({ consultar }: { consultar?: () => void }) {
   const dialogo = useRef<HTMLDialogElement>(null);
+  const avisoId = useId();
+  const [metodo, cambiarMetodo] = useState("Diámetro interior");
+  const [medida, cambiarMedida] = useState("");
+  const entrada = medida.trim();
+  const valor = Number(entrada.replace(",", "."));
+  const valida = /^\d+(?:[.,]\d+)?$/.test(entrada) && Number.isFinite(valor) && valor > 0;
+  const error = entrada !== "" && !valida;
+
+  function limpiarMedida() {
+    cambiarMetodo("Diámetro interior");
+    cambiarMedida("");
+  }
 
   return <>
     <button type="button" className="abrir-guia" aria-haspopup="dialog"
@@ -39,13 +51,14 @@ export default function GuiaMedidas() {
         event.currentTarget.focus();
         const guia = dialogo.current;
         if (guia) {
+          limpiarMedida();
           guia.showModal();
           guia.scrollTop = 0;
         }
       }}>
       Guía de medidas
     </button>
-    <dialog ref={dialogo} className="guia-medidas" aria-label="Guía de medidas">
+    <dialog ref={dialogo} className="guia-medidas" aria-label="Guía de medidas" onClose={limpiarMedida}>
       <form method="dialog"><button autoFocus>Cerrar guía</button></form>
       <h2>Guía de medidas</h2>
       {metodos.map(({ titulo, dibujo, alt, texto, pie }) => (
@@ -61,6 +74,32 @@ export default function GuiaMedidas() {
           <p>{texto}</p>
         </section>
       ))}
+      <section className="medir-anillo">
+        <h3>Medida para anillos y alianzas</h3>
+        <p>El taller todavía debe validar la tabla de talles. Consultá para confirmar tu talle.</p>
+        <label>Método
+          <select value={metodo} onChange={event => {
+            cambiarMetodo(event.target.value);
+            cambiarMedida("");
+          }}>
+            <option>Diámetro interior</option>
+            <option>Contorno del dedo</option>
+          </select>
+        </label>
+        <label>Medida en mm
+          <input type="text" inputMode="decimal" autoComplete="off" value={medida}
+            aria-invalid={error || undefined} aria-describedby={avisoId}
+            onChange={event => cambiarMedida(event.target.value)} />
+        </label>
+        <p id={avisoId} role="status">
+          {error ? "Ingresá un número mayor que cero, con coma o punto para los decimales." :
+            valida ? `${metodo} · ${entrada.replace(".", ",")} mm` : "Podés usar coma o punto decimal."}
+        </p>
+        {consultar ? <button type="button" aria-haspopup="dialog" onClick={() => {
+          dialogo.current?.close();
+          consultar();
+        }}>Consultar talle</button> : <p>Para consultar, abrí la ficha de una pieza.</p>}
+      </section>
     </dialog>
   </>;
 }
