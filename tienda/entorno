@@ -8,6 +8,7 @@ case "${1-}" in
 esac
 project="colon-$1"
 file=".env.$1"
+lector=".env.lector.$1"
 shift
 unset APP_PORT CJ_DB_PASSWORD
 if [ ! -f "$file" ]; then
@@ -24,4 +25,10 @@ if ! grep -Eq '^CJ_DB_PASSWORD=[[:xdigit:]]{64}$' "$file"; then
   echo "Falta la clave generada. Recuperá el archivo $file original." >&2
   exit 1
 fi
+if [ ! -e "$lector" ]; then
+  (umask 077; set -C; openssl rand -hex 32 > "$lector")
+fi
+grep -Eq '^[a-f0-9]{64}$' "$lector"
+CJ_LECTOR=$(cat "$lector")
+export CJ_LECTOR
 exec docker compose -f compose.yaml -p "$project" --env-file "$file" "$@"

@@ -15,7 +15,7 @@ for (const width of [320, 390, 768, 1440]) {
       });
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: motion });
-      await page.goto("/");
+      await page.goto("/marea");
       await page.evaluate(() => document.fonts.ready.then(() => true));
       await expect(page.getByRole("heading", { name: "Anillo Marea" })).toBeVisible();
       await expect(page.getByText("Disponibilidad a confirmar")).toBeVisible();

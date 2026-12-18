@@ -1,0 +1,18 @@
+// Cliente exclusivo de lectura. Las migraciones se generan desde prisma/schema.prisma.
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+model PiezaPublica {
+  codigo String @id
+  nombre String
+  descripcion String
+  categoria String
+  subtipo String?
+  material String
+  disponibilidad String
+  ruta String
+  alt String
+}

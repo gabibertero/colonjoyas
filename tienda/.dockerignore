@@ -10,3 +10,4 @@
 !src/
 !src/catalogo/
 !src/catalogo/**
+!lectura.prisma

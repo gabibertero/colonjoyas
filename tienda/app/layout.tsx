@@ -5,7 +5,7 @@ import "@fontsource/manrope/latin-600.css";
 import "./style.css";
 
 export const metadata: Metadata = {
-  title: "Anillo Marea · Colón Joyas",
+  title: "Catálogo · Colón Joyas",
   robots: { index: false, follow: false },
   icons: { icon: "/colon.png" },
 };

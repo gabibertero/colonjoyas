@@ -1,5 +1,5 @@
 export const materiales = ["Oro", "Plata", "Plata y oro"] as const;
-const categorias = ["Anillos", "Alianzas", "Cadenas", "Pulseras", "Aros", "Dijes",
+export const categorias = ["Anillos", "Alianzas", "Cadenas", "Pulseras", "Aros", "Dijes",
   "Collares", "Tobilleras", "Conjuntos"] as const;
 const estados = ["borrador", "publicado", "archivado"] as const;
 const disponibilidad = ["desconocida", "disponible", "agotada", "por_encargo"] as const;

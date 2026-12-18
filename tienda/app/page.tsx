@@ -1,27 +1,27 @@
 import Image from "next/image";
-import { fichaMarea } from "../src/catalogo/marea";
-import { notFound } from "next/navigation";
-import Consulta from "./consulta";
+import { leerPiezas } from "../src/catalogo/lectura";
+import Catalogo from "./catalogo";
 
-export default function Ficha() {
-  if (!fichaMarea) notFound();
-  const [primera] = fichaMarea.variantes;
-  const [foto] = primera.imagenes;
+export const dynamic = "force-dynamic";
+
+export default async function Inicio() {
+  const piezas = await leerPiezas().catch(() => {
+    console.error("No se pudo leer el catálogo de ensayo.");
+    return null;
+  });
   return <>
     <header>
       <span>Córdoba, Argentina</span>
       <Image src="/colon.png" alt="Colón Joyas" width={84} height={84} unoptimized />
       <span>Demo privada</span>
     </header>
-    <main>
-      <Image className="foto" src={foto.ruta} alt={foto.alt} width={1024} height={1024} preload unoptimized />
-      <article>
-        <p className="serie">{`${fichaMarea.categoria} · ${primera.material}`}</p>
-        <h1>{fichaMarea.nombre}</h1>
-        <Consulta ficha={fichaMarea}>
-          <p className="detalle">Dos curvas de plata se encuentran en una banda ancha. El acabado pulido refleja la luz con cada movimiento de la mano.</p>
-        </Consulta>
-      </article>
+    <main className="catalogo">
+      <p className="serie">Colón Joyas · Córdoba</p>
+      <h1>Catálogo de joyas</h1>
+      {piezas === null
+        ? <p role="alert">No pudimos cargar las joyas. <a href="/">Reintentar</a></p>
+        : piezas.length ? <Catalogo piezas={piezas} /> : <p>Aún no hay piezas publicadas.</p>}
+      <a className="marea" href="/marea">Probar talles con el anillo Marea</a>
     </main>
   </>;
 }

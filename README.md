@@ -4,18 +4,18 @@ Joyería familiar con taller en Córdoba, Argentina. El proyecto tiene dos entre
 
 | Entrega | Estado | Uso |
 |---|---|---|
-| Tienda online | Primera ficha local | Catálogo de ensayo con stock manual. Venta actual exclusiva en el local físico. Primera presentación privada con pedidos persistentes, administración y pagos de prueba. |
+| Tienda online | Catálogo local conectado | Catálogo de ensayo con stock manual. Venta actual exclusiva en el local físico. Primera presentación privada con pedidos persistentes, administración y pagos de prueba. |
 | Portfolio | Disponible | Catálogo HTML independiente con piezas ficticias y consultas simuladas. |
 
 ## Tienda online
 
-El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local comprueba el stock manualmente. El plazo de 24 horas para pagar forma parte del ensayo privado previsto. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. Docker Compose ya arranca la ficha y PostgreSQL. La conexión del catálogo a la base y las cuentas siguen pendientes. Para empezar, seguí la [guía de Docker para Mac](#docker-desde-cero-para-la-tienda).
+El [plan de entrega](PLAN.md) describe la prueba de venta y administración. El local comprueba el stock manualmente. El plazo de 24 horas para pagar forma parte del ensayo privado previsto. La consulta sola no reserva. La [lista de tareas](TASK.MD) contiene las dependencias, revisiones y controles de publicación. La [arquitectura de la tienda](ARQUITECTURA.md) explica cómo se separarán los entornos, quién podrá confirmar una reserva y cómo recuperar los datos. La ficha de ensayo funciona de forma independiente. El [catálogo de prueba](#catálogo-conectado--cj-053) lee PostgreSQL. Las cuentas de clientes siguen pendientes. Para empezar, seguí la [guía de Docker para Mac](#docker-desde-cero-para-la-tienda).
 
 La tienda tendrá servidores, datos y configuración independientes del portfolio. Los datos de ensayo se mantendrán separados de producción. Nunca incluir secretos, pedidos ni información de clientes en los archivos públicos.
 
 ## Alternativa para probar solo la ficha · CJ-051
 
-Desde la raíz del repositorio, con Docker Desktop activo, construir la imagen y abrir [la ficha local](http://127.0.0.1:3151) después de iniciar el contenedor. Para incorporar cambios de código, detenerlo y repetir ambos comandos.
+Desde la raíz del repositorio, con Docker Desktop activo, construir la imagen y abrir [la ficha local](http://127.0.0.1:3151/marea) después de iniciar el contenedor. Para incorporar cambios de código, detenerlo y repetir ambos comandos.
 
 ```sh
 docker build -t colon-joyas:cj051 tienda
@@ -93,7 +93,7 @@ docker context show
 ./entorno dev ps
 ```
 
-5. Buscá **healthy** en los dos servicios. Abrí [la tienda en este Mac](http://127.0.0.1:3000). Seleccioná el talle 16 y comprobá que la consulta mencione AN-01-16. No se envía ningún mensaje.
+5. Buscá **healthy** en los dos servicios. Abrí [la tienda en este Mac](http://127.0.0.1:3000/marea). Seleccioná el talle 16 y comprobá que la consulta mencione AN-01-16. No se envía ningún mensaje.
 
 El archivo [entorno](tienda/entorno) elige el proyecto y genera una contraseña aleatoria para cada entorno al usarlo por primera vez. Conservá `.env.dev` y `.env.test` en tu Mac. No los compartas, edites sus claves ni los subas al repositorio. [.env.example](tienda/.env.example) muestra solo el formato. Si falta el archivo y ya existe el volumen, el comando se detiene para que recuperes el archivo original. Generar otra clave no cambia la que ya guardó PostgreSQL.
 
@@ -205,6 +205,36 @@ Para ver los resultados desde Terminal, ejecutá lo siguiente.
 
 Dijes agrupa nueve variantes, incluidas las medallas y cruces. Las demás categorías tienen tres cada una. Para probar errores en una base temporal independiente, ejecutá `node tests/muestra.mjs` después de construir la imagen de migración de CJ-055. Se esperan dos rechazos de PostgreSQL, uno por material inexistente y otro por intentar repetir la carga sobre un registro modificado. El ensayo correcto termina con «OK» y elimina únicamente su propia base temporal.
 
-Al ejecutar `./entorno test up -d --build --wait app` se montan los archivos de fotos locales en modo de solo lectura. Podés comprobar [la foto de CJD003](http://127.0.0.1:3100/muestra/CJD003.jpg). La pantalla principal todavía muestra Marea. El listado se conectará en CJ-053. Al terminar usá `./entorno test stop`.
+Al ejecutar `./entorno test up -d --build --wait app` se montan los archivos de fotos locales en modo de solo lectura. Podés comprobar [la foto de CJD003](http://127.0.0.1:3100/muestra/CJD003.jpg). Para ver el listado, seguí los pasos de CJ-053. Al terminar usá `./entorno test stop`.
 
 La carga se autoriza solo para los proyectos locales de desarrollo y pruebas. El comando equivalente en desarrollo, una vez migrado ese entorno, es `./cargar-muestra dev`. No se ejecuta automáticamente al arrancar ni al migrar.
+
+## Catálogo conectado · CJ-053
+
+Desde la raíz, con Docker Desktop iniciado, prepará la base de ensayo y la tienda. El primer comando de Compose inicia PostgreSQL. El segundo construye la herramienta con las tres migraciones. El tercero aplica lo pendiente, configura el lector y verifica su conexión. La carga verifica o agrega las 33 piezas ficticias. El último comando construye e inicia la web.
+
+```sh
+cd tienda
+./entorno test up -d --wait db
+./entorno test build migrar
+./migrar test deploy
+./cargar-muestra test
+./entorno test up -d --build --wait app
+```
+
+Abrí [el catálogo](http://127.0.0.1:3100/). Elegí Dijes y Plata. Buscá CJD008 y abrí la ficha. La referencia aparece al pie y en la vista previa de WhatsApp. Cerrá dos veces con Escape para volver al resultado. [Marea](http://127.0.0.1:3100/marea) sigue disponible por separado.
+
+Conservá también `.env.lector.test` y, si usás desarrollo, `.env.lector.dev` fuera de Git. Solo la clave del lector se monta en la aplicación. Si falta, `entorno` genera otra que no coincide con un rol existente. Recuperá el archivo original, repetí `./migrar test deploy` y recreá la web con `./entorno test up -d --force-recreate --wait app`. Ante un error de carga, comprobá que la base esté activa y migrada, y pulsá Reintentar. El estado healthy de app comprueba que responde la web, incluso antes de cargar la muestra.
+
+Para probar desde `tienda/` con Node y Chrome, ejecutá lo siguiente. El SQL oculta una pieza dentro de una transacción que se revierte. La prueba externa compara el catálogo con el portfolio. La compilación usa solo la imagen local y funciona sin red.
+
+```sh
+npm ci
+./entorno test exec -T db psql -X -v ON_ERROR_STOP=1 -U postgres -d colon < tests/lectura.sql
+PROBAR_CATALOGO=1 TIENDA_URL=http://127.0.0.1:3100 npm test
+(cd .. && node equivalencia.cjs)
+docker run --rm --network none colon-test-app npm run build
+./entorno test stop
+```
+
+Para volver a iniciar sin perder datos usá `./entorno test up -d --wait`. Las fotos de muestra son archivos públicos accesibles por URL incluso si se retira una pieza. Reservá esa carpeta para imágenes ficticias públicas.

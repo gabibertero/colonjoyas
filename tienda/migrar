@@ -38,4 +38,22 @@ if [ "$accion" = deploy ]; then
 fi
 test "$(db -c "SELECT nspowner::regrole FROM pg_namespace WHERE nspname='catalogo'")" = cj_migrador
 grep -Eq '^[a-f0-9]{64}$' "$archivo" || { echo "Recuperá $archivo antes de continuar." >&2; exit 1; }
-exec ./entorno "$entorno" run --rm -T --no-deps migrar "$base" "$accion" < "$archivo"
+./entorno "$entorno" run --rm -T --no-deps migrar "$base" "$accion" < "$archivo"
+if [ "$accion" = deploy ] && [ "$base" = colon ]; then
+  lector=".env.lector.$entorno"
+  if [ "$(db -c "SELECT count(*) FROM pg_roles WHERE rolname='cj_lector'")" = 0 ]; then
+    cat "$lector" "$lector" | db -1 \
+      -c 'CREATE ROLE cj_lector LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT' \
+      -c '\password cj_lector'
+  fi
+  test "$(db -c "SELECT rolcanlogin AND NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
+    AND NOT EXISTS (SELECT FROM pg_auth_members WHERE member=r.oid)
+    FROM pg_roles r WHERE rolname='cj_lector'")" = t
+  db -1 -c 'GRANT USAGE ON SCHEMA catalogo TO cj_lector' \
+    -c 'GRANT SELECT ON catalogo."PiezaPublica" TO cj_lector'
+  ./entorno "$entorno" exec -T db psql -X -W -h db -U cj_lector -d colon \
+    -c 'SELECT 1 FROM catalogo."PiezaPublica" LIMIT 0' < "$lector" || {
+    echo "Verificá el acceso del lector y recuperá $lector de la copia original." >&2
+    exit 1
+  }
+fi

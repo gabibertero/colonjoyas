@@ -16,6 +16,7 @@ services:
       start_period: 10s
   app:
     build: .
+    secrets: [lector]
     volumes:
       - ./muestra/fotos:/tienda/public/muestra:ro
     ports:
@@ -43,5 +44,7 @@ networks:
 volumes:
   pgdata:
 secrets:
+  lector:
+    environment: CJ_LECTOR
   db_password:
     environment: CJ_DB_PASSWORD
