@@ -6,7 +6,9 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-020. Corregir la búsqueda por categoría y material en la tienda. Consultar la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-024. CJ-015 está completa. Preparar la transición a la ficha para habilitar CJ-025.
+
+**CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
 ## Cómo leer este documento
 
@@ -135,7 +137,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-020 P0 | 053 | Corregir el fallo reproducido en la versión base. Reconocer nombres de categoría completos, singular y plural. Separar la búsqueda por tipo del texto descriptivo y respetar el material solicitado. | «Cadena de plata» y «cadenas de plata» deben devolver solo la misma Grumet. Excluir el falso positivo «pasacadena». Conservar «cruces», «medallas», «plata y oro», tildes y códigos. | Corregir coincidencias parciales de joyas |
+| [x] CJ-020 P0 | 053 | Corregir el fallo reproducido en la versión base. Reconocer nombres de categoría completos, singular y plural. Separar la búsqueda por tipo del texto descriptivo y respetar el material solicitado. | «Cadena de plata» y «cadenas de plata» deben devolver solo la misma Grumet. Excluir el falso positivo «pasacadena». Conservar «cruces», «medallas», «plata y oro», tildes y códigos. | Corregir coincidencias parciales de joyas |
 | [ ] CJ-021 P1 | 020 | Reel 3, 31–36 s. Desplegar el buscador desde la lupa, enfocar el campo y permitir retomar la consulta. | Abrir con teclado, escribir, cerrar, reabrir y borrar. Preservar filtros. A 320 px el teclado no oculta la salida. Con reduce mostrar campo directamente. | Abrir la búsqueda sin perder contexto |
 | [ ] CJ-022 P1 | 020 | Reel 1, 18–23 s. Sugerir correcciones para errores frecuentes sin cambiar lo escrito a espaldas de la persona. | «Anilos» ofrece «anillos». Aceptar y deshacer. Una consulta sin relación ofrece una salida clara. | Sugerir correcciones reversibles |
 | [ ] CJ-023 P1 | 020 | Diferenciar colección vacía, favoritos vacíos, filtros incompatibles y búsqueda sin coincidencias. Ofrecer limpiar solo lo que bloquea. | Usar Oro con un código de Plata. Quitar el material y recuperar la pieza sin reescribir el código. | Recuperar resultados sin reiniciar todo |
@@ -418,7 +420,7 @@ En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-020. Preparar CJ-024 y CJ-025 como dependencias de CJ-106. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — Preparar CJ-024 y CJ-025 como dependencias de CJ-106. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 

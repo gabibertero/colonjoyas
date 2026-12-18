@@ -4,10 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Pieza } from "../src/catalogo/lectura";
 import { categorias, materiales } from "../src/catalogo/modelo";
-
-
-
-const normalizar = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+import { buscarPiezas } from "../src/catalogo/busqueda";
 
 function Ficha({ pieza }: { pieza: Pieza }) {
   const ficha = useRef<HTMLDialogElement>(null);
@@ -46,12 +43,10 @@ export default function Catalogo({ piezas }: { piezas: Pieza[] }) {
   const [metal, elegir] = useState("");
   const [texto, buscar] = useState("");
   const [limite, mostrar] = useState(8);
-  const palabras = normalizar(texto).split(/\s+/).filter(p => p !== "de");
-  const resultados = piezas.filter(p => {
-    if ((categoria && categoria !== p.categoria) || (metal && metal !== p.material)) return false;
-    const campos = normalizar([p.nombre, p.categoria, p.subtipo, p.material, p.codigo, p.anterior].join(" "));
-    return palabras.every(palabra => campos.includes(palabra));
-  });
+  const coincide = buscarPiezas(texto);
+  const resultados = piezas.filter(p =>
+    (!categoria || categoria === p.categoria) && (!metal || metal === p.material) && coincide(p)
+  );
   return <>
     <div className="filtros" onChange={() => mostrar(8)}>
       <label>Categoría<select value={categoria} onChange={e => filtrar(e.target.value)}>
