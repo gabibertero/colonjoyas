@@ -79,3 +79,15 @@ body:has(dialog[open]) { overflow: hidden }
   .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px }
   .filtros { grid-template-columns: 1fr; gap: 10px; margin-top: 20px }
 }
+
+.menu-catalogo { display: flex; justify-content: flex-end; width: min(90%, 1180px); margin: auto }
+.abrir-guia { width: fit-content; min-height: 44px; padding: 8px 4px; background: transparent; color: var(--bronce); text-decoration: underline }
+.abrir-guia:hover { background: #f1e6d5 }
+.guia-medidas { width: min(92%, 560px); overscroll-behavior: contain }
+.guia-medidas form { margin: 0 0 18px; display: flex; justify-content: flex-end }
+.guia-medidas form button { width: auto; min-height: 44px; padding: 8px 14px }
+.guia-medidas section { border-top: 1px solid var(--linea); margin-top: 20px; padding-top: 12px }
+.guia-medidas h3 { margin: 0 }
+.guia-medidas figure { margin: 10px 0; padding: 8px 12px; background: #f1e6d5; color: var(--bronce) }
+.guia-medidas svg { display: block; width: min(100%, 240px); margin: auto }
+.guia-medidas figcaption { font-size: 14px }

@@ -26,7 +26,7 @@ for (const width of [320, 390, 768, 1440]) {
       if (motion === "reduce") await page.screenshot({ path: info.outputPath("ficha.png"), fullPage: true });
 
       const boton = page.getByRole("button", { name: "Consultar por WhatsApp" });
-      const modal = page.getByRole("dialog");
+      const modal = page.getByRole("dialog", { name: "Vista previa" });
       await expect(boton).toBeEnabled();
       await page.keyboard.press("Tab");
       await expect(page.getByRole("radio", { name: "No sé mi talle" })).toBeFocused();
@@ -36,6 +36,14 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.getByText("$50.000 ARS")).toBeVisible();
       await page.keyboard.press("ArrowRight");
       await expect(page.getByText("Ref. AN-01-18")).toBeVisible();
+      await page.keyboard.press("Tab");
+      const abrirGuia = page.getByRole("button", { name: "Guía de medidas" });
+      await expect(abrirGuia).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("dialog", { name: "Guía de medidas" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(abrirGuia).toBeFocused();
+      await expect(page.getByRole("radio", { name: "18" })).toBeChecked();
       await page.keyboard.press("Tab");
       await expect(boton).toBeFocused();
       await page.keyboard.press("Enter");

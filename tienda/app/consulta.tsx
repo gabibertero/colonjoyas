@@ -1,5 +1,6 @@
 "use client";
 
+import GuiaMedidas from "./guia-medidas";
 import { useEffect, useRef, useState } from "react";
 import type { fichaMarea } from "../src/catalogo/marea";
 
@@ -32,6 +33,7 @@ export default function Consulta({ ficha, children }: { ficha: typeof fichaMarea
         )}
       </div>
     </fieldset>
+    <GuiaMedidas />
     <div className="estado">
       <span>{variante?.aviso ?? "Disponibilidad a confirmar"}</span>
       <span aria-live="polite">Ref. {codigo}</span>

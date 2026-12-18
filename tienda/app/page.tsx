@@ -1,3 +1,4 @@
+import GuiaMedidas from "./guia-medidas";
 import Image from "next/image";
 import { leerPiezas } from "../src/catalogo/lectura";
 import Catalogo from "./catalogo";
@@ -15,6 +16,7 @@ export default async function Inicio() {
       <Image src="/colon.png" alt="Colón Joyas" width={84} height={84} unoptimized />
       <span>Demo privada</span>
     </header>
+    <nav className="menu-catalogo" aria-label="Menú del catálogo"><GuiaMedidas /></nav>
     <main className="catalogo">
       <p className="serie">Colón Joyas · Córdoba</p>
       <h1>Catálogo de joyas</h1>

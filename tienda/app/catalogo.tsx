@@ -1,5 +1,6 @@
 "use client";
 
+import GuiaMedidas from "./guia-medidas";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Pieza } from "../src/catalogo/lectura";
@@ -42,6 +43,7 @@ function Ficha({ pieza, variantes }: { pieza: Pieza; variantes: Pieza[] }) {
           </select>
         </label>
       ) : medida && <p>Talle {medida}</p>}
+      <GuiaMedidas />
       <p className="estado">{aviso} · Consultar precio</p>
       <button aria-haspopup="dialog" onClick={() => consulta.current?.showModal()}>Consultar por WhatsApp</button>
       <p className="aviso">Vista previa sin envío ni reserva.</p>
