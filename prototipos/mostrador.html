@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostrador de ensayo · Colón Joyas</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --tinta: #2c211b; --bronce: #795233; --linea: #d9cbbc; --papel: #fcf9f3 }
+  body { margin: 0; color: var(--tinta); background: var(--papel); font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere }
+  header, main { width: min(calc(100% - 2rem), 64rem); margin-inline: auto }
+  header { padding-block: 1rem; border-bottom: 1px solid var(--linea) }
+  .marca { color: var(--bronce); font: 700 1.2rem Georgia, serif }
+  main { padding-block: clamp(1.5rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
+  @media (min-width: 52rem) { main { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start } }
+  h1, h2 { margin: 0; font: 500 2rem/1.12 Georgia, serif }
+  h1 { font-size: clamp(2rem, 5vw, 4rem) }
+  p { max-width: 60ch }
+  .sello { color: var(--bronce); font-size: .875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase }
+  section, aside, dialog { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--linea); background: white; min-width: 0 }
+  section, form { margin-top: 1.25rem }
+  label { font-weight: 600 }
+  .campo { display: grid; gap: .4rem }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .75rem }
+  input, select, button { min-height: 44px; max-width: 100%; font: inherit; color: inherit }
+  input:not([type=radio]), select { width: 100%; padding: .45rem .65rem; background: white; border: 1px solid #958273 }
+  button { cursor: pointer; padding: .55rem .9rem; background: var(--tinta); border: 1px solid var(--tinta); color: white }
+  button.secundario { color: var(--tinta); background: white }
+  :focus-visible { outline: 3px solid #185470; outline-offset: 3px }
+  [role=status] { min-height: 1.5em; font-weight: 600 }
+  figure { margin: 1rem 0; width: min(100%, 15rem) }
+  .marco { overflow: hidden; background: var(--papel); aspect-ratio: 1 }
+  img { display: block; width: 100%; height: 100%; object-fit: cover }
+  img.detalle { transform: scale(1.45) }
+  figcaption { margin-top: .4rem; color: var(--bronce) }
+  dialog { color: inherit; width: min(calc(100% - 2rem), 29rem); max-height: 90dvh; overflow: auto }
+  dialog::backdrop { background: #2c211b99 }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+  fieldset label { display: flex; gap: .6rem; align-items: center; min-height: 44px }
+  dd { margin-inline-start: 1rem }
+  fieldset input { min-height: auto }
+</style>
+<header><span class="marca">Colón Joyas</span></header>
+<main>
+  <div>
+    <p class="sello">Prototipo local · Datos ficticios</p>
+    <h1>Mostrador de ensayo</h1>
+    <p>Buscá una variante por código y ensayá el cambio de su foto. Nada se publica; al recargar se descartan los cambios.</p>
+    <section aria-labelledby="titulo-busqueda">
+      <h2 id="titulo-busqueda">Buscar una joya</h2>
+      <form id="buscar">
+        <div class="campo">
+          <label for="codigo">Código de variante</label>
+          <input id="codigo" required autocomplete="off" spellcheck="false" placeholder="Ej.: AN-01-16">
+        </div>
+        <div class="acciones"><button>Buscar</button></div>
+      </form>
+      <p id="estado" role="status"></p>
+      <article id="resultado" hidden>
+        <h2 id="pieza"></h2>
+        <figure>
+          <div class="marco"><img id="foto" alt=""></div>
+          <figcaption id="leyenda"></figcaption>
+        </figure>
+        <button type="button" id="editar">Cambiar foto</button>
+      </article>
+    </section>
+  </div>
+  <aside aria-labelledby="titulo-roles">
+    <h2 id="titulo-roles">Roles del local</h2>
+    <p>El selector solo cambia la vista del prototipo. No inicia sesión ni concede permisos.</p>
+    <div class="campo">
+      <label for="rol">Rol de ensayo</label>
+      <select id="rol">
+        <option value="admin">Administración</option>
+        <option value="vendedor">Vendedor</option>
+      </select>
+    </div>
+    <dl>
+      <dt><strong>Administración</strong></dt>
+      <dd>Gestiona fichas, fotos y publicación. En este ensayo solo cambia la foto de la variante seleccionada.</dd>
+      <dt><strong>Vendedor</strong></dt>
+      <dd>Consulta fichas, coteja existencias y gestiona el avance de pedidos según CJ-049. No modifica catálogo ni fotos.</dd>
+    </dl>
+    <p>Los clientes no tienen acceso al mostrador. Los permisos reales se implementan por separado.</p>
+  </aside>
+</main>
+<dialog id="cambio" aria-labelledby="titulo-cambio">
+  <h2 id="titulo-cambio">Cambiar foto</h2>
+  <p id="variante"></p>
+  <p>Elegí otra presentación de la misma imagen de muestra. No se suben archivos.</p>
+  <form id="guardar">
+    <fieldset>
+      <legend>Foto de ensayo</legend>
+      <label><input type="radio" name="toma" value="general"> Toma general</label>
+      <label><input type="radio" name="toma" value="detalle"> Recorte de detalle</label>
+    </fieldset>
+    <div class="acciones">
+      <button>Guardar en el ensayo</button>
+      <button type="button" class="secundario" id="cancelar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  const byId = id => document.getElementById(id);
+  const piezas = new Map([
+    ['AN-01-16', { talle: '16', toma: 'general' }],
+    ['AN-01-18', { talle: '18', toma: 'general' }],
+  ]);
+  const codigo = byId('codigo');
+  const estado = byId('estado');
+  const rol = byId('rol');
+  const editar = byId('editar');
+  const cambio = byId('cambio');
+  const guardar = byId('guardar');
+  let seleccionado;
+
+  function mostrar() {
+    const pieza = piezas.get(seleccionado);
+    byId('resultado').hidden = !pieza;
+    if (!pieza) return;
+    const detalle = pieza.toma === 'detalle';
+    const toma = detalle ? 'recorte de detalle' : 'toma general';
+    byId('pieza').textContent = 'Anillo de plata · Talle ' + pieza.talle;
+    const foto = byId('foto');
+    if (!foto.hasAttribute('src')) foto.src = '../tienda/muestra/fotos/CJAN001.jpg';
+    foto.classList.toggle('detalle', detalle);
+    foto.alt = 'Anillo de plata, ' + toma + ' de muestra';
+    byId('leyenda').textContent = 'Foto de ensayo · ' + toma;
+    editar.hidden = rol.value !== 'admin';
+  }
+
+  byId('buscar').addEventListener('submit', event => {
+    event.preventDefault();
+    seleccionado = codigo.value.trim().toUpperCase();
+    mostrar();
+    estado.textContent = piezas.has(seleccionado)
+      ? 'Encontramos ' + seleccionado + '.'
+      : 'No encontramos ese código. Probá AN-01-16 o AN-01-18.';
+  });
+
+  rol.addEventListener('change', () => {
+    mostrar();
+    estado.textContent = rol.value === 'admin'
+      ? 'Vista de Administración.'
+      : 'Vista de Vendedor. La edición de fotos corresponde a Administración.';
+  });
+
+  editar.addEventListener('click', () => {
+    const pieza = piezas.get(seleccionado);
+    if (!pieza || rol.value !== 'admin') return;
+    byId('variante').textContent = seleccionado + ' · Talle ' + pieza.talle;
+    guardar.elements.toma.value = pieza.toma;
+    cambio.showModal();
+  });
+
+  byId('cancelar').addEventListener('click', () => cambio.close());
+  guardar.addEventListener('submit', event => {
+    event.preventDefault();
+    const pieza = piezas.get(seleccionado);
+    if (!pieza || rol.value !== 'admin') return;
+    pieza.toma = guardar.elements.toma.value;
+    mostrar();
+    cambio.close();
+    estado.textContent = 'Foto de ' + seleccionado + ' actualizada solo en este ensayo.';
+  });
+</script>
+</html>

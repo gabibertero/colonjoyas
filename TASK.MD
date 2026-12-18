@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-057, prototipo privado del mostrador. CJ-070 sigue bloqueada por CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
+**Próxima tarea** — CJ-066, documentar el manejo de datos y secretos (depende de CJ-050, completada). CJ-070 sigue bloqueada por CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -228,7 +228,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-057 P0 | 049 | Diseñar un prototipo privado con las tareas del mostrador. Definir qué acciones corresponden a cada rol. | Pedir a quien atiende que encuentre un código y cambie una foto en el prototipo ficticio. | Definir los recorridos de administración |
+| [x] CJ-057 P0 | 049 | Diseñar un prototipo privado con las tareas del mostrador. Definir qué acciones corresponden a cada rol. | Pedir a quien atiende que encuentre un código y cambie una foto en el prototipo ficticio. | Definir los recorridos de administración |
 | [ ] CJ-058 P0 | 056, 057, 064, 097 | Implementar listado privado y edición de borrador con validación por campo y en servidor. | Probar datos inválidos, permiso insuficiente y dos ediciones simultáneas. Mantener cambios recuperables. | Editar fichas privadas con validación |
 | [ ] CJ-059 P0 | 058, 065 | Incorporar carga de fotos, orden, portada y texto alternativo. Mostrar avance real y permitir reintento. | Probar archivo inválido, pérdida de red y reemplazo cancelado. Conservar la imagen anterior ante fallo. | Administrar imágenes de producto |
 | [ ] CJ-060 P0 | 058 | Añadir vista previa, publicación y archivo reversible. Registrar quién cambió qué y cuándo sin datos innecesarios. | Un borrador no aparece públicamente. Al archivar, retirar de resultados y ofrecer alternativas en enlaces viejos. | Controlar publicación y archivo de piezas |
@@ -387,6 +387,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 ## Bitácora y traspaso
 
 **18 de diciembre de 2026 · CJ-063 · Crítica** — PostgreSQL 17 desechable en Docker Desktop, macOS arm64, sin red ni puertos. Pasaron `sh tienda/tests/inventario.sh`, validación Prisma y diff. La segunda sesión esperó el bloqueo y recibió 23514; tras reiniciar, quedaron 1 existente, 1 retenida, 0 disponibles y dos movimientos. La liberación devolvió una unidad; el fallo del historial revirtió el saldo. Migración aplicada por SQL sobre un catálogo ficticio, con regresión de publicación y lector sin acceso al saldo. Verificación independiente aprobada. Sin despliegue con `./migrar`, restauración desde copia ni cambios en Compose, portfolio, carrito o stock real.
+
+**18 de diciembre de 2026 · CJ-057 · Estándar** — [Prototipo local](prototipos/mostrador.html), separado de la app y el portfolio. Chrome 159 en macOS arm64: 8/8 combinaciones de ancho y movimiento sin red; búsqueda sin resultado y recuperación, cancelación con Escape, foco, cambio de foto, aislamiento por variante y reinicio al recargar. Zoom CSS al 200 % sin desborde. Administración ensaya editar la foto; Vendedor solo consulta el catálogo. El selector no implementa permisos reales. En la validación de mostrador, el usuario confirmó que se pudo localizar AN-01-16 y cambiar la foto a «Recorte de detalle». No informó detalles sobre dudas o sobre el reconocimiento del aviso de confirmación. No se tocó la tienda, la base ni el portfolio.
 
 **18 de diciembre de 2026 · CJ-069 · Crítica** — Carrito de ensayo en Marea. Solo persiste código y cantidad; la cotización en centavos de ARS se recalcula en servidor con datos ficticios. Chrome en macOS arm64: Playwright 11/11 en carrito y ficha; prueba focalizada final 2/2, con foco al quitar una línea. Verificación independiente aprobada: sesiones separadas, dos talles, cambio de precio, agotado y reintento sin descontar unidades. TypeScript y compilación de Next.js aprobados. Sin prueba en teléfono físico, Docker ni PostgreSQL; sin pedidos, reservas, pagos ni cambios de portfolio. CJ-070 sigue bloqueada por CJ-063 y CJ-067.
 

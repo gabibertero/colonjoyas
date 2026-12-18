@@ -53,6 +53,14 @@ Con la ficha ya iniciada en el puerto 3151, desde `tienda/`:
 TIENDA_URL=http://127.0.0.1:3151 npm test -- tests/carrito.spec.ts tests/ficha.spec.ts
 ```
 
+## Mostrador de ensayo · CJ-057
+
+Abrí [prototipos/mostrador.html](prototipos/mostrador.html) desde el explorador de archivos. No hace falta arrancar Docker ni la tienda. El selector simula roles; la foto de ensayo solo cambia en memoria y se restablece al recargar.
+
+Para validar con quien atiende, dejá el rol **Administración** y pedile sin mostrarle los pasos: «Encontrá el código AN-01-16 y cambiá la foto a Recorte de detalle». Observá si localiza el talle 16, guarda el cambio y reconoce la confirmación. Anotá el resultado y dónde tuvo dudas, sin registrar datos personales.
+
+Para repetir las pruebas automáticas desde la raíz, con Node, las dependencias de desarrollo de `tienda/` ya instaladas y Chrome disponible: `node prototipos/mostrador.test.cjs`. Si Chrome está en otra ruta, indicá el ejecutable con `CHROME_PATH`.
+
 ## Abrir la demo de portfolio
 
 Descargá [Colon-Joyas.html](./Colon-Joyas.html) y abrilo en un navegador. Incluye las imágenes y funciona sin conexión. También podés clonar el repositorio y abrir [index.html](./index.html) desde la carpeta del proyecto.
