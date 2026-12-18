@@ -98,6 +98,20 @@ TIENDA_URL=http://127.0.0.1:3044 CJ064_TEST_ACCOUNTS="$DIR/cuentas.json" \
 
 Para parar, presioná Ctrl+C donde corre Next y ejecutá `docker --context desktop-linux stop colon-cj064-idp`. El contenedor se descarta; la imagen queda disponible. Retirá el directorio temporal de ese ensayo y sus códigos de recuperación cuando ya no los necesites. No conectes este entorno a información real.
 
+### Protección de fotos de ensayo · CJ-065
+
+En el mismo entorno local de CJ-064, activá `CJ065_LOCAL=1` al arrancar la aplicación y al ejecutar sus pruebas. No hay formulario de carga: ese trabajo queda para CJ-059. El ensayo admite una sola foto nueva del borrador y la conserva en memoria; al reiniciar Next, se descarta. No usa PostgreSQL ni la carpeta pública, y no modifica el catálogo comercial.
+
+- Administración puede enviar un JPEG o PNG a `POST /acceso-ensayo/foto` con el archivo como cuerpo y su tipo de imagen en `Content-Type`. Un cliente manual también debe enviar `Origin: http://127.0.0.1:3044` y usar su sesión de ensayo. El servidor comprueba los bytes, limita la entrada a 5 MiB y 4096 px por lado, y descarta imágenes que no puede decodificar.
+- El original se puede descargar solo como Administración en `GET /acceso-ensayo/foto/original`. `GET /acceso-ensayo/foto` solo muestra la copia WebP sin metadatos de origen después de publicar la pieza ficticia dentro del ensayo. Reemplazo, orden y persistencia quedan fuera de esta tarea.
+
+Sobre una tienda y un realm de ensayo recién iniciados, repetí las pruebas de CJ-064 con la bandera adicional y sumá las pruebas del procesamiento:
+
+```sh
+TIENDA_URL=http://127.0.0.1:3044 CJ065_LOCAL=1 CJ064_TEST_ACCOUNTS="$DIR/cuentas.json" \
+  npm test -- tests/acceso-ensayo.spec.ts tests/fotos-ensayo.spec.ts --output "$DIR/resultados"
+```
+
 ## Abrir la demo de portfolio
 
 Descargá [Colon-Joyas.html](./Colon-Joyas.html) y abrilo en un navegador. Incluye las imágenes y funciona sin conexión. También podés clonar el repositorio y abrir [index.html](./index.html) desde la carpeta del proyecto.

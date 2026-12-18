@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as oidc from "openid-client";
+import { PhotoError, processTrialPhoto, type TrialPhoto } from "../../../src/fotos/ensayo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +29,9 @@ type Session = Expiring & { subject: string; accessToken: string; idToken: strin
 const logins = new Map<string, Transaction>();
 const sessions = new Map<string, Session>();
 const piece = { nombre: "Anillo ficticio", publicado: false };
+// One fictitious image only. Neither buffer enters the filesystem or catalog database.
+let photo: TrialPhoto | undefined;
+let processingPhoto = false;
 
 const headers = {
   "Cache-Control": "no-store",
@@ -38,6 +42,15 @@ const headers = {
 
 function reply(status: number, message: string) {
   return NextResponse.json({ error: message }, { status, headers });
+}
+function photoResponse(bytes: Buffer, contentType: string, filename?: string) {
+  return new NextResponse(new Uint8Array(bytes), { headers: {
+    ...headers, "Content-Type": contentType,
+    ...(filename === undefined ? {} : { "Content-Disposition": `attachment; filename="${filename}"` }),
+  } });
+}
+function photosEnabled() {
+  return process.env.CJ065_LOCAL === "1";
 }
 function redirect(target: string | URL) {
   return NextResponse.redirect(target, { status: 303, headers });
@@ -185,6 +198,17 @@ export async function GET(request: NextRequest, { params }: Context) {
         const access = await authorize(request, "leer");
         return access.status === 200 ? NextResponse.json(piece, { headers }) : reply(access.status, "Acceso denegado");
       }
+      case "foto":
+        if (!photosEnabled() || !piece.publicado || !photo) return reply(404, "No disponible");
+        return photoResponse(photo.derivative, "image/webp");
+      case "foto/original": {
+        if (!photosEnabled()) return reply(404, "No disponible");
+        const access = await authorize(request, "editar");
+        if (access.status !== 200) return reply(access.status, "Acceso denegado");
+        if (!photo) return reply(404, "No disponible");
+        return photoResponse(photo.original, photo.originalType,
+          photo.originalType === "image/jpeg" ? "original.jpg" : "original.png");
+      }
       default: return reply(404, "No disponible");
     }
   } catch {
@@ -211,6 +235,30 @@ async function nameFrom(request: NextRequest) {
   return values.length === 1 && name && /^[\p{L}\p{N} .,'()–-]{1,80}$/u.test(name) ? name : undefined;
 }
 
+async function uploadTrialPhoto(request: NextRequest) {
+  if (!photosEnabled()) return reply(404, "No disponible");
+  const access = await authorize(request, "editar");
+  if (access.status !== 200) return reply(access.status, "Acceso denegado");
+  if (piece.publicado || photo) return reply(409, "Solo se admite una foto nueva en un borrador");
+  if (processingPhoto) return reply(409, "Ya se está procesando una foto");
+  processingPhoto = true;
+  try {
+    const candidate = await processTrialPhoto(request);
+    // Authorization and publication state may have changed during decoding.
+    const confirmed = await authorize(request, "editar");
+    if (confirmed.status !== 200) return reply(confirmed.status, "Acceso denegado");
+    if (request.signal.aborted) return reply(408, "Se interrumpió la carga");
+    if (piece.publicado) return reply(409, "Solo se admite una foto nueva en un borrador");
+    photo = candidate;
+    return NextResponse.json({ foto: "recibida" }, { status: 201, headers });
+  } catch (error) {
+    if (error instanceof PhotoError) return reply(error.status, error.message);
+    throw error;
+  } finally {
+    processingPhoto = false;
+  }
+}
+
 export async function POST(request: NextRequest, { params }: Context) {
   if (!enabled(request)) return reply(404, "No disponible");
   if (request.headers.get("origin") !== origin) return reply(403, "Origen no autorizado");
@@ -225,8 +273,9 @@ export async function POST(request: NextRequest, { params }: Context) {
     })).catch(() => undefined);
     return cookie(cookie(redirect(url || origin + base), loginCookie, "", 0), sessionCookie, "", 0);
   }
-  if (action !== "editar" && action !== "publicar") return reply(404, "No disponible");
+  if (action !== "editar" && action !== "publicar" && action !== "foto") return reply(404, "No disponible");
   try {
+    if (action === "foto") return await uploadTrialPhoto(request);
     // Read and validate the form first so no asynchronous work follows authorization before the write.
     const name = action === "editar" ? await nameFrom(request).catch(() => undefined) : undefined;
     const access = await authorize(request, action);
