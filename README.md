@@ -150,7 +150,7 @@ Más información en la documentación de Docker sobre [Containers](https://docs
 
 ## Crear las tablas de prueba · CJ-055
 
-Las migraciones preparan la estructura y cargan solo nueve categorías, los dos subtipos de Dijes y tres materiales. No se crean existencias digitales. La ficha Marea continúa usando su ejemplo local.
+Las migraciones preparan la estructura y cargan solo nueve categorías, los dos subtipos de Dijes y tres materiales. No se cargan existencias automáticamente. La ficha Marea continúa usando su ejemplo local.
 
 Desde `tienda/`, con Docker Desktop en el contexto local `desktop-linux`, ejecutá estos comandos de a uno. El primero inicia solo la base de pruebas. El segundo construye una herramienta temporal independiente de la web. Repetí la construcción cada vez que cambien los archivos de migración.
 
@@ -194,6 +194,16 @@ El ensayo usa tres bases nuevas con prefijo aleatorio `cj055_`. Compara una base
 
 4. Compará categorías, referencias, imágenes y datos previos con la copia esperada. Una copia anterior a CJ-055 todavía no tiene esquema de catálogo. En ese caso ensayá `./migrar test deploy "$destino"` en la copia antes de consultar el estado, usando el nombre impreso en el paso anterior. Si falla la comparación, mantené la original intacta. La restauración no cambia automáticamente la base activa.
 5. Las migraciones iniciales no tienen reversión destructiva automática. Si el problema ya se aplicó, prepará una nueva migración correctiva y probala en la copia. Si quedó una migración interrumpida, verificá los objetos y el historial antes de resolverla. Nunca marques como completada una operación que no se verificó.
+
+## Inventario por variante · CJ-063
+
+La migración agrega un saldo de ensayo por código de variante y su historial de movimientos. **Sin fila significa que la variante todavía no fue cargada; no significa que esté agotada.** Las unidades disponibles son las existencias menos las unidades retenidas. No se altera la disponibilidad manual del catálogo, ni se conecta el carrito o el lector público al inventario.
+
+En una base **desechable** con variantes ficticias, la función SQL interna `catalogo.mover_inventario_ensayo(codigo, tipo, cantidad)` admite `entrada`, `salida`, `retencion` y `liberacion`, siempre con cantidades enteras positivas. Registra el movimiento en la misma transacción que el saldo. No se usa desde la web ni se otorgan permisos al lector. Una retención es solo una operación de prueba: no genera pedido, no aparta una pieza física y no tiene vencimiento. No editar saldos directamente. Si se corta la conexión cuando no se sabe si se confirmó un movimiento, consultar el saldo y el historial antes de repetirlo; esta función no deduplica reintentos.
+
+Antes de considerar el uso comercial, el mostrador debe comparar por código y talle: el conteo físico y los apartados anotados en papel frente a existencias y retenidas en el registro de prueba. Separar variantes sin alta de las registradas en cero. Si hay una diferencia, volver a contar y revisar entradas, salidas y apartados desde el último corte; documentar y aprobar cualquier ajuste antes de anotarlo. El papel sigue siendo la fuente de verdad: no importar stock real ni copiar datos de clientes al ensayo.
+
+Para repetir la prueba, desde `tienda/` ejecutá `sh tests/inventario.sh`. Usa la imagen local `postgres:17-alpine`; no descarga imágenes ni modifica Compose. Crea un contenedor sin red ni puertos, aplica la migración sobre un catálogo ficticio y comprueba que las dos transacciones compiten por la última unidad. Verifica el saldo y el historial tras reiniciar ese contenedor y lo elimina junto con su volumen temporal al salir.
 
 ## Importar las joyas de ensayo · CJ-056
 

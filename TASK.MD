@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-063, existencias de ensayo por variante; requiere aprobación previa. CJ-069 ya permite revisar el carrito en Marea. CJ-070 sigue bloqueada por CJ-063 y CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
+**Próxima tarea** — CJ-057, prototipo privado del mostrador. CJ-070 sigue bloqueada por CJ-067. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -239,7 +239,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 |---|---|---|---|---|
 | [x] CJ-061 P0 | 049, 054 | Definir moneda, vigencia, redondeo y «Consultar precio» para el ensayo. Pendiente la validación comercial del local. | Probar precio desconocido, cambio de valor y moneda. Distinguir cero de dato faltante. | Definir reglas de precios |
 | [ ] CJ-062 P0 | 058, 061 | Permitir cambios de precio por variante con previa revisión e historial. Usar representación monetaria exacta. | Confirmar que un cambio afecta solo al código elegido y puede corregirse. Revisar formato argentino. | Administrar importes por variante |
-| [ ] CJ-063 P0 | 055, 056 | Implementar en servidor el registro de existencias de prueba por variante, movimientos, unidades reservadas y disponibles. Documentar cómo conciliar con el papel antes del uso comercial. | Simular dos operaciones sobre la última unidad. Verificar que la disponibilidad nunca sea negativa y que el inventario de prueba quede aislado. | Controlar stock por variante |
+| [x] CJ-063 P0 | 055, 056 | Implementar en servidor el registro de existencias de prueba por variante, movimientos, unidades reservadas y disponibles. Documentar cómo conciliar con el papel antes del uso comercial. | Simular dos operaciones sobre la última unidad. Verificar que la disponibilidad nunca sea negativa y que el inventario de prueba quede aislado. | Controlar stock por variante |
 
 ### 17 · Acceso, seguridad y datos
 
@@ -385,6 +385,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 | [ ] CJ-113 P1 | 112, 105 | Diseñar beneficios y campañas de correo con suscripción voluntaria independiente de la cuenta. | Simular alta, baja y exclusión de contactos sin consentimiento, sin enviar correos. | Preparar campañas y beneficios |
 
 ## Bitácora y traspaso
+
+**18 de diciembre de 2026 · CJ-063 · Crítica** — PostgreSQL 17 desechable en Docker Desktop, macOS arm64, sin red ni puertos. Pasaron `sh tienda/tests/inventario.sh`, validación Prisma y diff. La segunda sesión esperó el bloqueo y recibió 23514; tras reiniciar, quedaron 1 existente, 1 retenida, 0 disponibles y dos movimientos. La liberación devolvió una unidad; el fallo del historial revirtió el saldo. Migración aplicada por SQL sobre un catálogo ficticio, con regresión de publicación y lector sin acceso al saldo. Verificación independiente aprobada. Sin despliegue con `./migrar`, restauración desde copia ni cambios en Compose, portfolio, carrito o stock real.
 
 **18 de diciembre de 2026 · CJ-069 · Crítica** — Carrito de ensayo en Marea. Solo persiste código y cantidad; la cotización en centavos de ARS se recalcula en servidor con datos ficticios. Chrome en macOS arm64: Playwright 11/11 en carrito y ficha; prueba focalizada final 2/2, con foco al quitar una línea. Verificación independiente aprobada: sesiones separadas, dos talles, cambio de precio, agotado y reintento sin descontar unidades. TypeScript y compilación de Next.js aprobados. Sin prueba en teléfono físico, Docker ni PostgreSQL; sin pedidos, reservas, pagos ni cambios de portfolio. CJ-070 sigue bloqueada por CJ-063 y CJ-067.
 

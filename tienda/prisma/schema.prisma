@@ -87,6 +87,7 @@ model Variante {
   precioCentavos BigInt?
   disponibilidad Disponibilidad @default(desconocida)
   imagenes       Imagen[]
+  inventarioEnsayo InventarioEnsayo?
 
   @@unique([codigo, clase])
   // NULLS NOT DISTINCT en la migración incluye las variantes sin talle.
@@ -105,4 +106,30 @@ model Imagen {
 
   @@unique([producto, orden])
   @@unique([variante, orden])
+}
+
+enum TipoMovimientoInventarioEnsayo {
+  entrada
+  salida
+  retencion
+  liberacion
+}
+
+model InventarioEnsayo {
+  variante   String @id
+  opcion     Variante @relation(fields: [variante], references: [codigo], onDelete: Restrict, onUpdate: Restrict)
+  existencia Int @default(0)
+  reservadas Int @default(0)
+  movimientos MovimientoInventarioEnsayo[]
+}
+
+model MovimientoInventarioEnsayo {
+  id           BigInt @id @default(autoincrement())
+  variante     String
+  inventario   InventarioEnsayo @relation(fields: [variante], references: [variante], onDelete: Restrict, onUpdate: Restrict)
+  tipo         TipoMovimientoInventarioEnsayo
+  cantidad     Int
+  registradoEn DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([variante, id])
 }
