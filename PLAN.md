@@ -71,6 +71,24 @@ Ejemplo de consulta editable para una alianza · «Me interesa este modelo. Med�
 
 **Pendiente del local** · Validar moneda, vigencia de presupuestos, criterio de redondeo y cuándo publicar importes o pedir consulta para la operación comercial.
 
+## CJ-068 · Carrito de ensayo
+
+- **Selección persistente del invitado.** Guardar en el dispositivo solo el código estable de cada variante y su cantidad entera positiva. Dos talles del mismo modelo son dos líneas; agregar el mismo código suma unidades a esa línea. Permitir corregir cantidades o quitar líneas. Al recargar en el mismo navegador, recuperar la selección y revalidarla en el servidor antes de habilitar la confirmación. No guardar medidas, datos personales ni precios como fuente de verdad. La sincronización entre dispositivos queda fuera de esta tarea.
+- **Precio vigente.** Aplicar CJ-061 por variante. El servidor calcula el subtotal en centavos de ARS; el total mostrado en el carrito es estimado. Si cambia un importe, señalar la línea, mostrar el subtotal actualizado, conservar las cantidades y pedir una nueva aceptación explícita. Si falta precio, la moneda es inválida o la revalidación no responde, no continuar con la confirmación; conservar las líneas y permitir corregir o reintentar según el caso.
+- **Talle agotado.** Si el servidor informa que no alcanza la disponibilidad de ensayo, mantener la línea y su cantidad visibles, marcar el problema y bloquear la confirmación de esa selección. No reducir unidades, cambiar de talle ni quitar la línea automáticamente. El comprador puede quitarla, reducir la cantidad si quedan unidades o elegir otra variante y revisar el nuevo total.
+- **Consulta y confirmación son distintas.** La vista previa editable de WhatsApp puede usarse para consultar precio o disponibilidad, sin enviar ni reservar en el ensayo. El carrito no crea un pedido ni aparta stock. Solo el local, tras cotejar el stock manual, puede confirmar; en ese momento el servidor revalida precio y disponibilidad y se aplican las reglas de reserva por 24 horas de CJ-049. Las alianzas por encargo siguen el recorrido de presupuesto.
+
+### Casos de escritorio de CJ-068
+
+Cada caso comienza con una unidad AN-01-16 y dos AN-01-18 en el carrito, a ARS 50.000,00 por unidad, salvo el cambio indicado.
+
+| Paso | Resultado esperado |
+|---|---|
+| Agregar AN-01-16 una vez y AN-01-18 dos veces; recargar con ambos talles disponibles. | Dos líneas con cantidades 1 y 2; subtotal revalidado de ARS 150.000,00, sin pedido ni reserva. |
+| El precio de AN-01-18 pasa a ARS 50.000,25 antes de confirmar. | Mismas líneas y cantidades; subtotal de ARS 150.000,50. El acuerdo anterior no permite continuar: se debe revisar y aceptar el nuevo importe. |
+| AN-01-16 se agota antes de confirmar. | Sigue a la vista con cantidad 1 y aviso de agotado. No se confirma ni se sustituye por AN-01-18. Al quitar la línea agotada y revalidar quedan dos AN-01-18, subtotal ARS 100.000,00. |
+| Falla la revalidación y después se recupera la conexión. | La selección permanece y la confirmación queda bloqueada mientras no hay respuesta válida. Reintentar consulta nuevamente precio y disponibilidad, sin reservar. |
+
 ## Guion para la familia
 
 Prepará tres sesiones separadas, dos para compradores y una para administración. Usá una cuenta de prueba y una pieza fácil de reconocer. No incluyas contraseñas ni datos personales en las capturas. Dejá que cada persona encuentre las acciones sin indicarle qué botón tocar.
