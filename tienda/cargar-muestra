@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1-}" in dev|test) proyecto=$1 ;; *) echo 'Uso: ./cargar-muestra dev|test' >&2; exit 2 ;; esac
+test "$#" = 1
+exec node --input-type=module -e 'import { cargar } from "./muestra/importar.mjs"; cargar(process.argv[1], "colon")' "$proyecto"

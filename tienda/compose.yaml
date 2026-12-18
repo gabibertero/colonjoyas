@@ -16,6 +16,8 @@ services:
       start_period: 10s
   app:
     build: .
+    volumes:
+      - ./muestra/fotos:/tienda/public/muestra:ro
     ports:
       - "127.0.0.1:${APP_PORT:?Usar ./entorno}:3000"
     networks: [default, datos]

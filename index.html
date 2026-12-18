@@ -9,7 +9,9 @@ small{letter-spacing:.21em;text-transform:uppercase;font-size:11px}h1,h2,h3{font
 #categories button,.piece{padding:0;font:clamp(17px,1.6vw,25px)/1.2 Georgia,serif}
 .art{display:block;aspect-ratio:1;background-size:306% 306%;background-position:var(--x) var(--y);background-color:#eadac7;margin-bottom:12px}
 .oro{background-image:url(generated_images/oro.jpg)}.plata{background-image:url(generated_images/plata.jpg)}.mixto{background-image:url(generated_images/mixto.jpg)}.simbolos{background-image:url(generated_images/simbolos.jpg);background-size:306% 204%}
-#categories .art{aspect-ratio:1}.piece{text-align:left}.piece span:last-child{display:block;font:14px Arial;color:#70543c;margin-top:7px}
+#categories .art{aspect-ratio:1}.piece{text-align:left}.piece > span:last-child{display:block;font:14px Arial;color:#70543c;margin-top:7px}
+.piece .ver{white-space:nowrap}
+.referencia{display:block;margin:14px 0 0;color:#70543c;font:13px Arial;letter-spacing:.03em;text-transform:none}
 #catalog{margin-top:48px;border-top:1px solid #cdbba5;padding-top:38px}#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
 #catalog #filters{max-width:940px;display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:12px;text-align:left;align-items:end;margin:24px auto 12px;font-size:14px}
 #filters :is(select,input,button),.choices button{height:48px;min-width:0}.choices{grid-template-columns:1fr 1fr;gap:0;margin:6px 0 16px}.choices button{text-align:left;padding:4px;font-size:15px}
@@ -30,7 +32,7 @@ small{letter-spacing:.21em;text-transform:uppercase;font-size:11px}h1,h2,h3{font
 <div id="filters">
 <label>Tipo de joya<select id="type"></select></label>
 <label>Material<select id="metal"></select></label>
-<label>Buscar<input type="search" id="query" placeholder="Ej. plata o CJD003"></label>
+<label>Buscar<input type="search" id="query" placeholder="Ej. anillo de plata"></label>
 <button onclick="resetGrid()">Ver todas</button></div>
 <p id="status" role="status"></p><div id="grid"></div>
 <button id="more" class="pill">Ver más piezas ↓</button>
@@ -66,7 +68,7 @@ function render(){
   $('title').textContent=favorites?'Tus favoritos':type.value||(terms.length||metal.value?'Colección':'Piezas destacadas');
   $('heart').setAttribute('aria-pressed',favorites);
   [...$('categories').children].forEach((b,i)=>b.setAttribute('aria-pressed',type.value===types[i]));
-  $('grid').innerHTML=results.slice(0,limit).map(p=>`<button class="piece" id="${p.code}" onclick="piece(this.id)">${art(p)}${p.name}<span>${p.material} · ${p.code}<br>Ver pieza →</span></button>`).join('');
+  $('grid').innerHTML=results.slice(0,limit).map(p=>`<button class="piece" id="${p.code}" onclick="piece(this.id)">${art(p)}${p.name}<span>${p.material} · <span class="ver">Ver pieza →</span></span></button>`).join('');
   $('more').hidden=results.length<=limit;
   $('status').textContent=results.length?`Mostrando ${Math.min(limit,results.length)} de ${results.length} ${results.length===1?'pieza':'piezas'}`:
     favorites&&!fav.size?'Todavía no guardaste joyas. Elegí Ver todas y abrí una pieza para guardarla.':'Sin coincidencias. Probá otro filtro o elegí Ver todas.';
@@ -104,8 +106,9 @@ function openMenu(){
 function piece(code){
   const p=byCode.get(code);
   panel.setAttribute('aria-label',p.name+' · '+p.material);
-  detail.innerHTML=`${art(p)}<small>${p.material} · ${p.code}</small><h3>${p.name}</h3><p>${p.desc}</p>
+  detail.innerHTML=`${art(p)}<small>${p.material}</small><h3>${p.name}</h3><p>${p.desc}</p>
     <button id="save"></button><button class="pill" id="ask">Consultar disponibilidad →</button>
+    <small class="referencia">Ref. ${p.code}</small>
     <div id="preview" hidden tabindex="-1"><p id="msg">¡Hola, Colón Joyas! Me interesa ${p.name} en ${p.material.toLowerCase()} (${p.code}). ¿Me pasan el precio y la disponibilidad?</p>
     <p>Vista previa de WhatsApp. Esta demo no envía mensajes.</p></div>`;
   const label=()=>{$('save').textContent=fav.has(p.code)?'♥ Quitar de favoritos':'♡ Guardar en favoritos'};

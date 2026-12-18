@@ -45,7 +45,7 @@ docker stop colon-cj051
 
 Descargá [Colon-Joyas.html](./Colon-Joyas.html) y abrilo en un navegador. Incluye las imágenes y funciona sin conexión. También podés clonar el repositorio y abrir [index.html](./index.html) desde la carpeta del proyecto.
 
-La demo permite combinar nueve categorías con oro, plata o plata y oro, buscar por pieza o código, guardar favoritos durante la visita y ver el texto de una consulta por WhatsApp. Dijes incluye los dijes clásicos, las medallas y las cruces. Podés escribir «medallas» o «cruces» para ver solo ese grupo. Cada pieza ficticia lleva una referencia propia, por ejemplo CJD003. Ver las [33 equivalencias por categoría](CODIGOS.md). No se envían mensajes ni se procesan pagos o reservas.
+La demo permite combinar nueve categorías con oro, plata o plata y oro, buscar por pieza o código, guardar favoritos durante la visita y ver el texto de una consulta por WhatsApp. Dijes incluye los dijes clásicos, las medallas y las cruces. Podés escribir «medallas» o «cruces» para ver solo ese grupo. Las tarjetas muestran nombre y material. Al abrir la ficha aparece una referencia discreta al pie. Podés buscar por código y la consulta incluye la referencia actual. Ver las [33 equivalencias por categoría](CODIGOS.md). No se envían mensajes ni se procesan pagos o reservas.
 
 ## Editar la demo
 
@@ -71,7 +71,7 @@ Para repetir la prueba automática con Chrome y Playwright disponibles, ejecutá
 
 Docker Desktop ejecuta dos programas en tu Mac. **app** muestra la página y **db** ejecuta PostgreSQL. Cada uno corre dentro de un contenedor creado a partir de una imagen. [Compose](tienda/compose.yaml) coordina los dos. Un volumen llamado `pgdata` mantiene los archivos de la base al reemplazar su contenedor.
 
-Por ahora, la ficha usa un anillo ficticio definido en la aplicación. Todavía no lee productos de PostgreSQL. CJ-055 prepara las tablas de prueba y CJ-056 cargará las piezas. Para ver la ficha no necesitás abrir la base ni configurar usuarios.
+Por ahora, la ficha usa un anillo ficticio definido en la aplicación. Todavía no lee productos de PostgreSQL. CJ-055 prepara las tablas y CJ-056 carga las piezas en la base de pruebas. Para ver la ficha no necesitás abrir la base ni configurar usuarios.
 
 ### Primera vez en el Mac
 
@@ -138,7 +138,7 @@ Más información en la documentación de Docker sobre [Containers](https://docs
 
 ## Crear las tablas de prueba · CJ-055
 
-Las tablas son la estructura que recibirá las joyas. En esta etapa se cargan solo nueve categorías, los dos subtipos de Dijes y tres materiales. No se crean existencias digitales. La ficha Marea continúa usando su ejemplo local.
+Las migraciones preparan la estructura y cargan solo nueve categorías, los dos subtipos de Dijes y tres materiales. No se crean existencias digitales. La ficha Marea continúa usando su ejemplo local.
 
 Desde `tienda/`, con Docker Desktop en el contexto local `desktop-linux`, ejecutá estos comandos de a uno. El primero inicia solo la base de pruebas. El segundo construye una herramienta temporal independiente de la web. Repetí la construcción cada vez que cambien los archivos de migración.
 
@@ -182,3 +182,29 @@ El ensayo usa tres bases nuevas con prefijo aleatorio `cj055_`. Compara una base
 
 4. Compará categorías, referencias, imágenes y datos previos con la copia esperada. Una copia anterior a CJ-055 todavía no tiene esquema de catálogo. En ese caso ensayá `./migrar test deploy "$destino"` en la copia antes de consultar el estado, usando el nombre impreso en el paso anterior. Si falla la comparación, mantené la original intacta. La restauración no cambia automáticamente la base activa.
 5. Las migraciones iniciales no tienen reversión destructiva automática. Si el problema ya se aplicó, prepará una nueva migración correctiva y probala en la copia. Si quedó una migración interrumpida, verificá los objetos y el historial antes de resolverla. Nunca marques como completada una operación que no se verificó.
+
+## Importar las joyas de ensayo · CJ-056
+
+La base de pruebas contiene 15 diseños y 33 variantes. Por ejemplo, el Dije Gota es un diseño con tres referencias según el metal. Las tres variantes de Alianzas Unión se cotizan por encargo. Las otras 30 quedan con disponibilidad a confirmar por el local. Todas tienen precio a consultar y carecen de cantidades de stock.
+
+Desde `tienda/`, con Node 24 o posterior y Docker Desktop, prepará el entorno de pruebas. En una instalación nueva completá primero CJ-055. Si ya lo hiciste, basta con iniciar la base de pruebas y ejecutar la carga.
+
+```sh
+./entorno test up -d --wait db
+./cargar-muestra test
+./cargar-muestra test
+```
+
+Ambas ejecuciones deben indicar «Muestra verificada». La segunda comprueba que los datos coincidan y conserva los identificadores originales. Si hay una colisión o alguien modificó una pieza, el proceso se detiene y conserva los cambios existentes. Revisá las [equivalencias](CODIGOS.md) y el [archivo de muestra](tienda/muestra/piezas.json) antes de reintentar. No borres tablas ni volúmenes para resolver una diferencia.
+
+Para ver los resultados desde Terminal, ejecutá lo siguiente.
+
+```sh
+./entorno test exec -T db psql -U cj_migrador -d colon -c 'SELECT p.categoria, count(DISTINCT p.codigo) AS disenos, count(v.codigo) AS variantes FROM catalogo."Producto" p JOIN catalogo."Variante" v ON v.producto=p.codigo GROUP BY p.categoria ORDER BY 1'
+```
+
+Dijes agrupa nueve variantes, incluidas las medallas y cruces. Las demás categorías tienen tres cada una. Para probar errores en una base temporal independiente, ejecutá `node tests/muestra.mjs` después de construir la imagen de migración de CJ-055. Se esperan dos rechazos de PostgreSQL, uno por material inexistente y otro por intentar repetir la carga sobre un registro modificado. El ensayo correcto termina con «OK» y elimina únicamente su propia base temporal.
+
+Al ejecutar `./entorno test up -d --build --wait app` se montan los archivos de fotos locales en modo de solo lectura. Podés comprobar [la foto de CJD003](http://127.0.0.1:3100/muestra/CJD003.jpg). La pantalla principal todavía muestra Marea. El listado se conectará en CJ-053. Al terminar usá `./entorno test stop`.
+
+La carga se autoriza solo para los proyectos locales de desarrollo y pruebas. El comando equivalente en desarrollo, una vez migrado ese entorno, es `./cargar-muestra dev`. No se ejecuta automáticamente al arrancar ni al migrar.

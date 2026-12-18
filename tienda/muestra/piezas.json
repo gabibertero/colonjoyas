@@ -1,0 +1,350 @@
+[
+  {
+    "codigo": "DEM-ANILLO-SOLITARIO",
+    "nombre": "Anillo solitario",
+    "descripcion": "Piedra central redonda sobre un aro fino.",
+    "categoria": "Anillos",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJAN001",
+        "anterior": "CJ-001",
+        "material": "Oro",
+        "sha256": "234dd163fd0e481694da6161f36ff821639884d5f679e80aaa11c861b98cc1d2"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-AROS-ROMA",
+    "nombre": "Aros Roma",
+    "descripcion": "Argollas pequeñas de volumen redondeado.",
+    "categoria": "Aros",
+    "subtipo": null,
+    "unidad": "par",
+    "variantes": [
+      {
+        "codigo": "CJAR001",
+        "anterior": "CJ-002",
+        "material": "Plata",
+        "sha256": "5e12096359a77d79f1b249aaebbf01f17f492d6f6e3cf45d84d11a4ac544658a"
+      },
+      {
+        "codigo": "CJAR002",
+        "anterior": "CJ-008",
+        "material": "Oro",
+        "sha256": "2044185184ce33bc52f35c18e81979cfae8617bfae8263a9c3f7db0dac0122ea"
+      },
+      {
+        "codigo": "CJAR003",
+        "anterior": "CJ-023",
+        "material": "Plata y oro",
+        "sha256": "e5df140aea116b4893d09f9cd774f14ab5d5f91c0b3209e066fd4b38a496e370"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-DIJE-GOTA",
+    "nombre": "Dije Gota",
+    "descripcion": "Silueta de gota con superficie pulida y pasacadena.",
+    "categoria": "Dijes",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJD001",
+        "anterior": "CJ-003",
+        "material": "Oro",
+        "sha256": "6cd59e564c49f9ec50c1100fe1f6a40cb74be215100efdde42920a1f3fefe972"
+      },
+      {
+        "codigo": "CJD002",
+        "anterior": "CJ-015",
+        "material": "Plata",
+        "sha256": "4684abf701c49df5bfb7e40c4d15c884eac4641302ef68ebf3ad1b3889ab927c"
+      },
+      {
+        "codigo": "CJD003",
+        "anterior": "CJ-024",
+        "material": "Plata y oro",
+        "sha256": "bd4f9800ecb1b969c887722b696c835eb0b4a1c01a4487a226498aae4deb92db"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-PULSERA-ALBA",
+    "nombre": "Pulsera Alba",
+    "descripcion": "Pulsera rígida abierta con extremos redondeados.",
+    "categoria": "Pulseras",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJP001",
+        "anterior": "CJ-004",
+        "material": "Plata",
+        "sha256": "2872b9cba8e229d7673fc4d1095f0677e51b69385f5defc2b9ea2b2452dad336"
+      },
+      {
+        "codigo": "CJP002",
+        "anterior": "CJ-007",
+        "material": "Oro",
+        "sha256": "fdf2f76f455a2ff71aa4de0fb93064884758aed4a7a4183d15a326860dc95dd3"
+      },
+      {
+        "codigo": "CJP003",
+        "anterior": "CJ-022",
+        "material": "Plata y oro",
+        "sha256": "349080319b0f192c7008736ef3cd5a0b373d0b5cafdabf7ac341fe62e3973424"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-ALIANZAS-UNION",
+    "nombre": "Alianzas Unión",
+    "descripcion": "Par de alianzas lisas de perfil redondeado.",
+    "categoria": "Alianzas",
+    "subtipo": null,
+    "unidad": "par",
+    "variantes": [
+      {
+        "codigo": "CJAL001",
+        "anterior": "CJ-005",
+        "material": "Oro",
+        "sha256": "40ac70a581b85db19b295d9b89e3bfa6aca9166a9cd1ac7bb383f499d2088eee"
+      },
+      {
+        "codigo": "CJAL002",
+        "anterior": "CJ-013",
+        "material": "Plata",
+        "sha256": "5a9167bb9d9e4b1fe0106309b39baa5b2708f683ff8883a5c30fdc91e5dbed38"
+      },
+      {
+        "codigo": "CJAL003",
+        "anterior": "CJ-020",
+        "material": "Plata y oro",
+        "sha256": "e5ba6a87aa1686bb2c9d83ee84769cea8e2652a9d990c6c98d90b4ed43b6bb6f"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-CADENA-GRUMET",
+    "nombre": "Cadena Grumet",
+    "descripcion": "Eslabones planos entrelazados de acabado brillante.",
+    "categoria": "Cadenas",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJCA001",
+        "anterior": "CJ-006",
+        "material": "Oro",
+        "sha256": "5465c9280be951597a2adffe0e43f3a58d006010e0b4cc1f87b66d78a4cc1fe4"
+      },
+      {
+        "codigo": "CJCA002",
+        "anterior": "CJ-014",
+        "material": "Plata",
+        "sha256": "8ac1194a0d40cc00745b2dca273489a7f25fcc7d2e449322d8ca5dcf05f14073"
+      },
+      {
+        "codigo": "CJCA003",
+        "anterior": "CJ-021",
+        "material": "Plata y oro",
+        "sha256": "cb29f285f9a98be5f3a5f054f7ba29ce3b582c2dc99fd065d1c35aab97b130fc"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-COLLAR-PERLA",
+    "nombre": "Collar Perla",
+    "descripcion": "Perla central entre dos pequeñas esferas.",
+    "categoria": "Collares",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJCO001",
+        "anterior": "CJ-009",
+        "material": "Oro",
+        "sha256": "13256399c9902a9f251633d27e256e7cac6f659bb9cd0a53decc033819073ee3"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-TOBILLERA-ASTRAL",
+    "nombre": "Tobillera Astral",
+    "descripcion": "Cadena regulable con pequeñas estrellas colgantes.",
+    "categoria": "Tobilleras",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJT001",
+        "anterior": "CJ-010",
+        "material": "Oro",
+        "sha256": "bff08026d475461d4f2e799ad02e8397b4405bc8dcbcebcab4f330318450ef7e"
+      },
+      {
+        "codigo": "CJT002",
+        "anterior": "CJ-017",
+        "material": "Plata",
+        "sha256": "eed0b491c2e32c07ff9c587ae6cdd153367eb6835d119cb7167abf9928c13a53"
+      },
+      {
+        "codigo": "CJT003",
+        "anterior": "CJ-026",
+        "material": "Plata y oro",
+        "sha256": "41bfd0332ebf095d6a5357485f76acd58a587baf705d051855524adef7f18f72"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-CONJUNTO-JAZMIN",
+    "nombre": "Conjunto Jazmín",
+    "descripcion": "Collar y par de aros con flores de cinco pétalos.",
+    "categoria": "Conjuntos",
+    "subtipo": null,
+    "unidad": "conjunto",
+    "variantes": [
+      {
+        "codigo": "CJCN001",
+        "anterior": "CJ-011",
+        "material": "Oro",
+        "sha256": "e5573d5fff45b5abaf805a7157f3d3765207d160672486685d0bc918f25814ba"
+      },
+      {
+        "codigo": "CJCN002",
+        "anterior": "CJ-018",
+        "material": "Plata",
+        "sha256": "0104a7cd7540e36df8b9cc957536a3ccee31217d8cd2af4600b4d31f1f124622"
+      },
+      {
+        "codigo": "CJCN003",
+        "anterior": "CJ-027",
+        "material": "Plata y oro",
+        "sha256": "b6c79e638afa6dc00ddd8bdb1f2ceecb53df69e062bf35a1d563a44a717354ce"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-ANILLO-ESMERALDA",
+    "nombre": "Anillo Esmeralda",
+    "descripcion": "Piedra verde ovalada con engarce de cuatro uñas.",
+    "categoria": "Anillos",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJAN002",
+        "anterior": "CJ-012",
+        "material": "Plata",
+        "sha256": "fc168b06633df9cd90dd7ac77c59e4e84b810aceeb8495005f83262375e8055a"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-COLLAR-INDIGO",
+    "nombre": "Collar Índigo",
+    "descripcion": "Piedra ovalada azul sobre cadena fina.",
+    "categoria": "Collares",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJCO002",
+        "anterior": "CJ-016",
+        "material": "Plata",
+        "sha256": "8f57b371a3934948cdfcd5fea1f8f8c034d460f293cda5683c03f3d5e7f35127"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-ANILLO-TRENZA",
+    "nombre": "Anillo Trenza",
+    "descripcion": "Dos tonos se entrelazan en una banda continua.",
+    "categoria": "Anillos",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJAN003",
+        "anterior": "CJ-019",
+        "material": "Plata y oro",
+        "sha256": "908a4e085c80b1cae4387db1228805693149e5cc51af7767c33bb314dfd1432f"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-COLLAR-SOL",
+    "nombre": "Collar Sol",
+    "descripcion": "Sol de dos tonos con rayos ondulados.",
+    "categoria": "Collares",
+    "subtipo": null,
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJCO003",
+        "anterior": "CJ-025",
+        "material": "Plata y oro",
+        "sha256": "ca351146aad43f73e940db78b7cb8d78f007420a305c411c6bdd5be49c36e419"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-MEDALLA-NORTE",
+    "nombre": "Medalla Norte",
+    "descripcion": "Medalla circular con estrella de ocho puntas.",
+    "categoria": "Dijes",
+    "subtipo": "Medallas",
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJD004",
+        "anterior": "CJ-028",
+        "material": "Oro",
+        "sha256": "fbb056700013c855c1e0b8bb797a34579c7835b9c51413092d047cd1cd6dce4e"
+      },
+      {
+        "codigo": "CJD005",
+        "anterior": "CJ-029",
+        "material": "Plata",
+        "sha256": "da0f87cd3fa22e6d1c084b04d3f6fd04b1df350b3c799eccb591325bda2bc63f"
+      },
+      {
+        "codigo": "CJD006",
+        "anterior": "CJ-030",
+        "material": "Plata y oro",
+        "sha256": "289902ebae16e612a851a4457abd1ac16661125161ecdd4bade377e2466e250d"
+      }
+    ]
+  },
+  {
+    "codigo": "DEM-CRUZ-SERENA",
+    "nombre": "Cruz Serena",
+    "descripcion": "Cruz de líneas simples con bordes suaves.",
+    "categoria": "Dijes",
+    "subtipo": "Cruces",
+    "unidad": "pieza",
+    "variantes": [
+      {
+        "codigo": "CJD007",
+        "anterior": "CJ-031",
+        "material": "Oro",
+        "sha256": "1a2ae7f90cd1ebb5b8b4b18dbb562275baadff51401ecfbfaac9931ae781f4cd"
+      },
+      {
+        "codigo": "CJD008",
+        "anterior": "CJ-032",
+        "material": "Plata",
+        "sha256": "bb6b54f2b6e6421c6c9ecce09174be97d27bbc7386405dc076239138e95628f8"
+      },
+      {
+        "codigo": "CJD009",
+        "anterior": "CJ-033",
+        "material": "Plata y oro",
+        "sha256": "17deed4edb9f3dffb4400670c1cf8c94dbf21e7b803ed761a0e9920908e6e1f1"
+      }
+    ]
+  }
+]

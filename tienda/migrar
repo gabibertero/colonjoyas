@@ -9,7 +9,7 @@ base=${3-colon}
 case "$base" in *[!a-z0-9_]*) exit 2 ;; esac
 if [ "$base" != colon ]; then
   test "$entorno" = test
-  printf '%s\n' "$base" | grep -Eq '^cj055_[a-f0-9]{12}_(vacia|copia|restaurada)$'
+  printf '%s\n' "$base" | grep -Eq '^(cj055_[a-f0-9]{12}_(vacia|copia|restaurada)|cj056_[a-f0-9]{12})$'
 fi
 test "$(docker context show)" = desktop-linux
 test -z "${DOCKER_HOST-}"

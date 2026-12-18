@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-056. Importar de forma repetible las 33 referencias de ensayo según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
+**Próxima tarea** — CJ-053. Conectar el listado y los filtros al catálogo según la [arquitectura de la tienda](ARQUITECTURA.md). Ver [guion de aceptación](PLAN.md) y [primeros pasos con Docker](README.md).
 
 ## Cómo leer este documento
 
@@ -212,7 +212,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 | [x] CJ-050 P0 | 049 | Diseñar la tienda con Docker Compose. Evaluar Next.js, TypeScript, Prisma y PostgreSQL para la aplicación y separar desarrollo, pruebas y producción. | Registrar diagrama, límites de acceso, almacenamiento, migraciones, puertos y recuperación. Ninguna dependencia del HTML de portfolio. | Definir arquitectura y aislamiento de la tienda |
 | [x] CJ-051 P0 | 050 | Crear la aplicación en un directorio propio con una ficha ficticia y pruebas de teclado, movimiento normal y reducido. Preparar su imagen de desarrollo. | Compilar y probar la ficha en un entorno aislado. Detectar errores de página. Mantener independiente el HTML del portfolio. | Crear la aplicación y su primera ficha |
 | [x] CJ-052 P0 | 051 | Configurar Compose con aplicación, PostgreSQL, volumen persistente, comprobaciones de salud y ejemplo de variables sin credenciales reales. Escribir tutorial desde cero para Mac. | Mostrar arranque, URL, registros, parada y reinicio en terminal y Docker Desktop. Guardar un dato de ensayo, recrear el contenedor conservando el volumen y verificarlo. Explicar cómo diagnosticar un puerto ocupado. | Levantar la tienda y PostgreSQL en Docker Desktop |
-| [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Separar componentes de interfaz de acceso a datos. | Comparar las 27 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
+| [ ] CJ-053 P0 | 056 | Migrar listado y filtros con pruebas de equivalencia. Omitir códigos visibles en tarjetas. Mostrar la referencia discreta al pie de la ficha y conservar los códigos para búsqueda, consulta y control manual del local. Separar componentes de interfaz de acceso a datos. | Comparar las 27 combinaciones, los 33 códigos y fichas. Verificar compilación limpia. | Migrar el catálogo con pruebas de equivalencia |
 
 ### 14 · Datos y PostgreSQL
 
@@ -220,7 +220,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 |---|---|---|---|---|
 | [x] CJ-054 P0 | 050 | Definir modelo de producto, variante, material, categoría, imágenes, código y estado de publicación. Diferenciar desconocido, agotado y por encargo. | Representar un par de alianzas, una pieza única y un diseño en tres materiales sin perder la identidad. | Modelar productos y variantes |
 | [x] CJ-055 P0 | 052, 054 | Crear migraciones versionadas con claves únicas, relaciones y restricciones. Escribir procedimiento de recuperación. | Aplicar en base vacía y copia de prueba con datos. Rechazar duplicados y relaciones inexistentes. | Crear esquema y validaciones de catálogo |
-| [ ] CJ-056 P0 | 015, 055 | Importar las piezas de prueba de forma repetible y separar datos de muestra de producción. | Dos importaciones dejan exactamente 33 piezas. Probar fila inválida sin importación parcial inadvertida. | Cargar datos de demostración reproducibles |
+| [x] CJ-056 P0 | 015, 055 | Importar las piezas de prueba de forma repetible y separar datos de muestra de producción. | Dos importaciones dejan exactamente 33 piezas. Probar fila inválida sin importación parcial inadvertida. | Cargar datos de demostración reproducibles |
 
 ### 15 · Administración privada
 
@@ -384,6 +384,10 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 
 ## Bitácora y traspaso
 
+**17 de diciembre de 2026 · CJ-056** — [Muestra independiente](tienda/muestra/piezas.json) y [guía de carga](README.md#importar-las-joyas-de-ensayo--cj-056). Desde tienda/ en macOS arm64 con Docker Desktop y PostgreSQL 17, dos ejecuciones de `./cargar-muestra test` dejaron 15 diseños, 33 variantes y 33 imágenes. Nueve categorías, 27 combinaciones, tres alianzas por encargo y 30 referencias a confirmar, sin precios ni cantidades. Las fotos servidas desde el puerto 3100 coincidieron con sus 33 hashes. `node tests/muestra.mjs` comprobó reversión, ausencia de duplicados y conservación de registros ajenos y cambios manuales. Se reforzó el bloqueo de producción también en el ensayo y se repitió la prueba. Pasaron las 15 pruebas con TIENDA_URL en 3100. Se detuvo colon-test conservando los datos. Desarrollo intacto.
+
+Por pedido del usuario se retiraron los códigos visibles de las tarjetas de index.html y Colon-Joyas.html. Se preservaron búsqueda, referencia discreta al pie de ficha y consulta. Dos empaquetados iguales. Desde la raíz, `NODE_PATH="$PWD/tienda/node_modules" node prueba.cjs` verificó las 33 tarjetas en Chrome sin red con movimiento reducido. Prueba adicional de CJD003 en ambos HTML a 320, 390, 768, 1440 y 720 px con movimiento normal, teclado y tacto emulado. Capturas temporales en /tmp/cj056-tarjetas.bQdpa2/. Sin teléfono físico. Aprobaron verificador independiente, code-reviewer y security-reviewer de ECC. Sigue CJ-053.
+
 **17 de diciembre de 2026 · CJ-055** — [Esquema Prisma](tienda/prisma/schema.prisma), migraciones versionadas, servicio temporal y [recuperación](README.md#crear-las-tablas-de-prueba--cj-055). En macOS arm64, Docker Desktop y PostgreSQL 17, desde tienda/ se ejecutaron `./migrar test deploy`, `./migrar test status` y `sh tests/migraciones.sh`. En colon-test quedaron nueve categorías, dos subtipos y tres materiales, sin productos. Se conservó la fila de CJ-052. Desarrollo sin cambios. Se verificaron base vacía, copia de ensayo con datos, rechazo de duplicados, claves inexistentes, valores inválidos y publicación incompleta. Reaplicación sin migraciones pendientes. Restauración de catálogo poblado y ensayo independiente de la copia completa según README. Sin datos comerciales ni stock automático.
 
 Tras revisión se corrigieron el bloqueo de borradores al publicar, el alta transaccional del rol y la validación de privilegios y nombres de base. Dos conexiones comprobaron que se rechaza eliminar la última imagen durante la publicación. Verificador independiente, code-reviewer y security-reviewer de ECC aprobaron. Prisma 7.10.1 validó el esquema. Se fijó Effect 3.22.6 y npm audit del paquete de migración quedó sin alertas. Pasaron `npm run build` y las 15 pruebas de `npm test` en tienda/. Sin cambios en la interfaz ni en el portfolio. Sigue CJ-056.
@@ -410,7 +414,7 @@ En macOS arm64, Docker 29.10.2 y Chrome 159.0.8154.59, repetir los comandos de [
 
 **16 de diciembre de 2026 · Base 6ea4d4e** — El verificador independiente ejecutó prueba.cjs sin conexión en Chrome. Ambos HTML pasaron a 320, 390, 768 y 1440 px con movimiento reducido. Las 30 combinaciones se ensayaron a 1440 px. A 390 px con movimiento normal comprobó apertura con Enter, duración configurada de 220 ms y retorno del foco con Escape. No se midieron cuadros por segundo ni se probó en un teléfono físico. Hallazgo reproducido en ambas copias, CJ-020. El script de base imprime excepciones sin convertirlas necesariamente en fallo, CJ-001.
 
-**Orden de trabajo** — CJ-056 → CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
+**Orden de trabajo** — CJ-053. Continuar con guía de medidas, carrito, cuentas opcionales, consultas y pedidos, panel de prueba, revisión de experiencia y CJ-047. Luego CRM y beneficios. Consultar las dependencias de cada fila. Reservar CJ-088 para una autorización de publicación posterior.
 
 ### Plantilla para cerrar cada tarea
 

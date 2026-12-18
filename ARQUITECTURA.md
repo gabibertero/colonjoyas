@@ -2,7 +2,7 @@
 
 **CJ-050 · Decisión de diseño**. La primera entrega será una aplicación en `tienda/` con catálogo, panel y lógica de venta, más una base PostgreSQL. Docker Compose coordina ambos servicios en el Mac. CJ-051 usa temporalmente el puerto local 3151 para la ficha. CJ-052 implementa los puertos locales de Compose. [README](README.md) explica cómo arrancarlos.
 
-El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una consulta y el local confirma la disponibilidad. Solo entonces empieza la reserva. La tienda debe poder compilarse, probarse y recuperarse sin los HTML, scripts ni imágenes del portfolio. El contexto de construcción será exclusivamente `tienda/`. CJ-056 cargará datos ficticios propios y CJ-053 comprobará la equivalencia del catálogo por separado.
+El [guion de venta](PLAN.md) manda sobre la interfaz. El comprador prepara una consulta y el local confirma la disponibilidad. Solo entonces empieza la reserva. La tienda debe poder compilarse, probarse y recuperarse sin los HTML, scripts ni imágenes del portfolio. El contexto de construcción será exclusivamente `tienda/`. CJ-056 carga datos ficticios propios y CJ-053 comprobará la equivalencia del catálogo por separado.
 
 ## CJ-054 · Catálogo con inventario manual
 
@@ -20,7 +20,7 @@ El [modelo TypeScript](tienda/src/catalogo/modelo.ts) define los datos de ensayo
 
 El catálogo no registra cantidades ni movimientos. El estado manual «desconocida» y el último dato «disponible» se muestran como «Disponibilidad a confirmar». «Agotada» se muestra como «Agotado». «Por encargo» identifica una consulta de fabricación sin stock asociado. Las alianzas pueden cotizarse como par sin asignar talles personales al catálogo. La publicación de una pieza y su disponibilidad son independientes.
 
-La ficha actual ofrece solo plata y dos talles. «No sé mi talle» consulta el código del diseño. Al elegir un talle se usa el código explícito de la variante. Los casos de tres materiales y de alianzas se comprueban en [pruebas del modelo](tienda/tests/catalogo.spec.ts). La interfaz multivariante completa y la importación de los 33 códigos siguen pendientes.
+La ficha actual ofrece solo plata y dos talles. «No sé mi talle» consulta el código del diseño. Al elegir un talle se usa el código explícito de la variante. Los casos de tres materiales y de alianzas se comprueban en [pruebas del modelo](tienda/tests/catalogo.spec.ts). La carga de las 33 variantes se implementó en CJ-056. La interfaz de catálogo sigue pendiente.
 
 ## CJ-055 · Persistencia del catálogo
 
@@ -32,6 +32,12 @@ El [esquema Prisma](tienda/prisma/schema.prisma) se versiona junto al [SQL de mi
 - **Publicación**. Cada imagen ordenada pertenece a un producto o a una variante. Un control diferido bloquea el producto y valida al confirmar la transacción que cada ficha publicada conserve variantes y fotos propias o heredadas. Crear el conjunto en una transacción o publicar al final. Los controles SQL, los disparadores y el índice con `NULLS NOT DISTINCT` deben conservarse al revisar futuras migraciones.
 
 [Pruebas y recuperación](README.md#crear-las-tablas-de-prueba--cj-055). El ensayo opera sobre PostgreSQL 17 real en bases privadas de pruebas. El esquema del catálogo no requiere acceso a los HTML.
+
+## CJ-056 · Datos de muestra locales
+
+La [muestra](tienda/muestra/piezas.json) identifica cada diseño con un código DEM independiente de su posición. Las variantes conservan los códigos comerciales. Los alias históricos se guardan en el archivo para contrastar las equivalencias, sin modificar el esquema de PostgreSQL. Las fotos se extrajeron de los recortes originales y se empaquetaron por separado en `tienda/muestra/fotos/`. Compose las monta en modo de solo lectura. La muestra queda fuera de las imágenes Docker de aplicación y migraciones. Este Compose es exclusivamente local.
+
+[El importador](tienda/muestra/importar.mjs) comprueba el destino, el volumen, los códigos y la integridad de las imágenes antes de enviar los datos por entrada estándar al contenedor verificado. [La transacción SQL](tienda/muestra/importar.sql) usa la cuenta de migración restringida y bloquea escrituras concurrentes durante la comparación. Solo inserta si no existe ninguna de las referencias de muestra. Las repeticiones deben coincidir con las filas existentes. Un fallo revierte todo el lote y conserva los registros ajenos. Para repetir el ensayo ver [README](README.md#importar-las-joyas-de-ensayo--cj-056).
 
 ## Recorrido y límites de acceso
 

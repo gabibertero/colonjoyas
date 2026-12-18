@@ -79,7 +79,10 @@ await comprobarCatalogo(p);
 const orden=await p.locator('.piece').evaluateAll(nodos=>nodos.map(n=>n.id));
 assert.equal(orden[0],codigos.get('CJ-033'));
 for(const code of orden){
-  await p.click('#'+code);
+  const tarjeta=p.locator('#'+code);
+  assert.doesNotMatch(await tarjeta.innerText(),/CJ[A-Z]+[0-9]{3}/);
+  await tarjeta.click();
+  assert.equal(await p.innerText('#detail .referencia'),'Ref. '+code);
   await p.click('#ask');
   assert((await p.innerText('#msg')).includes('('+code+')'));
   await p.keyboard.press('Escape');
