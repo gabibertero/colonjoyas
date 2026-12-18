@@ -56,6 +56,21 @@ Desde el menú y junto al selector de cada ficha, ofrecer instrucciones ilustrad
 
 Ejemplo de consulta editable para una alianza · «Me interesa este modelo. Medí el contorno del dedo con papel y me dio 56 mm. ¿Me confirman el talle y el presupuesto?».
 
+## CJ-061 · Precios de ensayo
+
+- Cada código de variante tiene su propio precio. El ensayo usa pesos argentinos (ARS) y presenta importes con formato argentino, por ejemplo ARS 50.000,25. El servidor usa centavos enteros exactos. Rechazar importes negativos o con más de dos decimales en el alta. Multiplicar el importe unitario por la cantidad y sumar en centavos. Si un cálculo futuro produce fracciones de centavo, redondear una sola vez al centavo más cercano, con los medios centavos hacia arriba.
+- El precio actual rige desde su publicación hasta que se lo reemplaza o retira. Un importe ausente muestra «Consultar precio» y permite consultar la variante por WhatsApp, sin incorporarla al subtotal ni confirmar un pedido con esa línea. Un cero explícito muestra ARS 0,00 y aporta cero al subtotal del ensayo. Las alianzas por encargo mantienen «Solicitar presupuesto».
+- El importe del carrito es estimado. Al recargar y antes de confirmar, consultar el precio vigente en servidor por código de variante. Si cambia el valor, conservar variante y cantidad, mostrar el total actualizado y volver a acordarlo. Si se retira el precio o aparece una moneda distinta de ARS, bloquear la confirmación hasta resolverlo. Ante un fallo de consulta, conservar la selección, permitir reintentar y bloquear la confirmación hasta revalidar.
+- En la misma operación que confirma el pedido, revalidar el precio vigente y guardar el importe y la moneda acordados. Las actualizaciones de catálogo posteriores no recalculan ese pedido. El plazo de pago sigue la regla de 24 horas de CJ-049.
+
+| Caso de escritorio | Resultado esperado |
+|---|---|
+| AN-01-16 sin precio y AN-01-18 con precio explícito de cero. | La primera variante muestra «Consultar precio» y queda fuera del subtotal. La segunda muestra ARS 0,00 y aporta cero. |
+| Dos AN-01-18 pasan de ARS 50.000,00 a ARS 50.000,25 mientras están en el carrito. | El total estimado pasa de ARS 100.000,00 a ARS 100.000,50. Se conserva la selección y se vuelve a acordar. Si ya había un pedido por ARS 100.000,00, conserva su importe. |
+| La revalidación devuelve USD o falla. | Se conserva la selección y se bloquea la confirmación. Tras recuperar la conexión y corregir la moneda si corresponde, se revalida el precio vigente en ARS. |
+
+**Pendiente del local** · Validar moneda, vigencia de presupuestos, criterio de redondeo y cuándo publicar importes o pedir consulta para la operación comercial.
+
 ## Guion para la familia
 
 Prepará tres sesiones separadas, dos para compradores y una para administración. Usá una cuenta de prueba y una pieza fácil de reconocer. No incluyas contraseñas ni datos personales en las capturas. Dejá que cada persona encuentre las acciones sin indicarle qué botón tocar.

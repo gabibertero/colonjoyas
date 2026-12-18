@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-061, requisito del carrito CJ-068. CJ-107 completó el recorrido de consulta sin tabla. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
+**Próxima tarea** — CJ-068, especificación del carrito de ensayo. CJ-107 completó el recorrido de consulta sin tabla. El taller debe validar las equivalencias y CJ-108 depende de CJ-039.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -237,7 +237,7 @@ La tienda requiere estas fases. Usar Docker Compose para desarrollo local y mant
 
 | Estado | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
-| [ ] CJ-061 P0 | 049, 054 | Definir con el local moneda, vigencia, redondeo y criterio para mostrar «Consultar precio». | Probar precio desconocido, cambio de valor y moneda. Distinguir cero de dato faltante. | Definir reglas de precios |
+| [x] CJ-061 P0 | 049, 054 | Definir moneda, vigencia, redondeo y «Consultar precio» para el ensayo. Pendiente la validación comercial del local. | Probar precio desconocido, cambio de valor y moneda. Distinguir cero de dato faltante. | Definir reglas de precios |
 | [ ] CJ-062 P0 | 058, 061 | Permitir cambios de precio por variante con previa revisión e historial. Usar representación monetaria exacta. | Confirmar que un cambio afecta solo al código elegido y puede corregirse. Revisar formato argentino. | Administrar importes por variante |
 | [ ] CJ-063 P0 | 055, 056 | Implementar en servidor el registro de existencias de prueba por variante, movimientos, unidades reservadas y disponibles. Documentar cómo conciliar con el papel antes del uso comercial. | Simular dos operaciones sobre la última unidad. Verificar que la disponibilidad nunca sea negativa y que el inventario de prueba quede aislado. | Controlar stock por variante |
 
@@ -385,6 +385,8 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 | [ ] CJ-113 P1 | 112, 105 | Diseñar beneficios y campañas de correo con suscripción voluntaria independiente de la cuenta. | Simular alta, baja y exclusión de contactos sin consentimiento, sin enviar correos. | Preparar campañas y beneficios |
 
 ## Bitácora y traspaso
+
+**CJ-061 · Crítica** — Reglas de precios de ensayo en PLAN.md. Pasaron los casos de escritorio de importe ausente, cero, cambio de valor, moneda incompatible y recuperación tras un fallo. Node verificó los importes en formato argentino y el total por cantidad. Verificación independiente aprobada. Validación comercial pendiente con el local. Sigue CJ-068.
 
 **17 de diciembre de 2026 · CJ-106 · Estándar** — Guía ilustrada desde el menú del catálogo, la ficha y Marea. Pasaron 23 pruebas de Playwright en colon-test, incluidas comprobaciones de unidades, largos, alternativas textuales, foco y variante en Chrome a 320, 390, 768 y 1440 px con movimiento normal y reducido. Compilación en Docker sin red aprobada. Sin prueba en teléfono físico. Sigue CJ-107.
 
