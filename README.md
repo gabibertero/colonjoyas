@@ -224,9 +224,11 @@ cd tienda
 
 Abrí [el catálogo](http://127.0.0.1:3100/). Elegí Dijes y Plata. Buscá CJD008 y abrí la ficha. La referencia aparece al pie y en la vista previa de WhatsApp. Cerrá dos veces con Escape para volver al resultado. [Marea](http://127.0.0.1:3100/marea) sigue disponible por separado.
 
+Desde CJ-025, aplicá las migraciones antes de actualizar la aplicación. En la ficha, el selector muestra las variantes publicadas del mismo diseño y los talles registrados. Elegir otra variante actualiza foto, material, disponibilidad y referencia para la consulta. Al volver a abrir la ficha se selecciona la variante de la tarjeta de origen.
+
 Conservá también `.env.lector.test` y, si usás desarrollo, `.env.lector.dev` fuera de Git. Solo la clave del lector se monta en la aplicación. Si falta, `entorno` genera otra que no coincide con un rol existente. Recuperá el archivo original, repetí `./migrar test deploy` y recreá la web con `./entorno test up -d --force-recreate --wait app`. Ante un error de carga, comprobá que la base esté activa y migrada, y pulsá Reintentar. El estado healthy de app comprueba que responde la web, incluso antes de cargar la muestra.
 
-Para probar desde `tienda/` con Node y Chrome, ejecutá lo siguiente. El SQL oculta una pieza dentro de una transacción que se revierte. La prueba externa compara el catálogo con el portfolio. La compilación usa solo la imagen local y funciona sin red.
+Para probar desde `tienda/` con Node y Chrome, ejecutá lo siguiente. El SQL asigna un talle y oculta una pieza dentro de una transacción que se revierte. La prueba externa compara el catálogo con el portfolio. La compilación usa solo la imagen local y funciona sin red.
 
 ```sh
 npm ci

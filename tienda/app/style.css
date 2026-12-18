@@ -66,6 +66,8 @@ form { margin-top: 25px }
 .ficha > form { margin: 0 }
 .cerrar { min-height: 44px; text-align: right }
 .ficha img { max-height: 34svh; object-fit: contain; margin-bottom: 18px }
+.ficha .variante { display: block; margin-top: 14px; font-weight: 600 }
+.ficha select { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 10px; border: 1px solid #958273; background: transparent; color: inherit; font: inherit }
 .ficha .estado { display: block; margin-top: 14px; padding-top: 12px }
 body:has(dialog[open]) { overflow: hidden }
 .mas, .marea { display: block; max-width: 300px; margin: 36px auto; text-align: center }

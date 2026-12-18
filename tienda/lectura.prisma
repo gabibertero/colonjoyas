@@ -15,4 +15,6 @@ model PiezaPublica {
   disponibilidad String
   ruta String
   alt String
+  producto String
+  talle String?
 }

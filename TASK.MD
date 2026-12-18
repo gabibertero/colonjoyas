@@ -6,7 +6,7 @@
 
 **Portfolio** — Los dos HTML actuales siguen siendo una muestra ficticia independiente. No conectarlos a la base, al panel ni a las credenciales de la tienda. La validación del negocio se hará sobre la aplicación con datos persistentes.
 
-**Próxima tarea** — CJ-025. CJ-024 está completa. Mostrar detalles y variantes por pieza.
+**Próxima tarea** — CJ-106. CJ-025 y CJ-049 están completas. Incorporar la guía de medidas.
 
 **CJ-020 · 17 de diciembre de 2026 · Estándar** — En tienda, `node tests/busqueda.mjs` confirmó solo Grumet CJCA002 en singular y plural, exclusión de pasacadena, cruces, medallas, material mixto, tildes y 33 códigos con sus alias. `node_modules/.bin/tsc --noEmit --incremental false` pasó. Diff revisado. Portfolio intacto.
 
@@ -147,7 +147,7 @@ Trabajar en prueba.cjs, index.html y empaquetar.mjs según el caso. Antes de toc
 | Estado y prioridad | Después de | Trabajo | Cómo demostrarlo | Commit |
 |---|---|---|---|---|
 | [x] CJ-024 P1 | 015 | Reel 2, 4–9 s. Abrir la ficha desde la tarjeta mediante cambio de posición y escala de la foto. Mantener el texto sin deformar y el diálogo nativo. | Cerrar durante la entrada y abrir otra pieza. Volver al mismo botón y altura. Si desapareció, enfocar un vecino o el título. Con reduce abrir sin viaje. Verificado en Chrome 159.0.8154.108 con prueba.cjs y Playwright vía NODE_PATH, ambos HTML sin red, 320/390/768/1440 px. Reapertura, foco, altura y reduce OK. En la fuente, Escape con vecino y captura final idéntica. | Relacionar tarjeta y ficha de producto |
-| [ ] CJ-025 P1 | 024 | Presentar medidas, material, variantes y código cuando existan. No deducir pureza ni piedra natural de una foto. | Probar pieza sin medida, pieza con varias medidas y descripción larga. Al cambiar de pieza se limpia la selección anterior. | Mostrar detalles y variantes por pieza |
+| [x] CJ-025 P1 | 024 | Presentar medidas, material, variantes y código cuando existan. No deducir pureza ni piedra natural de una foto. | Probar pieza sin medida, pieza con varias medidas y descripción larga. Al cambiar de pieza se limpia la selección anterior. | Mostrar detalles y variantes por pieza |
 | [ ] CJ-026 P2 | 025 | Añadir galería solo a piezas con más de una vista del mismo diseño. Botones anterior y siguiente, contador y gesto horizontal opcional. | Con una foto no hay navegación sobrante. Con varias, teclado y tacto recorren las mismas vistas sin bloquear el scroll vertical. | Incorporar una galería por diseño |
 | [ ] CJ-027 P2 | 026 | Permitir ampliar una foto de detalle cuando la resolución lo justifique. Mantener el zoom del navegador. | Entrar, mover y salir con Escape. Restaurar la foto activa y el foco. Evitar ampliar pixelado. | Ampliar detalles de la joya |
 | [ ] CJ-028 P1 | 016 | Reel 3, 18–22,5 s. Reservar espacio para fotos y gestionar demora o error. Mostrar indicador solo durante una espera real. | Bloquear una imagen. La ficha conserva nombre, descripción y consulta. Reintentar. Con reduce usar fondo estático y sin barrido. | Recuperar fotos ausentes sin saltos |
@@ -385,6 +385,10 @@ El recorrido de invitado siempre queda disponible. El servidor de inventario y l
 | [ ] CJ-113 P1 | 112, 105 | Diseñar beneficios y campañas de correo con suscripción voluntaria independiente de la cuenta. | Simular alta, baja y exclusión de contactos sin consentimiento, sin enviar correos. | Preparar campañas y beneficios |
 
 ## Bitácora y traspaso
+
+**17 de diciembre de 2026 · CJ-025 · Crítica** — Migración aprobada y aplicada en PostgreSQL 17 de colon-test. La ficha muestra variantes publicadas por diseño, actualiza foto, material, disponibilidad y referencia de consulta, e inicia cada apertura en la variante de la tarjeta. Chrome 159.0.8154.108 pasó las 23 pruebas a 320, 390, 768 y 1440 px con ambos modos de movimiento. En esos cuatro anchos también pasó la pieza ficticia con talles 16 y 18,5 y descripción larga. Se retiró al terminar. Ensayo y capturas temporales en /tmp/cj025-pruebas/. Sin teléfono físico.
+
+La compilación sin red, la prueba SQL de permisos y borradores y la equivalencia de 27 filtros, 33 fichas y 66 búsquedas pasaron. Se detuvo PostgreSQL y se recuperó el catálogo con Reintentar. Revisión independiente de la ficha y de la proyección pública aprobada. Portfolio intacto. Sigue CJ-106.
 
 **17 de diciembre de 2026 · CJ-053** — [Catálogo conectado](README.md#catálogo-conectado--cj-053) en / y Marea en /marea. PostgreSQL 17 en colon-test, Docker Desktop, macOS arm64 y Chrome. [Equivalencia](equivalencia.cjs) comprobó códigos exactos en 27 filtros, 33 fichas con foto y consulta simulada, y 66 búsquedas por referencia actual y anterior. Tarjetas sin código visible. Pasaron las 23 pruebas con PROBAR_CATALOGO=1, teclado y movimiento normal y reducido a 320, 390, 768 y 1440 px. Sin teléfono físico. Capturas en tienda/test-results/ y /tmp/cj053-verificador. El portfolio sigue independiente y sin cambios.
 
